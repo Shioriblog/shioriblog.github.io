@@ -646,6 +646,35 @@
     el.countriesMore.hidden = true
   }
 
+  // ---------- 密码 ----------
+  const keyStore = 'shioriblog-dashboard-key'
+  let dashboardKey = ''
+  try { dashboardKey = localStorage.getItem(keyStore) || '' } catch (_) {}
+  const lockForm = $('dash-lock')
+  const lockInput = $('dash-lock-input')
+  const lockNote = $('dash-lock-note')
+  let pendingDays = 7
+  const showLock = (wrong) => {
+    if (!lockForm) return
+    lockForm.hidden = false
+    el.error.hidden = true
+    setChildren(el.lede, '输入密码后，才能翻开记录。')
+    if (wrong) {
+      lockNote.textContent = '密码不对，再试一次。'
+      lockNote.classList.add('is-error')
+    }
+    lockInput.focus()
+  }
+  lockForm?.addEventListener('submit', (event) => {
+    event.preventDefault()
+    dashboardKey = lockInput.value.trim()
+    try { localStorage.setItem(keyStore, dashboardKey) } catch (_) {}
+    lockForm.hidden = true
+    lockNote.classList.remove('is-error')
+    lockNote.textContent = '在这台设备上输入一次，以后就不用再输。'
+    load(pendingDays)
+  })
+
   const load = async (days) => {
     const id = ++requestId
     el.error.hidden = true
@@ -660,8 +689,18 @@
     const controller = new AbortController()
     const timeout = setTimeout(() => controller.abort(), 30000)
     try {
-      const response = await fetch(`${endpoint}?days=${days}`, { headers: { Accept: 'application/json' }, signal: controller.signal })
+      const headers = { Accept: 'application/json' }
+      if (dashboardKey) headers['X-Dashboard-Key'] = dashboardKey
+      const response = await fetch(`${endpoint}?days=${days}`, { headers, signal: controller.signal })
       const payload = await response.json().catch(() => ({}))
+      if (response.status === 401) {
+        pendingDays = days
+        const wrong = Boolean(dashboardKey)
+        dashboardKey = ''
+        try { localStorage.removeItem(keyStore) } catch (_) {}
+        if (id === requestId) showLock(wrong)
+        return
+      }
       if (!response.ok) throw new Error(payload.error || `HTTP ${response.status}`)
       cache.set(days, payload)
       if (id === requestId) render(payload, days)

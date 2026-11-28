@@ -22,6 +22,14 @@ subscription: false
 
   <p class="dash-notice" id="dash-setup" hidden>统计页还没有连接 Cloudflare Worker（<code>_config.yml</code> 的 <code>dashboard_api_url</code>）。</p>
   <p class="dash-notice is-error" id="dash-error" role="alert" hidden></p>
+  <form class="dash-lock" id="dash-lock" hidden>
+    <label for="dash-lock-input">阅读手记需要密码</label>
+    <span class="dash-lock-row">
+      <input id="dash-lock-input" type="password" autocomplete="current-password" required>
+      <button type="submit">打开</button>
+    </span>
+    <small id="dash-lock-note">在这台设备上输入一次，以后就不用再输。</small>
+  </form>
 
   <section class="dash-opening" aria-label="概要">
     <p class="dash-lede" id="dash-lede" aria-live="polite">正在读取统计……</p>
@@ -172,6 +180,14 @@ subscription: false
   .dash-opening { padding: 3rem 0 3.4rem; border-bottom: 1px solid var(--line); }
   .dash-lede { margin: 0; color: var(--ink); font-size: clamp(1.15rem, 3.2vw, 1.38rem); line-height: 2; }
   .dash-lede b { font-family: "Source Serif 4", var(--serif); font-weight: 600; border-bottom: 2px solid var(--accent); }
+  .dash-lock { display: flex; flex-direction: column; gap: .6rem; max-width: 22rem; margin: 2rem 0 0; padding: 1.2rem 1.3rem; border: 1px solid var(--line); background: var(--soft); font-family: var(--sans); }
+  .dash-lock[hidden] { display: none; }
+  .dash-lock label { color: var(--ink); font-size: .9rem; }
+  .dash-lock-row { display: flex; gap: .5rem; }
+  .dash-lock input { flex: 1; min-width: 0; padding: .5rem .65rem; border: 1px solid var(--line); border-radius: 0; background: #fff; color: var(--ink); font-size: .9rem; }
+  .dash-lock button { padding: .5rem 1rem; border: 0; border-radius: 0; background: var(--accent); color: #fff; font-size: .82rem; cursor: pointer; }
+  .dash-lock small { color: var(--muted); font-size: .72rem; }
+  .dash-lock small.is-error { color: #b5523b; }
   .dash-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 2.2rem; border-top: 1px solid var(--line); font-family: var(--sans); }
   .dash-cards > div { min-width: 0; padding: 1.2rem 1rem 1.3rem 0; border-bottom: 1px solid var(--line); }
   .dash-cards > div:not(:nth-child(3n)) { border-right: 1px solid var(--line); }

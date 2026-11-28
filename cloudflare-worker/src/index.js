@@ -34,6 +34,11 @@ export default {
       return json({ error: 'Method not allowed' }, 405, request)
     }
 
+    // 阅读手记的数据要密码才能读（Worker 的 secret：DASHBOARD_KEY）。没设置时保持公开。
+    if (env.DASHBOARD_KEY && !(await sameSecret(request.headers.get('X-Dashboard-Key') || '', env.DASHBOARD_KEY))) {
+      return json({ error: 'locked' }, 401, request)
+    }
+
     return handleDashboard(request, env, url, ctx)
   },
 
@@ -785,6 +790,20 @@ function normalizeVisitor(value) {
   return /^[A-Za-z0-9_-]{16,80}$/.test(cleaned) ? cleaned : ''
 }
 
+// 比较密码时不让耗时泄露信息：先各自算 SHA-256，再逐字节比较
+async function sameSecret(given, expected) {
+  const encoder = new TextEncoder()
+  const [a, b] = await Promise.all([
+    crypto.subtle.digest('SHA-256', encoder.encode(String(given))),
+    crypto.subtle.digest('SHA-256', encoder.encode(String(expected)))
+  ])
+  const x = new Uint8Array(a)
+  const y = new Uint8Array(b)
+  let diff = 0
+  for (let i = 0; i < x.length; i += 1) diff |= x[i] ^ y[i]
+  return diff === 0
+}
+
 function normalizeCountry(value) {
   const code = typeof value === 'string' ? value.trim().toUpperCase() : ''
   return /^[A-Z]{2}$/.test(code) && code !== 'XX' && code !== 'T1' ? code : ''
@@ -845,7 +864,7 @@ function corsHeaders(request, maxAge = 300) {
   return {
     'Access-Control-Allow-Origin': allowed,
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Allow-Headers': 'Content-Type, X-Dashboard-Key',
     'Access-Control-Max-Age': '86400',
     'Cache-Control': maxAge > 0 ? `public, max-age=${maxAge}` : 'no-store'
   }

@@ -70,7 +70,7 @@ travel_image: /assets/images/posts/2026/09/封面.jpg   # 旅行页上的小图
 - 放在 `assets/images/posts/年/月/` 下面，文件名用英文、数字或连字符。
 - 上传前把照片缩到最长边 2000px 左右，存成 JPG，单张最好在 1 MB 以内。
 - **上传前关掉照片的位置信息**：iPhone 分享时点「选项」关掉「位置」，或在相册里上滑选「调整」→「无位置」。
-  - 保险措施：推送后，GitHub Actions 的「去掉照片里的位置信息」会自动删掉照片里的 GPS 并重建网站（`.github/workflows/strip-photo-location.yml`）。但最初上传的那一版仍留在 git 历史里，所以上传前关掉位置仍然是最重要的一步。
+  - 保险措施：推送后，GitHub Actions 的「去掉照片里的附带信息」会自动删掉照片里的 GPS 位置、拍摄时间、手机型号、修图软件等信息（只保留拍摄方向和颜色描述），并重建网站（`.github/workflows/strip-photo-location.yml`）。但最初上传的那一版仍留在 git 历史里，所以上传前关掉位置仍然是最重要的一步。
 - 写上图片说明：`![早饭的纳豆和味噌汤](/assets/images/posts/...)`，方便读屏软件和图片加载失败时显示。
 
 文章里的图片会自动延迟加载。网站不经过 Cloudflare 代理，图片按原样显示，所以上传前把图片缩小很重要。
@@ -105,7 +105,7 @@ npx wrangler secret put CF_API_TOKEN
 npx wrangler secret put CF_ACCOUNT_ID
 ```
 
-阅读统计页在 `/dashboard/`，不会被搜索引擎收录，但没有密码，知道网址的人都能打开。
+阅读统计页在 `/dashboard/`，不会被搜索引擎收录。数据要密码才能读：在 Cloudflare 的 Worker 设置里加一个 secret `DASHBOARD_KEY`（就是密码）。没设置时保持公开。在某台设备上输入过一次，浏览器会记住；换密码后各设备要重新输入。
 
 阅读手记最上面的六个数字：
 - **总浏览**：开站（2026-09-14）以来每天的浏览数，Worker 算好后存在 Durable Object 里（`daily:日期`），再加上今天到现在的。存下的数不会因为 Cloudflare 不再保留旧数据而变少。
