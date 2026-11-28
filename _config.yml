@@ -33,3 +33,7 @@ exclude:
   - tools
   - cloudflare-worker
   - wrangler.jsonc
+
+# 不让搜索引擎收录（每个页面都会加 <meta name="robots" content="noindex">）。
+# 想重新开放收录，把这一行删掉即可。robots.txt 不要屏蔽搜索引擎，否则它们读不到 noindex。
+robots: noindex

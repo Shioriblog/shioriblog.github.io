@@ -3,7 +3,9 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    {% if page.robots %}<meta name="robots" content="{{ page.robots }}">{% endif %}
+    {% comment %} 不让搜索引擎收录：全站默认 noindex（_config.yml 的 robots），页面自己写了 robots 就用页面的 {% endcomment %}
+    {% assign robots_meta = page.robots | default: site.robots %}
+    {% if robots_meta %}<meta name="robots" content="{{ robots_meta }}">{% endif %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+SC:wght@400;500&family=Source+Serif+4:wght@400;500&display=swap" rel="stylesheet">
