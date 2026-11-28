@@ -118,8 +118,6 @@
     totalNote: $('dash-total-note'),
     hearts: $('dash-hearts'),
     heartsNote: $('dash-hearts-note'),
-    subs: $('dash-subs'),
-    subsNote: $('dash-subs-note'),
     zineCard: document.querySelector('.dash-zine-card'),
     zineNote: $('dash-zine-note'),
     days: $('dash-days'),
@@ -212,7 +210,7 @@
     setChildren(el.lede, parts)
   }
 
-  // ---------- cards: total views, hearts, subscribers, ZINE ----------
+  // ---------- cards: total views, hearts, ZINE ----------
 
   // 「这一周 +6」；起点快照晚于这段时间的开头时，写成「11 月 23 日起 +6」
   const changeText = (days, change, since) => {
@@ -244,17 +242,6 @@
     } else {
       el.hearts.textContent = '—'
       el.heartsNote.textContent = '暂时无法读取'
-    }
-
-    const subs = totals.subscribers
-    el.subsNote.classList.remove('is-up')
-    if (subs?.available) {
-      el.subs.textContent = fmt(subs.new)
-      el.subsNote.textContent = `${words.period} · 现在共 ${fmt(subs.total)} 人订阅`
-      if (subs.new > 0) el.subsNote.classList.add('is-up')
-    } else {
-      el.subs.textContent = '—'
-      el.subsNote.textContent = subs?.error ? '暂时无法读取' : '还没有连接 Brevo'
     }
 
     // ZINE：累计数由下面的 GitHub 读取填上；这里只补「这一周 +几」
@@ -635,8 +622,8 @@
     el.error.textContent = `统计暂时无法读取：${message}`
     el.error.hidden = false
     setChildren(el.lede, '统计暂时无法读取。')
-    ;[el.views, el.visits, el.total, el.hearts, el.subs].forEach((node) => { if (node) node.textContent = '—' })
-    ;[el.viewsNote, el.visitsNote, el.heartsNote, el.subsNote].forEach((node) => { if (node) node.textContent = '' })
+    ;[el.views, el.visits, el.total, el.hearts].forEach((node) => { if (node) node.textContent = '—' })
+    ;[el.viewsNote, el.visitsNote, el.heartsNote].forEach((node) => { if (node) node.textContent = '' })
     setChildren(el.days)
     setChildren(el.posts)
     setChildren(el.sources)

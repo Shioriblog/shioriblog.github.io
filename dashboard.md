@@ -38,7 +38,6 @@ subscription: false
       <div><span class="dash-label" id="dash-views-label">这一周的浏览</span><strong id="dash-views">—</strong><small id="dash-views-note"></small></div>
       <div><span class="dash-label">总浏览</span><strong id="dash-total">—</strong><small id="dash-total-note">2026 年 9 月 14 日开站以来</small></div>
       <div><span class="dash-label">收到的心</span><strong><span class="dash-heart" aria-hidden="true">♥</span> <span id="dash-hearts">—</span></strong><small id="dash-hearts-note"></small></div>
-      <div><span class="dash-label">新的订阅</span><strong id="dash-subs">—</strong><small id="dash-subs-note"></small></div>
       <div class="dash-zine-card"{% if latest_zine.release_asset_id %} data-zine-count data-release-asset-id="{{ latest_zine.release_asset_id | escape }}"{% endif %}><span class="dash-label">ZINE 下载</span><strong>—</strong><small id="dash-zine-note">{% if latest_zine %}ISSUE {{ latest_zine.issue | escape }}{% endif %}</small></div>
       <div><span class="dash-label">访问</span><strong id="dash-visits">—</strong><small id="dash-visits-note"></small></div>
     </div>
@@ -188,10 +187,13 @@ subscription: false
   .dash-lock button { padding: .5rem 1rem; border: 0; border-radius: 0; background: var(--accent); color: #fff; font-size: .82rem; cursor: pointer; }
   .dash-lock small { color: var(--muted); font-size: .72rem; }
   .dash-lock small.is-error { color: #b5523b; }
-  .dash-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 2.2rem; border-top: 1px solid var(--line); font-family: var(--sans); }
+  /* 五张卡片：上面一排三张，下面一排两张 */
+  .dash-cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: 2.2rem; border-top: 1px solid var(--line); font-family: var(--sans); }
   .dash-cards > div { min-width: 0; padding: 1.2rem 1rem 1.3rem 0; border-bottom: 1px solid var(--line); }
-  .dash-cards > div:not(:nth-child(3n)) { border-right: 1px solid var(--line); }
-  .dash-cards > div:not(:nth-child(3n+1)) { padding-left: 1.2rem; }
+  .dash-cards > div { grid-column: span 2; }
+  .dash-cards > div:nth-child(n+4) { grid-column: span 3; }
+  .dash-cards > div:nth-child(1), .dash-cards > div:nth-child(2), .dash-cards > div:nth-child(4) { border-right: 1px solid var(--line); }
+  .dash-cards > div:nth-child(2), .dash-cards > div:nth-child(3), .dash-cards > div:nth-child(5) { padding-left: 1.2rem; }
   .dash-cards .dash-label { display: block; margin-bottom: .5rem; }
   .dash-cards strong { display: block; color: var(--ink); font-family: "Source Serif 4", var(--serif); font-size: 2.3rem; font-weight: 400; line-height: 1.15; font-variant-numeric: tabular-nums; }
   .dash-cards small { display: block; min-height: 1.4em; margin-top: .35rem; color: var(--muted); font-size: .72rem; line-height: 1.5; }
@@ -293,6 +295,8 @@ subscription: false
     .dash-header { padding-top: 2.2rem; }
     .dash-section { padding: 2.6rem 0; }
     .dash-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dash-cards > div, .dash-cards > div:nth-child(n+4) { grid-column: auto; }
+    .dash-cards > div:last-child:nth-child(odd) { grid-column: span 2; }
     .dash-cards > div { padding: 1rem .8rem 1rem 0 !important; border-right: 0 !important; }
     .dash-cards > div:nth-child(2n) { padding-left: .9rem !important; border-left: 1px solid var(--line); }
     .dash-cards strong { font-size: 1.9rem; }

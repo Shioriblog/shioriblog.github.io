@@ -460,7 +460,7 @@ async function fetchVisitTimeline(env, start, end) {
   return null
 }
 
-// ---------- 总浏览、心、ZINE 下载、订阅 ----------
+// ---------- 总浏览、心、ZINE 下载 ----------
 
 async function kvList(env, prefix) {
   const stub = dashboardCacheStub(env)
@@ -542,34 +542,20 @@ async function refreshZineDownloads(env) {
   await kvPut(env, { zine: { at: Date.now(), assets } })
 }
 
-// 每天第一次运行时，记下当时的心、ZINE 下载数、订阅人数，用来算「这一周 +几」
+// 每天第一次运行时，记下当时的心和 ZINE 下载数，用来算「这一周 +几」
 async function takeDailySnapshot(env) {
   const today = localDateKey(new Date())
   const existing = await kvList(env, `snap:${today}`)
   if (existing[`snap:${today}`]) return
   const likes = await getLikeSummary(env)
   const zine = (await kvList(env, 'zine'))?.zine
-  let subscribers = null
-  if (env.BREVO_API_KEY) subscribers = await brevoContactCount(env).catch(() => null)
   await kvPut(env, {
     [`snap:${today}`]: {
       at: Date.now(),
       likes: likes ? sumValues(likes.likes) : null,
-      zine: zine?.assets || null,
-      subscribers
+      zine: zine?.assets || null
     }
   })
-}
-
-async function brevoContactCount(env, createdSince) {
-  const url = new URL('https://api.brevo.com/v3/contacts')
-  url.searchParams.set('limit', '1')
-  if (createdSince) url.searchParams.set('createdSince', createdSince.toISOString())
-  if (env.BREVO_LIST_ID) url.searchParams.set('listIds', String(env.BREVO_LIST_ID))
-  const response = await fetch(url, { headers: { 'api-key': env.BREVO_API_KEY, Accept: 'application/json' } })
-  if (!response.ok) throw new Error(`Brevo returned ${response.status}`)
-  const data = await response.json()
-  return Number(data.count) || 0
 }
 
 async function buildTotals(env, { start, end, days, todayKey, todayViews, likes }) {
@@ -633,17 +619,6 @@ async function buildTotals(env, { start, end, days, todayKey, todayViews, likes 
     result.zine = { at: zine.at, assets }
   }
 
-  // 订阅：Brevo 的联系人总数，以及这段时间新加的人数（只有人数，不读邮箱）
-  if (env.BREVO_API_KEY) {
-    try {
-      const [total, added] = await Promise.all([brevoContactCount(env), brevoContactCount(env, start)])
-      result.subscribers = { available: true, total, new: added }
-    } catch (error) {
-      result.subscribers = { available: false, error: error.message }
-    }
-  } else {
-    result.subscribers = { available: false }
-  }
   return result
 }
 
