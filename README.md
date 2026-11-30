@@ -18,7 +18,7 @@
 | --- | --- | --- |
 | `日記の本番` | 月记（每个月的日记） | `/categories/honban/` |
 | `日記の練習` | 日常随笔 | `/categories/daily/` |
-| `うたかたの日々` | 岁月的泡沫：碎片、和朋友的对话 | `/categories/utakata/` |
+| `うたかたの日々` | 岁月的泡沫：碎片、和朋友的对话、日记 | `/categories/utakata/` |
 | `言葉と歩く日記` | 旅行随笔 | `/categories/words/` |
 | `食べたり、歩いたり` | 旅行吃喝记录 | `/travel/` |
 
@@ -58,7 +58,7 @@ travel_image: /assets/images/posts/2026/09/封面.jpg   # 旅行页上的小图
 </div>
 ```
 
-### 月记
+### 日记
 
 复制 `_drafts/monthly-diary-template.md`，里面已经写好了各部分的写法：
 
