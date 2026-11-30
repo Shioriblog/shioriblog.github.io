@@ -4,7 +4,7 @@ title: Things I didn’t know when I was young
 date: '2022-06-12 00:00:00'
 permalink: /2022/06/12/Things I didn’t know when I was young/
 categories:
-- 日記の本番
+- 日記の練習
 tags:
 - エッセイ
 comments: true

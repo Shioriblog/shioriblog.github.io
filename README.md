@@ -16,9 +16,9 @@
 
 | 分类 | 内容 | 页面 |
 | --- | --- | --- |
-| `日記の本番` | 随笔 | `/categories/honban/` |
+| `日記の本番` | 月记（每个月的日记） | `/categories/honban/` |
 | `日記の練習` | 日常随笔 | `/categories/daily/` |
-| `うたかたの日々` | 岁月的泡沫：碎片、对话、月记 | `/categories/utakata/` |
+| `うたかたの日々` | 岁月的泡沫：碎片、和朋友的对话 | `/categories/utakata/` |
 | `言葉と歩く日記` | 旅行随笔 | `/categories/words/` |
 | `食べたり、歩いたり` | 旅行吃喝记录 | `/travel/` |
 

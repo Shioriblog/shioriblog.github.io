@@ -615,7 +615,8 @@ body.post-category-utakata .article-content .conversation-log + h3 {
   letter-spacing: .01em;
 }
 
-body.post-category-utakata .article-content h3.diary-entry-date {
+/* 月记的日期小标题（不分分类，月记在「日記の本番」） */
+.article-content h3.diary-entry-date {
   display: flex;
   align-items: center;
   gap: .8rem;
@@ -629,7 +630,7 @@ body.post-category-utakata .article-content h3.diary-entry-date {
   scroll-margin-top: 1.5rem;
 }
 
-body.post-category-utakata .article-content h3.diary-entry-date::after {
+.article-content h3.diary-entry-date::after {
   display: block;
   flex: 1 1 auto;
   content: "";

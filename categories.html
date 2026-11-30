@@ -10,7 +10,7 @@ description: 按分类与主题翻看独居日记里的文章。
   <p class="category-index-lede">按主题翻看文章。</p>
 
   {% comment %} 名称|副标题|链接|显示几篇。两列，每行两个分类。 {% endcomment %}
-  {% assign category_index = "日記の本番|随笔|/categories/honban/|5;日記の練習|日常随笔|/categories/daily/|5;うたかたの日々|岁月的泡沫|/categories/utakata/|5;言葉と歩く日記|旅行随笔|/categories/words/|5" | split: ";" %}
+  {% assign category_index = "日記の本番|月记|/categories/honban/|5;日記の練習|日常随笔|/categories/daily/|5;うたかたの日々|岁月的泡沫|/categories/utakata/|5;言葉と歩く日記|旅行随笔|/categories/words/|5" | split: ";" %}
 
   <div class="category-index-grid">
     {% for row in category_index %}
