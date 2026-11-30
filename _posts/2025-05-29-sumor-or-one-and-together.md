@@ -6,8 +6,7 @@ permalink: /2025/05/29/sumor-or-one-and-together/
 categories:
 - 日記の本番
 tags:
-- 食べる
-- エッセイ
+  - 月记
 wordpress_id: 1698
 comments: true
 ---
