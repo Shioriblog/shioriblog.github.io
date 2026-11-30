@@ -446,7 +446,7 @@
     const biggest = externalRows[0]?.visits || 0
     setChildren(el.sourcesBar, [direct, biggest, external - biggest].map((value) => Object.assign(h('i'), { style: `flex:${value} 1 0` })))
 
-    if (days === 1 && Array.isArray(data.timeline)) {
+    if (days === 1 && Array.isArray(data.timeline) && data.timeline.length) {
       renderTimeline(data.timeline)
       el.sourcesMore.hidden = true
       return

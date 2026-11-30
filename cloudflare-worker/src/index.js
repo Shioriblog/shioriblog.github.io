@@ -455,7 +455,8 @@ async function fetchVisitTimeline(env, start, end) {
       .filter((item) => item.at)
       .sort((a, b) => String(b.at).localeCompare(String(a.at)))
       .slice(0, 100)
-    return items
+    // 偶尔某一种时间粒度会查出空结果（明明今天有访问），这时换下一种粒度再查一次
+    if (items.length) return items
   }
   return null
 }
