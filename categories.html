@@ -9,8 +9,8 @@ description: 按分类与主题翻看独居日记里的文章。
   <p class="category-index-kicker">CATEGORIES</p>
   <p class="category-index-lede">按主题翻看文章。</p>
 
-  {% comment %} 名称|副标题|链接|首页显示几篇。第一个分类占满一整行。 {% endcomment %}
-  {% assign category_index = "日記の練習|日常随笔|/categories/daily/|6;うたかたの日々|岁月的泡沫|/categories/utakata/|3;言葉と歩く日記|旅行随笔|/categories/words/|3" | split: ";" %}
+  {% comment %} 名称|副标题|链接|显示几篇。两列，每行两个分类。 {% endcomment %}
+  {% assign category_index = "日記の本番|随笔|/categories/honban/|5;日記の練習|日常随笔|/categories/daily/|5;うたかたの日々|岁月的泡沫|/categories/utakata/|5;言葉と歩く日記|旅行随笔|/categories/words/|5" | split: ";" %}
 
   <div class="category-index-grid">
     {% for row in category_index %}
@@ -18,7 +18,7 @@ description: 按分类与主题翻看独居日记里的文章。
       {% assign category_name = parts[0] %}
       {% assign category_posts = site.categories[category_name] %}
       {% assign show = parts[3] | plus: 0 %}
-      <section class="category-index-card{% if forloop.first %} is-wide{% endif %}" aria-labelledby="category-index-{{ forloop.index }}">
+      <section class="category-index-card" aria-labelledby="category-index-{{ forloop.index }}">
         <a class="category-index-head" href="{{ parts[2] | relative_url }}">
           <strong id="category-index-{{ forloop.index }}" lang="ja">{{ parts[0] }}</strong>
           <span>{{ category_posts | size }} 篇</span>
@@ -45,12 +45,14 @@ description: 按分类与主题翻看独居日记里的文章。
       const hash = window.location.hash
 
       const routes = {
+        '日記の本番': '/categories/honban/',
         '日記の練習': '/categories/daily/',
         'うたかたの日々': '/categories/utakata/',
         '言葉と歩く日記': '/categories/words/'
       }
 
       let target = category ? routes[category] : null
+      if (!target && hash === '#category-honban') target = routes['日記の本番']
       if (!target && hash === '#category-daily') target = routes['日記の練習']
       if (!target && hash === '#category-utakata') target = routes['うたかたの日々']
       if (!target && hash === '#category-travel') target = routes['言葉と歩く日記']

@@ -4,7 +4,7 @@ title: "Darling, I have no dream job. I don’t dream of labor."
 date: '2022-06-12 00:00:00'
 permalink: /2022/06/12/darling-i-have-no-dream-job/
 categories:
-- 日記の練習
+- 日記の本番
 tags:
 - 読む・観る
 - エッセイ
