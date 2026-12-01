@@ -47,6 +47,15 @@
       }
       figure.classList.add('nb-photo')
       figure.removeAttribute('style')
+      if (type === 'essay') {
+        // 白纸上的照片：拍立得，说明写在下面的白边里
+        const polaroid = document.createElement('div')
+        polaroid.className = 'nb-polaroid'
+        const caption = figure.querySelector('figcaption')
+        figure.querySelectorAll(':scope > img, :scope > a, :scope > picture').forEach((node) => polaroid.append(node))
+        if (caption) polaroid.append(caption)
+        figure.prepend(polaroid)
+      }
       if (type !== 'travel') {
         figure.classList.add('is-taped')
         figure.style.setProperty('--tilt', tilt % 2 ? '.9deg' : '-1.1deg')

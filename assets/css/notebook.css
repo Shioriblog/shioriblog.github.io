@@ -703,3 +703,99 @@ body.post-page .article-content h3.nb-leg::before { content: none; }
 .article-endmatter .article-copyright p { margin: 0; }
 .article-endmatter .article-copyright a { text-decoration: none; }
 .article-endmatter .article-copyright a strong { font-weight: 600; }
+
+/* ==========================================================================
+   普通文章：一整张白纸
+   ========================================================================== */
+.article-shell.post-type-essay { width: min(760px, calc(100% - 2rem)); padding-top: 3.8rem; }
+.article-sheet { position: relative; }
+.article-sheet.is-paper {
+  padding: 3.6rem 3.4rem 2.6rem;
+  background: var(--card);
+  box-shadow: 0 1px 2px var(--shadow), 0 14px 30px -18px var(--shadow);
+}
+.article-sheet.is-paper .article-ribbon { top: 0; right: 2.4rem; }
+.post-type-essay .article-head:not(.ticket) { display: block; }
+.post-type-essay .article-shell h1,
+.post-type-essay h1 { margin-top: .2rem; }
+
+/* 圆形纸胶带贴纸：日期 */
+.article-dot-tape {
+  position: absolute;
+  top: -30px;
+  left: -26px;
+  z-index: 2;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: .12rem;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: repeating-linear-gradient(45deg, rgba(198, 170, 120, .62) 0 6px, rgba(214, 190, 146, .5) 6px 12px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .06);
+  color: var(--ink);
+  transform: rotate(-12deg);
+  font-variant-numeric: lining-nums;
+}
+.article-dot-tape .y,
+.article-dot-tape .m { font: 600 .56rem/1 var(--sans); letter-spacing: .16em; }
+.article-dot-tape .d { font: 600 2rem/1 var(--hand); }
+
+/* 白纸上的照片：拍立得 */
+.post-type-essay .article-content figure.nb-photo { margin: 2.6rem auto 2.8rem; }
+.nb-polaroid {
+  width: 360px;
+  max-width: 100%;
+  padding: 12px 12px 0;
+  background: var(--card);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .16), 0 12px 22px -10px rgba(0, 0, 0, .2);
+  transform: rotate(var(--tilt, -1.1deg));
+}
+.article-content .nb-polaroid img,
+.article-content figure.nb-photo .nb-polaroid img {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: none;
+  box-shadow: none;
+  transform: none;
+}
+.article-content .nb-polaroid > a { display: block; }
+.article-content .nb-polaroid figcaption,
+.article-content figure.nb-photo .nb-polaroid figcaption {
+  min-height: 3.2rem;
+  margin: 0;
+  padding: .8rem .4rem 1rem;
+  color: var(--body);
+  font: 400 .9rem/1.5 var(--hand);
+  text-align: center;
+}
+.post-type-essay .article-content .nb-polaroid + figcaption { display: none; }
+
+/* 白纸上的引用：一小张方格纸 */
+.post-type-essay .article-content blockquote:not(.diary-epigraph) {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(#e9e9e2 1px, transparent 1px),
+    linear-gradient(90deg, #e9e9e2 1px, transparent 1px);
+  background-size: 18px 18px;
+  background-position: -1px -1px;
+}
+
+@media (max-width: 860px) {
+  .article-sheet.is-paper .article-ribbon { right: 1.4rem; }
+}
+@media (max-width: 640px) {
+  .article-shell.post-type-essay { width: calc(100% - 1.6rem); padding-top: 3rem; }
+  .article-sheet.is-paper { padding: 3rem 1.2rem 2rem; }
+  .article-sheet.is-paper .article-ribbon { right: 1rem; height: 76px; width: 13px; }
+  .article-dot-tape { top: -24px; left: -6px; width: 76px; height: 76px; }
+  .article-dot-tape .d { font-size: 1.6rem; }
+  .nb-polaroid { width: 300px; }
+}

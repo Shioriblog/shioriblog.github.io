@@ -9,8 +9,10 @@ layout: default
 {% for tag in page.tags %}{% unless tag == 'featured' %}{% assign has_visible_tags = true %}{% endunless %}{% endfor %}
 {% assign primary_category = page.categories | first %}
 <main class="article-shell post-type-{{ post_type }}" id="content">
-  <div class="article-ribbon" aria-hidden="true"></div>
   <article>
+    {% comment %} 普通文章：标题、正文写在一整张白纸上（.article-sheet.is-paper）；日记、游记直接写在格子纸上 {% endcomment %}
+    <div class="article-sheet{% if post_type == 'essay' %} is-paper{% endif %}">
+    <div class="article-ribbon" aria-hidden="true"></div>
     {% if post_type == 'travel' %}
       {% assign trip_date = page.travel_date | default: page.date %}
       <header class="article-head ticket nb-card" data-trip-year="{{ trip_date | date: '%Y' }}">
@@ -36,7 +38,13 @@ layout: default
       </p>
     {% else %}
       <header class="article-head">
-        <div class="article-stamp">{% include stamp.html date=page.date tilt="-9deg" %}</div>
+        {% if post_type == 'essay' %}
+          {% comment %} 日期：一枚圆形的纸胶带贴纸，贴在白纸左上角 {% endcomment %}
+          {% assign wd_index = page.date | date: '%w' | plus: 0 %}{% assign wd_names = '日,月,火,水,木,金,土' | split: ',' %}
+          <span class="article-dot-tape" aria-label="{{ page.date | date: '%Y年%-m月%-d日' }}"><span class="y" aria-hidden="true">{{ page.date | date: '%Y' }}</span><span class="d" aria-hidden="true">{{ page.date | date: '%-d' }}</span><span class="m" aria-hidden="true">{{ page.date | date: '%b' | upcase }}·{{ wd_names[wd_index] }}</span></span>
+        {% else %}
+          <div class="article-stamp">{% include stamp.html date=page.date tilt="-9deg" %}</div>
+        {% endif %}
         <div class="article-head-text">
           {% if page.categories.size > 0 %}
             <p class="eyebrow">{% for category in page.categories %}{% include cat-link.html cat=category %}{% endfor %}</p>
@@ -59,6 +67,7 @@ layout: default
     {% assign article_html = content | replace: '<img ', '<img loading="lazy" decoding="async" ' | replace: '<br /><em>（', '<em class="quote-translation">（' | replace: '<br /><em>(', '<em class="quote-translation">(' | replace: '<br />—— ', '</p><p class="quote-source">—— ' | replace: '<p>—— ', '<p class="quote-source">—— ' | replace: '<span class="conversation-speaker">S</span>', '<span class="conversation-speaker is-self">S</span>' %}
     <div class="article-content">{{ article_html }}</div>
     <div class="article-end" aria-hidden="true"><span class="hanko">栞</span></div>
+    </div>
 
     <div class="article-endmatter" aria-label="文章相关信息">
     {% comment %} 文末顺序：喜欢 → 标签 → 版权和反馈（小字） {% endcomment %}
