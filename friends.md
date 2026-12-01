@@ -6,7 +6,7 @@ nav: friends
 ---
 
 <main class="friends-page" id="content">
-  <p class="friends-kicker">FRIENDS</p>
+  <div class="nb-page-head"><h1>友链</h1><span class="en">FRIENDS</span></div>
 
   <div class="friends-intro">
     <p class="friends-intro-title">欢迎交换友情链接 🌿</p>
@@ -14,7 +14,7 @@ nav: friends
     留下你的博客名字、网址，以及一句简单介绍就可以啦 ✉️</p>
   </div>
 
-  <section class="friends-blogroll" aria-labelledby="blogroll-title">
+  <section class="friends-blogroll nb-card nb-tape" aria-labelledby="blogroll-title">
     <h2 id="blogroll-title">BLOGROLL</h2>
     <ul class="friends-list">
       <li><a target="_blank" rel="noopener" href="https://hippostank.org/"><img class="friend-favicon" src="https://www.google.com/s2/favicons?domain_url=https://hippostank.org&sz=32" alt="" loading="lazy">河马吐槽</a></li>
@@ -46,123 +46,27 @@ nav: friends
 </main>
 
 <style>
-  .friends-page {
-    width: min(720px, calc(100% - 4rem));
-    margin: 0 auto;
-    padding: 3.5rem 0 5rem;
-  }
-
-  .friends-kicker,
+  .friends-page { width: min(880px, calc(100% - 2rem)); margin: 0 auto; padding: 3.2rem 0 5rem; }
+  .friends-intro { width: fit-content; max-width: 100%; margin: 0 0 3rem; padding: 1.1rem 1.4rem 1rem; background: var(--sticky); box-shadow: 0 2px 4px rgba(0, 0, 0, .08); transform: rotate(-1.2deg); }
+  .friends-intro-title { margin: 0 0 .3rem; color: var(--ink); font: 600 1.05rem/1.6 var(--hand); }
+  .friends-intro p:last-child { margin: 0; color: var(--ink); font: 400 .92rem/1.9 var(--hand); }
+  .friends-blogroll { padding: 1.4rem 1.6rem 1.2rem; }
   .friends-blogroll h2,
-  .friends-page .comments h2 {
-    margin: 0;
-    color: var(--accent);
-    font-family: var(--sans);
-    font-size: .72rem;
-    font-weight: 500;
-    letter-spacing: .16em;
-  }
-
-  .friends-kicker {
-    margin-bottom: 1.8rem;
-  }
-
-  .friends-intro {
-    max-width: 36rem;
-    margin: 0 0 3.2rem;
-    padding: .15rem 0 .15rem 1rem;
-    border-left: 2px solid var(--accent);
-  }
-
-  .friends-intro-title {
-    margin: 0 0 .35rem;
-    color: var(--ink);
-    font-size: 1rem;
-    font-weight: 500;
-  }
-
-  .friends-intro p:last-child {
-    margin: 0;
-    color: var(--muted);
-    font-size: .9rem;
-    line-height: 1.85;
-  }
-
-  .friends-blogroll h2 {
-    margin-bottom: .85rem;
-  }
-
-  .friends-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 2rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border-top: 1px solid var(--line);
-  }
-
-  .friends-list li {
-    min-width: 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .friends-list a {
-    display: flex;
-    align-items: center;
-    gap: .65rem;
-    padding: .82rem 0;
-    color: var(--body);
-    text-decoration: none;
-    overflow-wrap: anywhere;
-    transition: color .15s ease;
-  }
-
-  .friend-favicon {
-    width: 18px;
-    height: 18px;
-    flex: 0 0 18px;
-    border-radius: 0;
-    object-fit: contain;
-  }
-
+  .friends-page .comments h2 { margin: 0 0 .7rem; color: var(--muted); font: 600 .74rem/1 var(--sans); letter-spacing: .2em; }
+  .friends-list { margin: 0; padding: 0; list-style: none; columns: 2 16rem; column-gap: 2.4rem; }
+  .friends-list li { min-width: 0; margin: 0; break-inside: avoid; border-bottom: 1px solid var(--line); }
+  .friends-list a { display: flex; align-items: center; gap: .7rem; padding: .62rem 0; color: var(--ink); font-size: .98rem; text-decoration: none; overflow-wrap: anywhere; }
+  .friends-list a:hover { color: var(--pen); }
+  .friend-favicon { width: 20px; height: 20px; flex: 0 0 20px; border-radius: 50%; object-fit: contain; }
   /* 抓不到图标、或图标在浅色底上看不见的站：用名字的第一个字 */
-  .friend-favicon-letter {
-    display: inline-grid;
-    place-items: center;
-    background: var(--accent);
-    color: #fff;
-    font-family: var(--serif);
-    font-size: .68rem;
-    line-height: 1;
-  }
-
-  .friends-list a:hover {
-    color: var(--accent);
-  }
-
-  .friends-page .comments {
-    margin-top: 4rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--line);
-  }
-
-  .friends-page .comments h2 {
-    margin-bottom: 1.4rem;
-  }
+  .friend-favicon-letter { display: inline-grid; place-items: center; background: var(--stamp); color: #fff; font-family: var(--serif); font-size: .68rem; line-height: 1; }
+  .friends-list li:nth-child(4n+2) .friend-favicon-letter { background: var(--c-renshu); }
+  .friends-list li:nth-child(4n+3) .friend-favicon-letter { background: var(--c-utakata); }
+  .friends-list li:nth-child(4n) .friend-favicon-letter { background: var(--c-kotoba); }
+  .friends-page .comments { margin-top: 3.4rem; padding-top: 2rem; }
 
   @media (max-width: 640px) {
-    .friends-page {
-      width: min(100% - 2rem, 34rem);
-      padding-top: 2.8rem;
-    }
-
-    .friends-list {
-      grid-template-columns: 1fr;
-    }
-
-    .friends-list a {
-      padding: .62rem 0;
-    }
+    .friends-blogroll { padding: 1.2rem 1rem 1rem; }
+    .friends-list a { padding: .55rem 0; }
   }
 </style>
