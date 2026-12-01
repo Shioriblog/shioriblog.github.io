@@ -31,15 +31,17 @@ subscription: false
       {% endif %}
       {% assign tilts = '-9deg,6deg,-4deg,10deg,-12deg,3deg,-7deg,8deg' | split: ',' %}
       {% assign tilt_index = rendered_count | modulo: 8 %}
+      {% assign this_tilt = tilts[tilt_index] %}
+      {% assign first_category = post.categories | first %}
       <article class="feed-post{% if cover == '' %} no-cover{% endif %}">
-        <div class="feed-date">{% include stamp.html date=post.date tilt=tilts[tilt_index] %}</div>
+        <div class="feed-date">{% include stamp.html date=post.date tilt=this_tilt %}</div>
         {% if cover != '' %}
           <a class="feed-cover nb-tape" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
             <img src="{{ cover_thumb | relative_url }}" alt="" width="170" height="170" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='{{ cover | relative_url }}'">
           </a>
         {% endif %}
         <div class="feed-copy">
-          {% if post.categories.size > 0 %}{% include cat-link.html cat=post.categories.first %}{% endif %}
+          {% if post.categories.size > 0 %}{% include cat-link.html cat=first_category %}{% endif %}
           <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
           <p>{{ post.excerpt | strip_html | normalize_whitespace | truncate: 110 }}</p>
           <a class="nb-go" href="{{ post.url | relative_url }}" aria-label="阅读全文：{{ post.title | escape }}">读下去 →</a>
