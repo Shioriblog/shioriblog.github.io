@@ -54,9 +54,9 @@
       }
     })
 
-    // ---------- 日记 ----------
-    if (type === 'diary') {
-      const days = Array.from(content.querySelectorAll('h3.diary-entry-date'))
+    // ---------- 日记（以及开头有俳句题词的文章） ----------
+    if (type !== 'travel') {
+      const days = type === 'diary' ? Array.from(content.querySelectorAll('h3.diary-entry-date')) : []
       const parsed = []
       days.forEach((heading, index) => {
         const text = heading.textContent.trim()
