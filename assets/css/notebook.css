@@ -892,3 +892,7 @@ body.post-page .article-content h3.nb-leg::before { content: none; }
 @media (prefers-reduced-motion: reduce) {
   .article-content h3.diary-entry-date.is-flash .nb-ds { animation: none; background: rgba(180, 81, 61, .12); }
 }
+
+/* 拍立得没有说明文字时，下面也留一条宽白边 */
+.nb-polaroid:not(:has(figcaption)) { padding-bottom: 2.8rem; }
+.article-content .nb-polaroid figcaption:empty { min-height: 2.8rem; padding: 0; }
