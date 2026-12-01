@@ -187,250 +187,14 @@ layout: default
 </main>
 
 <style>
-  .article-info {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: .35rem .55rem;
-    margin: 0;
-  }
-
-  .article-info-item {
-    display: inline-flex;
-    align-items: center;
-  }
-
-  .article-info-divider {
-    color: var(--line);
-  }
-
-  .article-reading-time {
-    gap: .32rem;
-  }
-
-  .article-info-icon {
-    width: 13px;
-    height: 13px;
-    flex: 0 0 13px;
-  }
-
-  .article-content h2,
-  .article-content h3 {
-    scroll-margin-top: 2rem;
-  }
-
-  .article-toc {
-    position: fixed;
-    top: 28vh;
-    left: calc(50% + 365px);
-    width: min(210px, calc(50vw - 390px));
-    max-height: 55vh;
-    overflow-y: auto;
-    padding-left: 1rem;
-    border-left: 1px solid var(--line);
-    font-family: var(--sans);
-  }
-
-  .article-toc[hidden] {
-    display: none;
-  }
-
-  .article-toc-title {
-    margin: 0 0 .75rem;
-    color: var(--muted);
-    font-size: .62rem;
-    font-weight: 500;
-    letter-spacing: .12em;
-  }
-
-  .article-toc ol {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .article-toc li {
-    margin: 0 0 .52rem;
-    line-height: 1.45;
-  }
-
-  .article-toc li.is-subheading {
-    padding-left: .75rem;
-  }
-
-  .article-toc a {
-    display: block;
-    color: var(--muted);
-    font-size: .7rem;
-    text-decoration: none;
-    transition: color .15s ease;
-  }
-
-  .article-toc a:hover,
-  .article-toc a.is-active {
-    color: var(--accent);
-  }
-
-  .article-toc a.is-active {
-    font-weight: 500;
-  }
-
-  .article-endmatter {
-    margin-top: 4.2rem;
-    padding-top: 2.1rem;
-    border-top: 1px solid var(--line);
-  }
-
-  .article-endmatter .article-tags {
-    margin: 0;
-  }
-
-  .article-endmatter .article-nav {
-    margin-top: 3rem;
-  }
-
-  .article-endmatter .article-copyright {
-    margin: 1.6rem 0 0;
-    color: var(--muted);
-    font-family: var(--sans);
-    font-size: .72rem;
-    line-height: 1.55;
-    opacity: .82;
-  }
-
-  .article-endmatter .article-copyright::before {
-    display: none;
-  }
-
-  .article-endmatter .article-copyright p {
-    margin: 0;
-  }
-
-  .article-endmatter .article-copyright a {
-    color: var(--accent);
-    text-decoration: none;
-  }
-
-  .article-endmatter .article-copyright a strong {
-    font-weight: 600;
-  }
-
-  .article-endmatter .article-copyright a:hover,
-  .article-endmatter .article-copyright a:focus-visible {
-    text-decoration: underline;
-    text-underline-offset: .22em;
-  }
-
-  .post-page .site-footer {
-    margin-top: 1.8rem;
-    padding-top: 1.9rem;
-    border-top-color: #d8d3cc;
-  }
-
-  .article-tags {
-    display: flex;
-    align-items: baseline;
-    gap: .9rem;
-    margin-top: 2.4rem;
-    font-family: var(--sans);
-    font-size: .72rem;
-  }
-
-  .article-tags-label {
-    flex: 0 0 auto;
-    color: var(--muted);
-    letter-spacing: .12em;
-  }
-
-  .article-tags-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .35rem .8rem;
-  }
-
-  .article-tags-list a,
-  .article-tags-list span {
-    color: var(--accent);
-    text-decoration: none;
-  }
-
-  .article-tags-list a:hover {
-    text-decoration: underline;
-    text-underline-offset: .22em;
-  }
-
-  /* 读完第一眼看到的：居中的「喜欢」 */
-  .article-like {
-    display: none;
-    justify-content: center;
-    align-items: center;
-    margin: 0 0 2.2rem;
-    font-family: var(--sans);
-    font-size: .78rem;
-  }
-
-  .article-like .post-like-button {
-    gap: .5rem;
-    padding: .6rem 1.15rem;
-    font-size: .84rem;
-  }
-
-  .article-like .post-like-heart {
-    font-size: 1.15rem;
-  }
-
-  /* 上一篇／下一篇 */
-  .article-nav a {
-    display: flex;
-    flex-direction: column;
-    gap: .3rem;
-    max-width: 48%;
-    color: var(--accent);
-    text-decoration: none;
-  }
-
-  .article-nav .article-nav-next {
-    margin-left: auto;
-    align-items: flex-end;
-    text-align: right;
-  }
-
-  .article-nav-label {
-    color: var(--muted);
-    font-family: var(--sans);
-    font-size: .72rem;
-    letter-spacing: .08em;
-  }
-
-  .article-nav-title {
-    font-size: .9rem;
-    line-height: 1.55;
-  }
-
-  .article-nav a:hover .article-nav-title,
-  .article-nav a:focus-visible .article-nav-title {
-    text-decoration: underline;
-    text-underline-offset: .22em;
-  }
-
+  /* 文章页的版式在 assets/css/notebook.css；这里只留看大图和「喜欢」按钮的显示逻辑 */
+  .article-like { display: none; justify-content: center; align-items: center; }
   .article-like:has(button),
-  .article-like:has([role="button"]) {
-    display: flex;
-  }
+  .article-like:has([role="button"]) { display: flex; }
+  .article-like > div { display: inline-flex; align-items: center; }
 
-  .article-like > div {
-    display: inline-flex;
-    align-items: center;
-  }
-
-  .article-zoomable-image {
-    cursor: zoom-in;
-  }
-
-  .article-zoomable-image:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-  }
+  .article-zoomable-image { cursor: zoom-in; }
+  .article-zoomable-image:focus-visible { outline: 2px solid var(--pen); outline-offset: 3px; }
 
   .image-lightbox {
     position: fixed;
@@ -442,11 +206,7 @@ layout: default
     padding: 2.5rem;
     background: rgba(18, 18, 17, .92);
   }
-
-  .image-lightbox[hidden] {
-    display: none;
-  }
-
+  .image-lightbox[hidden] { display: none; }
   .image-lightbox img {
     display: block;
     width: auto;
@@ -456,7 +216,6 @@ layout: default
     object-fit: contain;
     box-shadow: 0 10px 45px rgba(0, 0, 0, .28);
   }
-
   .image-lightbox-close {
     position: fixed;
     top: 1rem;
@@ -474,33 +233,8 @@ layout: default
     line-height: 1;
     cursor: pointer;
   }
-
-  @media (max-width: 1120px) {
-    .article-toc {
-      display: none;
-    }
-  }
-
   @media (max-width: 520px) {
-    .article-nav a {
-      max-width: 100%;
-    }
-
-    .article-info-divider {
-      display: none;
-    }
-
-    .article-reading-time {
-      flex-basis: 100%;
-    }
-
-    .image-lightbox {
-      padding: 1rem;
-    }
-
-    .image-lightbox img {
-      max-width: 96vw;
-      max-height: 88vh;
-    }
+    .image-lightbox { padding: 1rem; }
+    .image-lightbox img { max-width: 96vw; max-height: 88vh; }
   }
 </style>

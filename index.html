@@ -74,7 +74,9 @@ subscription: false
       {% assign side_cats = '日記の本番|honban|/categories/honban/,日記の練習|renshu|/categories/daily/,うたかたの日々|utakata|/categories/utakata/,言葉と歩く日記|kotoba|/categories/words/' | split: ',' %}
       {% for item in side_cats %}
         {% assign parts = item | split: '|' %}
-        <a class="cat-{{ parts[1] }}" href="{{ parts[2] | relative_url }}"><span lang="ja">{{ parts[0] }}</span><small>{{ site.categories[parts[0]] | size }}</small></a>
+        {% assign side_cat_name = parts[0] %}
+        {% assign side_cat_posts = site.categories[side_cat_name] %}
+        <a class="cat-{{ parts[1] }}" href="{{ parts[2] | relative_url }}"><span lang="ja">{{ parts[0] }}</span><small>{{ side_cat_posts | size }}</small></a>
       {% endfor %}
     </section>
 
