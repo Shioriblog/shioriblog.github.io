@@ -107,6 +107,22 @@
         if (heading) heading.before(row)
       })
 
+      // 最后一天离月底只差几天（下半月的日记）：月底之前没写的日子也盖灰章，放在文末
+      const lastEntry = parsed[parsed.length - 1]
+      if (lastEntry) {
+        const monthEnd = new Date(lastEntry.year, lastEntry.m, 0).getDate()
+        const rest = monthEnd - lastEntry.d
+        if (rest >= 1 && rest <= 3) {
+          const row = el('div', 'nb-skipped')
+          row.setAttribute('aria-label', `没有写的日子：${rest} 天`)
+          for (let d = lastEntry.d + 1; d <= monthEnd; d++) {
+            const wd = new Date(lastEntry.year, lastEntry.m - 1, d).getDay()
+            row.append(stampNode(lastEntry.m, d, `${WD_JA[wd]} ${WD_EN[wd]}`))
+          }
+          content.append(row)
+        }
+      }
+
       // 小月历：写了日记的日子画圈，点了跳过去（至少 3 天才放）。像一张小卡片，用图钉钉在标题下面
       if (parsed.length >= 3) {
         const { m, year } = parsed[0]
