@@ -1,7 +1,8 @@
 ---
 layout: default
 ---
-<main class="simple-page category-archive-page" id="content">
+{% case page.category_name %}{% when '日記の本番' %}{% assign cat_class = 'cat-honban' %}{% when '日記の練習' %}{% assign cat_class = 'cat-renshu' %}{% when 'うたかたの日々' %}{% assign cat_class = 'cat-utakata' %}{% when '言葉と歩く日記' %}{% assign cat_class = 'cat-kotoba' %}{% else %}{% assign cat_class = '' %}{% endcase %}
+<main class="simple-page category-archive-page {{ cat_class }}" id="content">
   {% assign category_posts = site.categories[page.category_name] %}
 
   <p class="category-archive-kicker"><a href="{{ '/categories/' | relative_url }}">CATEGORIES</a><span aria-hidden="true">/</span></p>
@@ -451,4 +452,43 @@ layout: default
       font-size: 1rem;
     }
   }
+</style>
+
+<style>
+  /* 手帐风格：分类名上面一张彩色索引标签，年份是长方形小印章，文章列表用虚线隔开 */
+  .category-archive-page { width: min(880px, calc(100% - 2rem)); padding-top: 3.2rem; }
+  .category-archive-kicker { font-weight: 600; letter-spacing: .2em; }
+  .category-archive-kicker a { color: var(--muted); }
+  .category-archive-page h1 {
+    display: inline-block;
+    margin: 0 0 .5rem;
+    padding: .2rem .2rem 0;
+    font-weight: 600;
+    background: linear-gradient(176deg, transparent 58%, color-mix(in srgb, var(--cc, var(--stamp)) 40%, transparent) 58% 90%, transparent 90%);
+  }
+  .category-archive-subtitle { color: var(--muted); font: 400 .95rem/1.7 var(--hand); }
+  .category-archive-year { margin: 2.6rem 0 .8rem; }
+  .category-archive-year span {
+    display: inline-block;
+    padding: .3rem .65rem .24rem;
+    color: var(--stamp);
+    border: 1.5px solid currentColor;
+    border-radius: 4px;
+    font: 600 1rem/1 var(--hand);
+    letter-spacing: .04em;
+    transform: rotate(-2deg);
+    filter: url(#ink);
+  }
+  .category-archive-year::after { height: 0; border-top: 1px dashed #cfcfc6; background: none; }
+  .category-archive-posts li { border-bottom: 1px dashed var(--line); }
+  .category-archive-posts time { font: 400 .85rem/1.6 var(--hand); }
+  .category-archive-posts a { color: var(--ink); }
+  .category-archive-posts a:hover { color: var(--pen); }
+  .category-tag-title { color: var(--muted); font-weight: 600; letter-spacing: .2em; }
+  .category-archive-tag { font-family: var(--hand); }
+  .category-archive-tag.is-active {
+    border-left-color: var(--cc, var(--stamp));
+    background: linear-gradient(176deg, transparent 55%, color-mix(in srgb, var(--cc, var(--stamp)) 30%, transparent) 55% 90%, transparent 90%);
+  }
+  .category-filter-status { font-family: var(--hand); }
 </style>

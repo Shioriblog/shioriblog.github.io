@@ -5,273 +5,173 @@ permalink: /archive/
 nav: archive
 ---
 <main class="simple-page archive-page" id="content">
-  <h1 class="archive-kicker">ARCHIVES</h1>
-
+  <div class="nb-page-head">
+    <h1>归档</h1><span class="en">ARCHIVES</span>
+    <p>一年一页，像手帐前面的年历。写了文章的日子点上颜色，颜色是那篇文章的分类。</p>
+  </div>
   {% assign posts_by_year = site.posts | group_by_exp: 'post', 'post.date | date: "%Y"' %}
 
-  <section class="archive-calendar" aria-label="文章日历">
-    <div class="calendar-years" role="tablist" aria-label="选择年份">
-      {% for year in posts_by_year %}
-        <button class="calendar-year{% if forloop.first %} is-active{% endif %}" type="button" role="tab" data-year="{{ year.name }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="archive-year-{{ year.name }}">
-          {{ year.name }} <span>({{ year.items | size }})</span>
-        </button>
-      {% endfor %}
-    </div>
-
-    <div class="calendar-scroll" tabindex="0" aria-label="文章发表日期，可横向滚动">
-      <div class="calendar-chart">
-        <div class="calendar-months" aria-hidden="true"></div>
-        <div class="calendar-body">
-          <div class="calendar-weekdays" aria-hidden="true">
-            <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
-          </div>
-          <div class="calendar-grid"></div>
-        </div>
-      </div>
+  <div class="archive-tabs" role="tablist" aria-label="选择年份">
+    {% for year in posts_by_year %}
+      <button class="archive-tab" type="button" role="tab" id="archive-tab-{{ year.name }}" data-year="{{ year.name }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="archive-year-{{ year.name }}">{{ year.name }}<small>{{ year.items | size }}</small></button>
+    {% endfor %}
+  </div>
+  <section class="archive-yearbook nb-card" aria-label="年历">
+    <div class="archive-months" id="archive-months"></div>
+    <div class="archive-legend" aria-hidden="true">
+      <span class="cat-honban" lang="ja">日記の本番</span><span class="cat-renshu" lang="ja">日記の練習</span><span class="cat-utakata" lang="ja">うたかたの日々</span><span class="cat-kotoba" lang="ja">言葉と歩く日記</span><span class="cat-tabe" lang="ja">食べたり、歩いたり</span><span class="cat-zine">ZINE</span>
     </div>
   </section>
 
+  {% assign month_names = 'JAN,FEB,MAR,APR,MAY,JUN,JUL,AUG,SEP,OCT,NOV,DEC' | split: ',' %}
   <div class="archive-year-panels">
     {% for year in posts_by_year %}
-      <section class="archive-year-panel" id="archive-year-{{ year.name }}" data-year-panel="{{ year.name }}"{% unless forloop.first %} hidden{% endunless %}>
-        <div class="archive-year-heading">
-          <h2 class="archive-year">{{ year.name }}</h2>
-          <span>{{ year.items | size }} POSTS</span>
-        </div>
-
-        <ul class="archive-list">
-          {% for post in year.items %}
-            <li>
-              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m.%d' }}</time>
-              <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-              <small>{{ post.categories | join: ' · ' }}</small>
-            </li>
-          {% endfor %}
-        </ul>
+      <section class="archive-year-panel" id="archive-year-{{ year.name }}" role="tabpanel" aria-labelledby="archive-tab-{{ year.name }}" data-year-panel="{{ year.name }}"{% unless forloop.first %} hidden{% endunless %}>
+        {% assign posts_by_month = year.items | group_by_exp: 'post', 'post.date | date: "%-m"' %}
+        {% for month in posts_by_month %}
+          {% assign month_index = month.name | plus: 0 | minus: 1 %}
+          <div class="archive-month">
+            <h2 class="archive-month-stamp">{{ month.name }}月<small>{{ month_names[month_index] }}</small></h2>
+            <ul>
+              {% for post in month.items %}
+                {% assign first_category = post.categories | first %}
+                <li>
+                  <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m.%d' }}</time>
+                  <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+                  {% if first_category %}{% include cat-link.html cat=first_category %}{% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endfor %}
       </section>
     {% else %}
-      <p class="empty-state">文章迁移完成后，会在这里按年份归档。</p>
+      <p class="empty-state">还没有文章。</p>
     {% endfor %}
   </div>
 
   <script id="archive-post-data" type="application/json">
     [
       {% for post in site.posts %}
-        {"title":{{ post.title | jsonify }},"url":{{ post.url | relative_url | jsonify }},"date":"{{ post.date | date: '%Y-%m-%d' }}"}{% unless forloop.last %},{% endunless %}
+        {"title":{{ post.title | jsonify }},"url":{{ post.url | relative_url | jsonify }},"date":"{{ post.date | date: '%Y-%m-%d' }}","cat":{{ post.categories | first | jsonify }}}{% unless forloop.last %},{% endunless %}
       {% endfor %}
     ]
   </script>
 
   <script>
+    // 年历：选中的那一年画 12 个小月历，写了文章的日子点上分类的颜色，点一下打开那篇
     (() => {
-      const dataElement = document.getElementById('archive-post-data')
-      const grid = document.querySelector('.calendar-grid')
-      const months = document.querySelector('.calendar-months')
-      const yearButtons = Array.from(document.querySelectorAll('.calendar-year'))
-      const yearPanels = Array.from(document.querySelectorAll('[data-year-panel]'))
-      if (!dataElement || !grid || !months || yearButtons.length === 0) return
+      const data = document.getElementById('archive-post-data')
+      const box = document.getElementById('archive-months')
+      const tabs = Array.from(document.querySelectorAll('.archive-tab'))
+      const panels = Array.from(document.querySelectorAll('[data-year-panel]'))
+      if (!data || !box || !tabs.length) return
+      const colors = { '日記の本番': 'honban', '日記の練習': 'renshu', 'うたかたの日々': 'utakata', '言葉と歩く日記': 'kotoba', '食べたり、歩いたり': 'tabe', 'zine': 'zine' }
+      const byDate = new Map()
+      JSON.parse(data.textContent).forEach((post) => byDate.set(post.date, [...(byDate.get(post.date) || []), post]))
+      const EN = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC']
+      const pad = (n) => String(n).padStart(2, '0')
 
-      const posts = JSON.parse(dataElement.textContent)
-      const postsByDate = new Map()
-      const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-      const dayLength = 24 * 60 * 60 * 1000
-
-      posts.forEach((post) => {
-        const items = postsByDate.get(post.date) || []
-        items.push(post)
-        postsByDate.set(post.date, items)
-      })
-
-      const dateKey = (date) => {
-        const year = date.getFullYear()
-        const month = String(date.getMonth() + 1).padStart(2, '0')
-        const day = String(date.getDate()).padStart(2, '0')
-        return `${year}-${month}-${day}`
-      }
-
-      const renderYear = (yearValue) => {
+      const render = (yearValue) => {
         const year = Number(yearValue)
-        const start = new Date(year, 0, 1)
-        start.setDate(start.getDate() - start.getDay())
-        const end = new Date(year, 11, 31)
-        end.setDate(end.getDate() + (6 - end.getDay()))
-        const totalDays = Math.round((end - start) / dayLength) + 1
-        const weekCount = totalDays / 7
-
-        grid.replaceChildren()
-        months.replaceChildren()
-        grid.style.gridTemplateColumns = `repeat(${weekCount}, var(--calendar-cell))`
-        months.style.gridTemplateColumns = `repeat(${weekCount}, var(--calendar-cell))`
-        grid.setAttribute('aria-label', `${year}年文章日历`)
-
-        monthNames.forEach((name, monthIndex) => {
-          const firstDay = new Date(year, monthIndex, 1)
-          const column = Math.floor(Math.round((firstDay - start) / dayLength) / 7) + 1
-          const label = document.createElement('span')
-          label.textContent = name
-          label.style.gridColumn = `${column} / span 4`
-          months.appendChild(label)
-        })
-
-        for (let index = 0; index < totalDays; index += 1) {
-          const date = new Date(start)
-          date.setDate(start.getDate() + index)
-          const key = dateKey(date)
-          const dayPosts = postsByDate.get(key) || []
-          const isSelectedYear = date.getFullYear() === year
-          const cell = dayPosts.length > 0 && isSelectedYear
-            ? document.createElement('a')
-            : document.createElement('span')
-
-          cell.className = 'calendar-day'
-          if (!isSelectedYear) {
-            cell.classList.add('is-outside')
-          } else if (dayPosts.length > 0) {
-            cell.classList.add('has-post', `level-${Math.min(dayPosts.length, 3)}`)
-            cell.href = dayPosts[0].url
-            const label = `${date.getMonth() + 1}月${date.getDate()}日 · ${dayPosts.map(post => post.title).join('、')}`
-            cell.title = label
-            cell.setAttribute('aria-label', label)
-          } else {
-            cell.setAttribute('aria-hidden', 'true')
-          }
-          grid.appendChild(cell)
-        }
-
-        yearButtons.forEach((button) => {
-          const active = button.dataset.year === String(year)
-          button.classList.toggle('is-active', active)
-          button.setAttribute('aria-selected', String(active))
-        })
-
-        yearPanels.forEach((panel) => {
-          panel.hidden = panel.dataset.yearPanel !== String(year)
-        })
-
-        // 屏幕放不下整年时：今年滑到今天附近，往年从 1 月开始
-        const scroller = document.querySelector('.calendar-scroll')
-        if (scroller) {
-          scroller.scrollLeft = 0
-          const now = new Date()
-          if (year === now.getFullYear() && scroller.scrollWidth > scroller.clientWidth) {
-            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
-            const todayCell = grid.children[Math.round((today - start) / dayLength)]
-            if (todayCell) {
-              const cellRight = todayCell.getBoundingClientRect().right - scroller.getBoundingClientRect().left
-              scroller.scrollLeft = Math.max(0, cellRight - scroller.clientWidth + 24)
+        box.replaceChildren()
+        for (let m = 0; m < 12; m += 1) {
+          const month = document.createElement('div')
+          month.className = 'archive-mcal'
+          const head = document.createElement('h3')
+          head.textContent = `${m + 1}月`
+          const small = document.createElement('small')
+          small.textContent = EN[m]
+          head.append(small)
+          const grid = document.createElement('div')
+          grid.className = 'archive-mgrid'
+          const first = new Date(year, m, 1).getDay()
+          const days = new Date(year, m + 1, 0).getDate()
+          for (let i = 0; i < first; i += 1) grid.append(Object.assign(document.createElement('i'), { className: 'pad' }))
+          for (let d = 1; d <= days; d += 1) {
+            const posts = byDate.get(`${year}-${pad(m + 1)}-${pad(d)}`)
+            if (posts) {
+              const a = document.createElement('a')
+              a.href = posts[0].url
+              a.className = `cat-${colors[posts[0].cat] || 'honban'}`
+              const label = `${m + 1}月${d}日 · ${posts.map((post) => post.title).join('、')}`
+              a.title = label
+              a.setAttribute('aria-label', label)
+              grid.append(a)
+            } else {
+              grid.append(document.createElement('i'))
             }
           }
+          month.append(head, grid)
+          box.append(month)
         }
+        tabs.forEach((tab) => tab.setAttribute('aria-selected', String(tab.dataset.year === String(year))))
+        panels.forEach((panel) => { panel.hidden = panel.dataset.yearPanel !== String(year) })
       }
 
-      yearButtons.forEach((button) => {
-        button.addEventListener('click', () => {
-          renderYear(button.dataset.year)
-        })
-      })
-
-      renderYear(yearButtons[0].dataset.year)
+      tabs.forEach((tab) => tab.addEventListener('click', () => render(tab.dataset.year)))
+      render(tabs[0].dataset.year)
     })()
   </script>
 </main>
 
 <style>
-  .archive-page {
-    width: min(860px, calc(100% - 4rem));
-  }
-
-  .archive-page h1.archive-kicker {
-    margin: 0 0 1.6rem;
-    color: var(--accent);
-    font-family: var(--sans);
-    font-size: .72rem;
-    font-weight: 500;
-    letter-spacing: .16em;
-    line-height: 1.5;
-  }
-
-  .archive-calendar {
-    margin-bottom: 3.2rem;
-  }
-
-  .archive-year-panel[hidden] {
-    display: none;
-  }
-
-  .archive-year-heading {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: .9rem;
-  }
-
-  .archive-year-heading .archive-year {
-    margin: 0;
-  }
-
-  .archive-year-heading > span {
+  .archive-page { width: min(880px, calc(100% - 2rem)); padding-top: 3.2rem; }
+  .archive-tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 -1px; padding-left: .8rem; }
+  .archive-tab {
+    padding: .5rem .9rem .45rem;
     color: var(--muted);
-    font-family: var(--sans);
-    font-size: .62rem;
-    letter-spacing: .12em;
-    white-space: nowrap;
+    background: var(--grid);
+    border: 1px solid var(--line);
+    border-bottom: 0;
+    border-radius: 6px 6px 0 0;
+    font: 600 .95rem/1 var(--hand);
+    cursor: pointer;
   }
-
-  .archive-list {
-    margin-top: 0;
+  .archive-tab small { margin-left: .25rem; font: 400 .72rem/1 var(--sans); }
+  .archive-tab[aria-selected="true"] { position: relative; z-index: 1; color: var(--ink); background: var(--card); border-top: 3px solid var(--stamp); }
+  .archive-tab:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+  .archive-yearbook { padding: 1.6rem 1.6rem 1.4rem; border: 1px solid var(--line); }
+  .archive-months { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.2rem 1rem; }
+  .archive-mcal h3 { margin: 0 0 .35rem; color: var(--ink); font: 600 .85rem/1 var(--hand); }
+  .archive-mcal h3 small { margin-left: .3rem; color: var(--muted); font: 600 .55rem/1 var(--sans); letter-spacing: .14em; }
+  .archive-mgrid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+  .archive-mgrid i { aspect-ratio: 1; border-radius: 50%; background: color-mix(in srgb, var(--muted) 14%, transparent); }
+  .archive-mgrid i.pad { background: none; }
+  .archive-mgrid a { aspect-ratio: 1; border-radius: 50%; background: var(--cc, var(--stamp)); }
+  .archive-mgrid a:hover, .archive-mgrid a:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .archive-legend { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: 1.2rem; color: var(--muted); font: 400 .8rem/1 var(--hand); }
+  .archive-legend span::before { content: ""; display: inline-block; width: .6rem; height: .6rem; margin-right: .35rem; border-radius: 50%; background: var(--cc); vertical-align: -.02rem; }
+  .archive-year-panels { margin-top: 2.4rem; }
+  .archive-year-panel { display: grid; gap: 2rem; }
+  .archive-year-panel[hidden] { display: none; }
+  .archive-month { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: 1rem; }
+  .archive-month-stamp {
+    align-self: start;
+    margin: 0;
+    padding: .3rem .6rem .25rem;
+    color: var(--stamp);
+    border: 1.5px solid currentColor;
+    border-radius: 4px;
+    font: 600 .95rem/1.2 var(--hand);
+    text-align: center;
+    transform: rotate(-3deg);
+    filter: url(#ink);
   }
+  .archive-month-stamp small { display: block; font: 600 .55rem/1.2 var(--sans); letter-spacing: .16em; }
+  .archive-month ul { margin: 0; padding: 0; list-style: none; }
+  .archive-month li { display: grid; grid-template-columns: 2.8rem minmax(0, 1fr) auto; gap: .8rem; align-items: baseline; padding: .5rem 0; border-bottom: 1px dashed var(--line); }
+  .archive-month time { color: var(--muted); font: 400 .85rem/1.6 var(--hand); }
+  .archive-month li > a:not(.nb-marker) { color: var(--ink); font-size: .98rem; line-height: 1.6; text-decoration: none; }
+  .archive-month li > a:not(.nb-marker):hover { color: var(--pen); }
+  .archive-month .nb-marker { font-size: .78rem; white-space: nowrap; }
 
-  .archive-list li {
-    grid-template-columns: 4.5rem minmax(0, 1fr) auto;
-    padding: .82rem 0;
-  }
-
-  .archive-list time {
-    font-variant-numeric: tabular-nums;
-  }
-
-  .archive-list a {
-    color: var(--body);
-    font-size: 1.02rem;
-    line-height: 1.5;
-    text-decoration-color: transparent;
-    transition: color .15s ease, text-decoration-color .15s ease;
-  }
-
-  .archive-list a:hover,
-  .archive-list a:focus-visible {
-    color: var(--accent);
-    text-decoration-color: var(--accent);
-  }
-
-  .archive-list small {
-    max-width: 11rem;
-    text-align: right;
-    line-height: 1.45;
-  }
-
-  @media (max-width: 640px) {
-    .archive-page {
-      width: min(100% - 2.2rem, 860px);
-    }
-
-    .archive-calendar {
-      margin-bottom: 2.6rem;
-    }
-
-    .archive-list li {
-      grid-template-columns: 3.6rem minmax(0, 1fr);
-      gap: .75rem;
-      padding: .72rem 0;
-    }
-
-    .archive-list small {
-      display: none;
-    }
-
-    .archive-list a {
-      font-size: .98rem;
-    }
+  @media (max-width: 720px) {
+    .archive-yearbook { padding: 1.2rem 1rem 1rem; }
+    .archive-months { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .archive-month { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+    .archive-month-stamp { justify-self: start; }
+    .archive-month li { grid-template-columns: 2.8rem minmax(0, 1fr); }
+    .archive-month .nb-marker { grid-column: 2; justify-self: start; }
   }
 </style>
