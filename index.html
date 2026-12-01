@@ -226,7 +226,19 @@ subscription: false
   }
 
   /* 文章：邮戳日期 / 贴上去的照片 / 文字 */
-  .home-feed { display: grid; gap: 3.2rem; align-content: start; }
+  /* 文章列表写在一张白纸上（和文章页同一种纸），每篇之间一条虚线；侧栏的东西还在格子纸上 */
+  .home-feed {
+    display: grid;
+    gap: 0;
+    align-content: start;
+    padding: 2.6rem 2.6rem 1.8rem;
+    background: var(--card);
+    box-shadow: 0 1px 2px var(--shadow), 0 14px 30px -18px var(--shadow);
+  }
+  .feed-post { padding: 2.2rem 0; border-bottom: 1px dashed #dcdcd2; }
+  .feed-post:first-child { padding-top: .6rem; }
+  .feed-post:last-of-type { border-bottom: 0; }
+  .feed-cover { background: #fff; }
   .feed-post {
     display: grid;
     grid-template-columns: 5.4rem 168px minmax(0, 1fr);
@@ -330,6 +342,7 @@ subscription: false
   }
 
   @media (max-width: 640px) {
+    .home-feed { padding: 1.8rem 1.1rem 1.2rem; }
     .feed-post, .feed-post.no-cover { grid-template-columns: 4.4rem minmax(0, 1fr); gap: 1rem 1.1rem; }
     .feed-date { grid-row: 1 / span 2; }
     .feed-cover, .feed-copy { grid-column: 2; }
