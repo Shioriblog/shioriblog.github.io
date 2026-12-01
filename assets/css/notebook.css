@@ -896,3 +896,13 @@ body.post-page .article-content h3.nb-leg::before { content: none; }
 /* 拍立得没有说明文字时，下面也留一条宽白边 */
 .nb-polaroid:not(:has(figcaption)) { padding-bottom: 2.8rem; }
 .article-content .nb-polaroid figcaption:empty { min-height: 2.8rem; padding: 0; }
+
+/* 小月历：这篇日记期间没有写的日子，盖一个灰色的章 */
+.article-content .nb-cal .nb-cal-grid span.skip {
+  justify-self: center;
+  width: 1.6rem;
+  color: #a3a9b0;
+  border: 1.5px solid #c3c7cc;
+  border-radius: 50% 46% 52% 48% / 48% 52% 46% 50%;
+  filter: url(#ink);
+}

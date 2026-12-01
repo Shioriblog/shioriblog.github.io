@@ -92,6 +92,8 @@
       if (parsed.length >= 3) {
         const { m, year } = parsed[0]
         const inMonth = new Map(parsed.filter((day) => day.m === m).map((day) => [day.d, day.id]))
+        const firstDay = Math.min(...inMonth.keys())
+        const lastDay = Math.max(...inMonth.keys())
         const calendar = el('nav', 'nb-cal')
         calendar.setAttribute('aria-label', '这篇日记写了哪几天')
         calendar.append(el('span', 'nb-pin'))
@@ -117,6 +119,11 @@
               target.classList.add('is-flash')
             })
             grid.append(a)
+          } else if (d > firstDay && d < lastDay) {
+            // 这篇日记期间、没有写的日子：盖一个灰色的章
+            const skipped = el('span', 'skip', String(d))
+            skipped.setAttribute('aria-label', `${m}月${d}日（没有写）`)
+            grid.append(skipped)
           } else {
             grid.append(el('span', null, String(d)))
           }
