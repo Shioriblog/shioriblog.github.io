@@ -8,11 +8,13 @@
     {% if robots_meta %}<meta name="robots" content="{{ robots_meta }}">{% endif %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+SC:wght@400;500&family=Source+Serif+4:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="{{ '/assets/images/shiori-icon.png' | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
     <link rel="stylesheet" href="{{ '/assets/css/fonts.css' | relative_url }}?v={{ site.time | date: '%s' }}">
     {% if page.layout == 'post' %}<link rel="stylesheet" href="{{ '/assets/css/likes.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% endif %}
+    {% comment %} 手帐风格（2026.12 改版）：放在最后，盖过上面几个样式表 {% endcomment %}
+    <link rel="stylesheet" href="{{ '/assets/css/notebook.css' | relative_url }}?v={{ site.time | date: '%s' }}">
     <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/newsletter.xml' | relative_url }}">
     {% seo %}
 
@@ -60,6 +62,15 @@
     {% endif %}
   {% endif %}
   <body{% unless body_classes == '' %} class="{{ body_classes | strip }}"{% endunless %}>
+    {% comment %} 印章的墨迹效果：边缘有点毛、墨色不均（邮戳日期、印章、名章都用它） {% endcomment %}
+    <svg class="ink-filter" width="0" height="0" aria-hidden="true" focusable="false">
+      <filter id="ink" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" result="rough"/>
+        <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 2.05" result="spots"/>
+        <feComposite in="rough" in2="spots" operator="in"/>
+      </filter>
+    </svg>
     {% include header.html %}
     {{ content }}
     {% include footer.html %}

@@ -1,27 +1,55 @@
 ---
 layout: default
 ---
-<main class="article-shell" id="content">
+{% comment %}
+  文章页三种样子：游记（食べたり、歩いたり，开头是一张车票）、日记（正文里有 diary-entry-date 日期小标题）、普通文章
+{% endcomment %}
+{% if page.categories contains '食べたり、歩いたり' %}{% assign post_type = 'travel' %}{% elsif content contains 'class="diary-entry-date"' %}{% assign post_type = 'diary' %}{% else %}{% assign post_type = 'essay' %}{% endif %}
+{% assign has_visible_tags = false %}
+{% for tag in page.tags %}{% unless tag == 'featured' %}{% assign has_visible_tags = true %}{% endunless %}{% endfor %}
+{% assign primary_category = page.categories | first %}
+<main class="article-shell post-type-{{ post_type }}" id="content">
+  <div class="article-ribbon" aria-hidden="true"></div>
   <article>
-    <header>
-      {% if page.categories.size > 0 %}
-        <p class="eyebrow">
-          {% for category in page.categories %}
-            <a href="{% if category == '食べたり、歩いたり' %}{{ '/travel/' | relative_url }}{% elsif category == 'zine' %}{{ '/zines/' | relative_url }}{% elsif category == '日記の本番' %}{{ '/categories/honban/' | relative_url }}{% elsif category == '日記の練習' %}{{ '/categories/daily/' | relative_url }}{% elsif category == 'うたかたの日々' %}{{ '/categories/utakata/' | relative_url }}{% elsif category == '言葉と歩く日記' %}{{ '/categories/words/' | relative_url }}{% else %}{{ '/categories/' | relative_url }}{% endif %}">{{ category }}</a>{% unless forloop.last %} · {% endunless %}
-          {% endfor %}
-        </p>
-      {% endif %}
-      <h1>{{ page.title }}</h1>
-      {% assign display_date = page.date %}
+    {% if post_type == 'travel' %}
+      {% assign trip_date = page.travel_date | default: page.date %}
+      <header class="article-head ticket nb-card" data-trip-year="{{ trip_date | date: '%Y' }}">
+        <div class="ticket-main">
+          <p class="eyebrow">{% for category in page.categories %}{% include cat-link.html cat=category %}{% endfor %}</p>
+          <h1>{{ page.title }}</h1>
+          {% if page.travel_city %}<p class="ticket-city">{{ page.travel_city }}</p>{% endif %}
+          {% if page.travel_place %}<p class="ticket-place">{{ page.travel_place }}</p>{% endif %}
+          {% if page.travel_route and page.travel_route.size > 1 %}
+            <p class="ticket-route" aria-label="路线">{% for stop in page.travel_route %}<span>{{ stop }}</span>{% unless forloop.last %}<i aria-hidden="true"></i>{% endunless %}{% endfor %}</p>
+          {% endif %}
+        </div>
+        <div class="ticket-stub">
+          <small>DATE</small>
+          <b id="ticket-dates">{{ trip_date | date: '%Y.%m.%d' }}</b>
+          <span class="ticket-days" id="ticket-days" hidden></span>
+        </div>
+      </header>
       <p class="article-info">
-        <span class="article-info-item"><time datetime="{{ display_date | date_to_xmlschema }}">{{ display_date | date: '%Y.%m.%d' }}</time></span>
-        <span class="article-info-divider" aria-hidden="true">·</span>
-        <span class="article-info-item article-reading-time" id="article-reading-time">
-          <svg class="article-info-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3.2 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span id="article-reading-text">正在计算字数…</span>
-        </span>
+        <time class="sr-only" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time>
+        <span class="article-reading-time" id="article-reading-time"><span id="article-reading-text">正在计算字数…</span></span>
+        {% if has_visible_tags %}{% for tag in page.tags %}{% unless tag == 'featured' %}<a class="article-tag" href="{{ '/categories/' | relative_url }}?category={{ primary_category | url_encode }}&tag={{ tag | url_encode }}">#{{ tag }}</a>{% endunless %}{% endfor %}{% endif %}
       </p>
-    </header>
+    {% else %}
+      <header class="article-head">
+        <div class="article-stamp">{% include stamp.html date=page.date tilt="-9deg" %}</div>
+        <div class="article-head-text">
+          {% if page.categories.size > 0 %}
+            <p class="eyebrow">{% for category in page.categories %}{% include cat-link.html cat=category %}{% endfor %}</p>
+          {% endif %}
+          <h1>{{ page.title }}</h1>
+          <p class="article-info">
+            <time class="sr-only" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time>
+            <span class="article-reading-time" id="article-reading-time"><span id="article-reading-text">正在计算字数…</span></span>
+            {% if has_visible_tags %}{% for tag in page.tags %}{% unless tag == 'featured' %}<a class="article-tag" href="{{ '/categories/' | relative_url }}?category={{ primary_category | url_encode }}&tag={{ tag | url_encode }}">#{{ tag }}</a>{% endunless %}{% endfor %}{% endif %}
+          </p>
+        </div>
+      </header>
+    {% endif %}
     {% comment %}
       引文的写法约定（在 Markdown 里照常写即可）：
       > 原文
@@ -30,6 +58,7 @@ layout: default
     {% endcomment %}
     {% assign article_html = content | replace: '<img ', '<img loading="lazy" decoding="async" ' | replace: '<br /><em>（', '<em class="quote-translation">（' | replace: '<br /><em>(', '<em class="quote-translation">(' | replace: '<br />—— ', '</p><p class="quote-source">—— ' | replace: '<p>—— ', '<p class="quote-source">—— ' | replace: '<span class="conversation-speaker">S</span>', '<span class="conversation-speaker is-self">S</span>' %}
     <div class="article-content">{{ article_html }}</div>
+    <div class="article-end" aria-hidden="true"><span class="hanko">栞</span></div>
 
     <div class="article-endmatter" aria-label="文章相关信息">
     {% comment %} 文末顺序：喜欢 → 标签 → 版权和反馈（小字） {% endcomment %}
@@ -54,44 +83,18 @@ layout: default
       ></div>
     </div>
 
-    {% assign has_visible_tags = false %}
-    {% for tag in page.tags %}
-      {% unless tag == 'featured' %}
-        {% assign has_visible_tags = true %}
-      {% endunless %}
-    {% endfor %}
-    {% if has_visible_tags %}
-      <div class="article-tags" aria-label="文章标签">
-        <span class="article-tags-label">TAGS</span>
-        <div class="article-tags-list">
-          {% assign primary_category = page.categories | first %}
-          {% for tag in page.tags %}
-            {% unless tag == 'featured' %}
-              <a href="{{ '/categories/' | relative_url }}?category={{ primary_category | url_encode }}&tag={{ tag | url_encode }}">{{ tag }}</a>
-            {% endunless %}
-          {% endfor %}
-        </div>
-      </div>
-    {% endif %}
-
       <footer class="article-copyright" aria-label="文章版权与反馈">
         <p>© Shiori 栞 · All rights reserved · 给这个博客一点反馈 → <a href="https://docs.google.com/forms/d/e/1FAIpQLSfvrh7kUD01h4HPE1ecbRLPFcDISm2tCY-r0zif0h6fe-2COA/viewform" target="_blank" rel="noopener noreferrer"><strong>填写问卷</strong></a></p>
       </footer>
 
     <nav class="article-nav" aria-label="相邻文章">
-      {% if page.previous %}<a class="article-nav-prev" href="{{ page.previous.url | relative_url }}"><span class="article-nav-label">上一篇</span><span class="article-nav-title">← {{ page.previous.title }}</span></a>{% else %}<span></span>{% endif %}
-      {% if page.next %}<a class="article-nav-next" href="{{ page.next.url | relative_url }}"><span class="article-nav-label">下一篇</span><span class="article-nav-title">{{ page.next.title }} →</span></a>{% endif %}
+      {% if page.previous %}<a class="article-nav-prev" href="{{ page.previous.url | relative_url }}"><span class="article-nav-label">← 上一篇</span><span class="article-nav-title">{{ page.previous.title }}</span></a>{% else %}<span></span>{% endif %}
+      {% if page.next %}<a class="article-nav-next" href="{{ page.next.url | relative_url }}"><span class="article-nav-label">下一篇 →</span><span class="article-nav-title">{{ page.next.title }}</span></a>{% endif %}
     </nav>
 
     </div>
   </article>
 
-  <aside class="article-toc" id="article-toc" aria-label="文章目录" hidden>
-    <p class="article-toc-title">ON THIS PAGE</p>
-    <nav aria-label="文中小标题">
-      <ol id="article-toc-list"></ol>
-    </nav>
-  </aside>
 
   {% include comments.html %}
 
@@ -118,109 +121,11 @@ layout: default
         ? `${(count / 1000).toFixed(2).replace(/\.?0+$/, '')}K`
         : String(count)
 
-      output.textContent = `本文总计约 ${displayCount} 字，阅读约需 ${minutes} 分钟`
+      output.textContent = `约 ${displayCount} 字 · 读完约 ${minutes} 分钟`
     })()
   </script>
 
-  <script>
-    // 月记：有 3 个以上 <h3 class="diary-entry-date"> 时，在第一天前面生成「DAYS 3 4 5 …」索引（这时右侧目录不显示）
-    (() => {
-      const content = document.querySelector('.article-content')
-      if (!content) return
-      const days = Array.from(content.querySelectorAll('h3.diary-entry-date'))
-      if (days.length < 3) return
-
-      const nav = document.createElement('nav')
-      nav.className = 'diary-index'
-      nav.setAttribute('aria-label', '日期索引')
-      const label = document.createElement('span')
-      label.className = 'diary-index-label'
-      label.textContent = 'DAYS'
-      nav.appendChild(label)
-
-      days.forEach((heading, index) => {
-        const match = heading.textContent.match(/(\d+)月(\d+)日/)
-        if (!heading.id) heading.id = match ? `day-${match[1]}-${match[2]}` : `day-${index + 1}`
-        const link = document.createElement('a')
-        link.href = `#${heading.id}`
-        link.textContent = match ? match[2] : String(index + 1)
-        link.setAttribute('aria-label', heading.textContent.trim())
-        nav.appendChild(link)
-      })
-
-      days[0].before(nav)
-    })()
-  </script>
-
-  <script>
-    (() => {
-      const content = document.querySelector('.article-content')
-      const toc = document.getElementById('article-toc')
-      const list = document.getElementById('article-toc-list')
-      if (!content || !toc || !list) return
-
-      // 月记已经有正文里的「DAYS」日期索引，右侧不再重复列出每一天
-      if (content.querySelector('.diary-index')) return
-
-      const headings = Array.from(content.querySelectorAll('h2, h3'))
-      if (headings.length < 2) return
-
-      const usedIds = new Set(Array.from(document.querySelectorAll('[id]')).map((element) => element.id))
-
-      headings.forEach((heading, index) => {
-        if (!heading.id) {
-          let id = `section-${index + 1}`
-          let suffix = 2
-          while (usedIds.has(id)) {
-            id = `section-${index + 1}-${suffix}`
-            suffix += 1
-          }
-          heading.id = id
-          usedIds.add(id)
-        }
-
-        const item = document.createElement('li')
-        if (heading.tagName === 'H3') item.classList.add('is-subheading')
-
-        const link = document.createElement('a')
-        link.href = `#${heading.id}`
-        link.textContent = heading.textContent.trim()
-        link.dataset.target = heading.id
-
-        item.appendChild(link)
-        list.appendChild(item)
-      })
-
-      toc.hidden = false
-
-      const links = Array.from(list.querySelectorAll('a'))
-      const setActive = (id) => {
-        links.forEach((link) => {
-          const active = link.dataset.target === id
-          link.classList.toggle('is-active', active)
-          if (active) link.setAttribute('aria-current', 'location')
-          else link.removeAttribute('aria-current')
-        })
-      }
-
-      const updateActiveHeading = () => {
-        const marker = window.innerHeight * 0.28
-        let active = headings[0]
-        headings.forEach((heading) => {
-          if (heading.getBoundingClientRect().top <= marker) active = heading
-        })
-        setActive(active.id)
-      }
-
-      links.forEach((link) => {
-        link.addEventListener('click', () => setActive(link.dataset.target))
-      })
-
-      updateActiveHeading()
-      window.addEventListener('scroll', updateActiveHeading, { passive: true })
-      window.addEventListener('resize', updateActiveHeading)
-    })()
-  </script>
+  {% include post-notebook.html %}
 
   <script>
     (() => {
@@ -282,250 +187,14 @@ layout: default
 </main>
 
 <style>
-  .article-info {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: .35rem .55rem;
-    margin: 0;
-  }
-
-  .article-info-item {
-    display: inline-flex;
-    align-items: center;
-  }
-
-  .article-info-divider {
-    color: var(--line);
-  }
-
-  .article-reading-time {
-    gap: .32rem;
-  }
-
-  .article-info-icon {
-    width: 13px;
-    height: 13px;
-    flex: 0 0 13px;
-  }
-
-  .article-content h2,
-  .article-content h3 {
-    scroll-margin-top: 2rem;
-  }
-
-  .article-toc {
-    position: fixed;
-    top: 28vh;
-    left: calc(50% + 365px);
-    width: min(210px, calc(50vw - 390px));
-    max-height: 55vh;
-    overflow-y: auto;
-    padding-left: 1rem;
-    border-left: 1px solid var(--line);
-    font-family: var(--sans);
-  }
-
-  .article-toc[hidden] {
-    display: none;
-  }
-
-  .article-toc-title {
-    margin: 0 0 .75rem;
-    color: var(--muted);
-    font-size: .62rem;
-    font-weight: 500;
-    letter-spacing: .12em;
-  }
-
-  .article-toc ol {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .article-toc li {
-    margin: 0 0 .52rem;
-    line-height: 1.45;
-  }
-
-  .article-toc li.is-subheading {
-    padding-left: .75rem;
-  }
-
-  .article-toc a {
-    display: block;
-    color: var(--muted);
-    font-size: .7rem;
-    text-decoration: none;
-    transition: color .15s ease;
-  }
-
-  .article-toc a:hover,
-  .article-toc a.is-active {
-    color: var(--accent);
-  }
-
-  .article-toc a.is-active {
-    font-weight: 500;
-  }
-
-  .article-endmatter {
-    margin-top: 4.2rem;
-    padding-top: 2.1rem;
-    border-top: 1px solid var(--line);
-  }
-
-  .article-endmatter .article-tags {
-    margin: 0;
-  }
-
-  .article-endmatter .article-nav {
-    margin-top: 3rem;
-  }
-
-  .article-endmatter .article-copyright {
-    margin: 1.6rem 0 0;
-    color: var(--muted);
-    font-family: var(--sans);
-    font-size: .72rem;
-    line-height: 1.55;
-    opacity: .82;
-  }
-
-  .article-endmatter .article-copyright::before {
-    display: none;
-  }
-
-  .article-endmatter .article-copyright p {
-    margin: 0;
-  }
-
-  .article-endmatter .article-copyright a {
-    color: var(--accent);
-    text-decoration: none;
-  }
-
-  .article-endmatter .article-copyright a strong {
-    font-weight: 600;
-  }
-
-  .article-endmatter .article-copyright a:hover,
-  .article-endmatter .article-copyright a:focus-visible {
-    text-decoration: underline;
-    text-underline-offset: .22em;
-  }
-
-  .post-page .site-footer {
-    margin-top: 1.8rem;
-    padding-top: 1.9rem;
-    border-top-color: #d8d3cc;
-  }
-
-  .article-tags {
-    display: flex;
-    align-items: baseline;
-    gap: .9rem;
-    margin-top: 2.4rem;
-    font-family: var(--sans);
-    font-size: .72rem;
-  }
-
-  .article-tags-label {
-    flex: 0 0 auto;
-    color: var(--muted);
-    letter-spacing: .12em;
-  }
-
-  .article-tags-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .35rem .8rem;
-  }
-
-  .article-tags-list a,
-  .article-tags-list span {
-    color: var(--accent);
-    text-decoration: none;
-  }
-
-  .article-tags-list a:hover {
-    text-decoration: underline;
-    text-underline-offset: .22em;
-  }
-
-  /* 读完第一眼看到的：居中的「喜欢」 */
-  .article-like {
-    display: none;
-    justify-content: center;
-    align-items: center;
-    margin: 0 0 2.2rem;
-    font-family: var(--sans);
-    font-size: .78rem;
-  }
-
-  .article-like .post-like-button {
-    gap: .5rem;
-    padding: .6rem 1.15rem;
-    font-size: .84rem;
-  }
-
-  .article-like .post-like-heart {
-    font-size: 1.15rem;
-  }
-
-  /* 上一篇／下一篇 */
-  .article-nav a {
-    display: flex;
-    flex-direction: column;
-    gap: .3rem;
-    max-width: 48%;
-    color: var(--accent);
-    text-decoration: none;
-  }
-
-  .article-nav .article-nav-next {
-    margin-left: auto;
-    align-items: flex-end;
-    text-align: right;
-  }
-
-  .article-nav-label {
-    color: var(--muted);
-    font-family: var(--sans);
-    font-size: .72rem;
-    letter-spacing: .08em;
-  }
-
-  .article-nav-title {
-    font-size: .9rem;
-    line-height: 1.55;
-  }
-
-  .article-nav a:hover .article-nav-title,
-  .article-nav a:focus-visible .article-nav-title {
-    text-decoration: underline;
-    text-underline-offset: .22em;
-  }
-
+  /* 文章页的版式在 assets/css/notebook.css；这里只留看大图和「喜欢」按钮的显示逻辑 */
+  .article-like { display: none; justify-content: center; align-items: center; }
   .article-like:has(button),
-  .article-like:has([role="button"]) {
-    display: flex;
-  }
+  .article-like:has([role="button"]) { display: flex; }
+  .article-like > div { display: inline-flex; align-items: center; }
 
-  .article-like > div {
-    display: inline-flex;
-    align-items: center;
-  }
-
-  .article-zoomable-image {
-    cursor: zoom-in;
-  }
-
-  .article-zoomable-image:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-  }
+  .article-zoomable-image { cursor: zoom-in; }
+  .article-zoomable-image:focus-visible { outline: 2px solid var(--pen); outline-offset: 3px; }
 
   .image-lightbox {
     position: fixed;
@@ -537,11 +206,7 @@ layout: default
     padding: 2.5rem;
     background: rgba(18, 18, 17, .92);
   }
-
-  .image-lightbox[hidden] {
-    display: none;
-  }
-
+  .image-lightbox[hidden] { display: none; }
   .image-lightbox img {
     display: block;
     width: auto;
@@ -551,7 +216,6 @@ layout: default
     object-fit: contain;
     box-shadow: 0 10px 45px rgba(0, 0, 0, .28);
   }
-
   .image-lightbox-close {
     position: fixed;
     top: 1rem;
@@ -569,33 +233,8 @@ layout: default
     line-height: 1;
     cursor: pointer;
   }
-
-  @media (max-width: 1120px) {
-    .article-toc {
-      display: none;
-    }
-  }
-
   @media (max-width: 520px) {
-    .article-nav a {
-      max-width: 100%;
-    }
-
-    .article-info-divider {
-      display: none;
-    }
-
-    .article-reading-time {
-      flex-basis: 100%;
-    }
-
-    .image-lightbox {
-      padding: 1rem;
-    }
-
-    .image-lightbox img {
-      max-width: 96vw;
-      max-height: 88vh;
-    }
+    .image-lightbox { padding: 1rem; }
+    .image-lightbox img { max-width: 96vw; max-height: 88vh; }
   }
 </style>
