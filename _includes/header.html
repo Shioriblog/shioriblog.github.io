@@ -23,10 +23,10 @@
       </li>
     </ul>
   </nav>
-  {% comment %} 网站名：像贴在本子封面上的一张标签。首页大一点，带一句介绍 {% endcomment %}
+  {% comment %} 网站名：像贴在本子封面上的一张标签，下面一行副标题（_config.yml 的 tagline）。首页大一点 {% endcomment %}
   <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}首页">
     <span class="brand-name">{{ site.title }}</span>
-    {% if page.nav == 'home' %}<span class="brand-subtitle">{{ site.description }}</span>{% endif %}
+    <span class="brand-subtitle">{{ site.tagline }}</span>
   </a>
 </header>
 

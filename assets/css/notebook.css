@@ -197,14 +197,16 @@ a.nb-marker:hover { color: var(--ink); background-color: color-mix(in srgb, var(
 .home-page .site-header { gap: 1.4rem; }
 .home-page .site-header .brand { padding: 1rem 2.4rem .9rem; outline-offset: 4px; }
 .home-page .site-header .brand-name { font-size: 2rem; letter-spacing: .12em; }
+.site-header .brand-subtitle,
 .home-page .site-header .brand-subtitle {
   display: block;
   margin: 0;
   white-space: normal;
   color: var(--muted);
-  font: 400 .9rem/1.6 var(--hand);
-  letter-spacing: .02em;
+  font: 400 .8rem/1.6 var(--hand);
+  letter-spacing: .04em;
 }
+.home-page .site-header .brand-subtitle { font-size: .95rem; }
 
 /* ---------- 页脚 ---------- */
 .site-footer {
@@ -291,6 +293,7 @@ a.nb-marker:hover { color: var(--ink); background-color: color-mix(in srgb, var(
   .site-header nav a, .site-header nav a[aria-current="page"] { font-size: .92rem; }
   .home-page .site-header .brand { padding: .8rem 1.4rem .7rem; }
   .home-page .site-header .brand-name { font-size: 1.6rem; }
+  .site-header .brand-subtitle,
   .home-page .site-header .brand-subtitle { font-size: .8rem; text-align: center; }
   .site-header { padding-top: 1.8rem; }
   .nb-stamp { width: 64px; height: 64px; }
