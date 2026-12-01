@@ -88,12 +88,29 @@
         }
       })
 
+      // 正文里，两天日记之间没有写的日子：盖一排灰色的日期章（没有虚线）
+      parsed.forEach((day, i) => {
+        const prev = parsed[i - 1]
+        if (!prev) return
+        const from = new Date(prev.year, prev.m - 1, prev.d)
+        const to = new Date(day.year, day.m - 1, day.d)
+        const gap = Math.round((to - from) / 86400000) - 1
+        if (gap < 1 || gap > 20) return
+        const row = el('div', 'nb-skipped')
+        row.setAttribute('aria-label', `没有写的日子：${gap} 天`)
+        for (let k = 1; k <= gap; k++) {
+          const date = new Date(from.getFullYear(), from.getMonth(), from.getDate() + k)
+          const wd = date.getDay()
+          row.append(stampNode(date.getMonth() + 1, date.getDate(), `${WD_JA[wd]} ${WD_EN[wd]}`))
+        }
+        const heading = document.getElementById(day.id)
+        if (heading) heading.before(row)
+      })
+
       // 小月历：写了日记的日子画圈，点了跳过去（至少 3 天才放）。像一张小卡片，用图钉钉在标题下面
       if (parsed.length >= 3) {
         const { m, year } = parsed[0]
         const inMonth = new Map(parsed.filter((day) => day.m === m).map((day) => [day.d, day.id]))
-        const firstDay = Math.min(...inMonth.keys())
-        const lastDay = Math.max(...inMonth.keys())
         const calendar = el('nav', 'nb-cal')
         calendar.setAttribute('aria-label', '这篇日记写了哪几天')
         calendar.append(el('span', 'nb-pin'))
@@ -119,11 +136,6 @@
               target.classList.add('is-flash')
             })
             grid.append(a)
-          } else if (d > firstDay && d < lastDay) {
-            // 这篇日记期间、没有写的日子：盖一个灰色的章
-            const skipped = el('span', 'skip', String(d))
-            skipped.setAttribute('aria-label', `${m}月${d}日（没有写）`)
-            grid.append(skipped)
           } else {
             grid.append(el('span', null, String(d)))
           }
