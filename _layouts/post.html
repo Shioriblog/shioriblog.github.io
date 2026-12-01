@@ -11,7 +11,7 @@ layout: default
 <main class="article-shell post-type-{{ post_type }}" id="content">
   <article>
     {% comment %} 普通文章：标题、正文写在一整张白纸上（.article-sheet.is-paper）；日记、游记直接写在格子纸上 {% endcomment %}
-    <div class="article-sheet{% if post_type == 'essay' %} is-paper{% endif %}">
+    <div class="article-sheet{% if post_type == 'essay' or post_type == 'diary' %} is-paper{% endif %}">
     <div class="article-ribbon" aria-hidden="true"></div>
     {% if post_type == 'travel' %}
       {% assign trip_date = page.travel_date | default: page.date %}

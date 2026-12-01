@@ -709,7 +709,8 @@ body.post-page .article-content h3.nb-leg::before { content: none; }
 /* ==========================================================================
    普通文章：一整张白纸
    ========================================================================== */
-.article-shell.post-type-essay { width: min(760px, calc(100% - 2rem)); padding-top: 3.8rem; }
+.article-shell.post-type-essay,
+.article-shell.post-type-diary { width: min(760px, calc(100% - 2rem)); padding-top: 3.8rem; }
 .article-sheet { position: relative; }
 .article-sheet.is-paper {
   padding: 3.6rem 3.4rem 2.6rem;
@@ -745,7 +746,8 @@ body.post-page .article-content h3.nb-leg::before { content: none; }
 .article-dot-tape .d { font: 600 2rem/1 var(--hand); }
 
 /* 白纸上的照片：拍立得 */
-.post-type-essay .article-content figure.nb-photo { margin: 2.6rem auto 2.8rem; }
+.post-type-essay .article-content figure.nb-photo,
+.post-type-diary .article-content figure.nb-photo { margin: 2.6rem auto 2.8rem; }
 .nb-polaroid {
   width: 360px;
   max-width: 100%;
@@ -778,7 +780,7 @@ body.post-page .article-content h3.nb-leg::before { content: none; }
   font: 400 .9rem/1.5 var(--hand);
   text-align: center;
 }
-.post-type-essay .article-content .nb-polaroid + figcaption { display: none; }
+.article-content .nb-polaroid + figcaption { display: none; }
 
 /* 白纸上的引用：一小张横线纸，字写在横线上 */
 .post-type-essay .article-content blockquote:not(.diary-epigraph),
@@ -799,10 +801,94 @@ body.post-page .article-content h3.nb-leg::before { content: none; }
   .article-sheet.is-paper .article-ribbon { right: 1.4rem; }
 }
 @media (max-width: 640px) {
-  .article-shell.post-type-essay { width: calc(100% - 1.6rem); padding-top: 3rem; }
+  .article-shell.post-type-essay,
+  .article-shell.post-type-diary { width: calc(100% - 1.6rem); padding-top: 3rem; }
   .article-sheet.is-paper { padding: 3rem 1.2rem 2rem; }
   .article-sheet.is-paper .article-ribbon { right: 1rem; height: 76px; width: 13px; }
   .article-dot-tape { top: -24px; left: -6px; width: 76px; height: 76px; }
   .article-dot-tape .d { font-size: 1.6rem; }
   .nb-polaroid { width: 300px; }
+}
+
+
+/* ==========================================================================
+   日记：也写在一整张白纸上（标题旁是圆形邮戳）
+   ========================================================================== */
+.post-type-diary .article-sheet.is-paper { padding-top: 3rem; }
+.post-type-diary .article-head:not(.ticket) { margin-bottom: 2rem; }
+
+/* 小月历：一张小卡片，用一颗图钉钉在标题下面、引子上面 */
+.article-content .nb-cal {
+  position: relative;
+  width: min(300px, 100%);
+  margin: .6rem auto 2.4rem;
+  padding: 1.1rem .9rem .8rem;
+  background: var(--paper);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .12), 0 10px 18px -12px rgba(0, 0, 0, .22);
+  transform: rotate(-1.2deg);
+}
+.nb-pin {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #eaa797 0 16%, #c0533f 22% 62%, #973b2c 100%);
+  box-shadow: 2px 4px 4px rgba(0, 0, 0, .22);
+}
+.article-content .nb-cal .nb-cal-grid span,
+.article-content .nb-cal .nb-cal-grid a { height: 1.6rem; font-size: .74rem; }
+.article-content .nb-cal .nb-cal-grid .wd { height: auto; }
+.article-content .nb-cal .nb-cal-grid a { width: 1.6rem; }
+.post-type-diary .article-content .diary-lede { margin: 0 0 1.6rem; }
+
+/* 日记里的引用（开头的俳句题词也一样）：不要底色、胶带和阴影，左边一条竖线，字写在横线上 */
+.post-type-diary .article-content blockquote,
+.post-type-diary .article-content blockquote.diary-epigraph {
+  position: relative;
+  margin: 1.8rem 0 2rem;
+  padding: .95rem 1.4rem;
+  border: 0;
+  border-left: 2px solid var(--pen);
+  background-color: transparent;
+  background-image: linear-gradient(transparent calc(1.9rem - 1px), #e3e3dc calc(1.9rem - 1px));
+  background-size: calc(100% - 2.8rem) 1.9rem;
+  background-position: 1.4rem .95rem;
+  background-repeat: repeat-y;
+  box-shadow: none;
+  transform: none;
+  color: var(--ink);
+  font-size: .98rem;
+  line-height: 1.9rem;
+}
+.post-type-diary .article-content blockquote.diary-epigraph { margin-top: 0; }
+.post-type-diary .article-content blockquote::before { content: none; display: none; }
+.post-type-diary .article-content blockquote p,
+.post-type-diary .article-content blockquote .quote-translation,
+.post-type-diary .article-content blockquote .quote-source { margin: 0; line-height: 1.9rem; text-align: left; }
+.post-type-diary .article-content blockquote .quote-source { text-align: right; }
+
+/* 白纸上的对话：不要横线和阴影，一圈细框 */
+.article-sheet.is-paper .article-content .conversation-log,
+.article-sheet.is-paper .article-content .conversation-log.diary-conversation {
+  padding: .7rem 1.2rem;
+  border: 1px solid var(--line);
+  background: transparent;
+  background-image: none;
+  box-shadow: none;
+  line-height: 1.9;
+}
+.article-sheet.is-paper .article-content .diary-conversation .conversation-turn { margin: 0; padding: .25rem 0; }
+.article-sheet.is-paper .article-content .diary-conversation .conversation-speaker { margin-top: .3rem; }
+
+/* 从小月历跳过来：那一天的日期印章亮一下 */
+@keyframes nb-day-flash {
+  0% { background: rgba(180, 81, 61, .18); }
+  100% { background: transparent; }
+}
+.article-content h3.diary-entry-date.is-flash .nb-ds { animation: nb-day-flash 1.6s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .article-content h3.diary-entry-date.is-flash .nb-ds { animation: none; background: rgba(180, 81, 61, .12); }
 }

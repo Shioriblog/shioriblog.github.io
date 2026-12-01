@@ -47,7 +47,7 @@
       }
       figure.classList.add('nb-photo')
       figure.removeAttribute('style')
-      if (type === 'essay') {
+      if (type === 'essay' || type === 'diary') {
         // 白纸上的照片：拍立得，说明写在下面的白边里
         const polaroid = document.createElement('div')
         polaroid.className = 'nb-polaroid'
@@ -88,13 +88,13 @@
         }
       })
 
-      // 小月历：写了日记的日子画圈，点了跳过去（至少 3 天才放）
-      let calendar = null
+      // 小月历：写了日记的日子画圈，点了跳过去（至少 3 天才放）。像一张小卡片，用图钉钉在标题下面
       if (parsed.length >= 3) {
         const { m, year } = parsed[0]
         const inMonth = new Map(parsed.filter((day) => day.m === m).map((day) => [day.d, day.id]))
-        calendar = el('nav', 'nb-cal nb-card')
+        const calendar = el('nav', 'nb-cal')
         calendar.setAttribute('aria-label', '这篇日记写了哪几天')
+        calendar.append(el('span', 'nb-pin'))
         const head = el('div', 'nb-cal-head')
         head.append(el('b', null, ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'][m - 1] + '月'))
         head.append(el('span', null, `${new Date(year, m - 1, 1).toLocaleString('en', { month: 'short' }).toUpperCase()} ${year}`))
@@ -108,42 +108,22 @@
             const a = el('a', null, String(d))
             a.href = `#${inMonth.get(d)}`
             a.setAttribute('aria-label', `${m}月${d}日`)
+            a.addEventListener('click', () => {
+              // 跳过去以后，那一天的日期印章亮一下
+              const target = document.getElementById(inMonth.get(d))
+              if (!target) return
+              target.classList.remove('is-flash')
+              void target.offsetWidth
+              target.classList.add('is-flash')
+            })
             grid.append(a)
           } else {
             grid.append(el('span', null, String(d)))
           }
         }
         calendar.append(head, grid)
-      }
-
-      // 开头的俳句：竖排写在一张贴着胶带的卡片上，旁边是翻译和作者
-      // 普通文章（白纸）开头的题词保持引用的样子（方格纸），只有日记做成俳句卡片
-      const epigraph = type === 'diary' ? content.querySelector('blockquote.diary-epigraph') : null
-      let card = null
-      if (epigraph) {
-        const firstP = epigraph.querySelector('p')
-        const translation = epigraph.querySelector('.quote-translation')
-        const source = epigraph.querySelector('.quote-source')
-        let original = ''
-        if (firstP) firstP.childNodes.forEach((node) => { if (node.nodeType === 3 || (node.nodeType === 1 && !node.classList.contains('quote-translation') && node.tagName !== 'BR')) original += node.textContent })
-        original = original.trim()
-        if (original) {
-          card = el('figure', 'nb-haiku nb-card nb-tape')
-          const jp = el('div', original.length <= 20 ? 'jp is-vertical' : 'jp', original)
-          jp.lang = 'ja'
-          const caption = el('figcaption')
-          if (translation) caption.append(el('p', 'zh', translation.textContent.replace(/^[（(]\s*|\s*[）)]$/g, '')))
-          if (source) caption.append(el('span', 'by', source.textContent.trim()))
-          card.append(jp, caption)
-        }
-      }
-
-      if (card || calendar) {
-        const spread = el('div', `nb-spread${card && calendar ? '' : ' is-single'}`)
-        if (card) spread.append(card)
-        if (calendar) spread.append(calendar)
-        if (epigraph && card) epigraph.replaceWith(spread)
-        else if (days[0]) days[0].before(spread)
+        const anchor = content.querySelector('.diary-lede') || content.querySelector('blockquote.diary-epigraph') || days[0]
+        if (anchor) anchor.before(calendar)
       }
     }
 
