@@ -23,12 +23,10 @@
       </li>
     </ul>
   </nav>
+  {% comment %} 网站名：像贴在本子封面上的一张标签。首页大一点，带一句介绍 {% endcomment %}
   <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}首页">
-    <img class="brand-icon" src="{{ '/assets/images/shiori-icon.png' | relative_url }}" alt="">
-    <span class="brand-text">
-      <span class="brand-name">{{ site.title }}</span>
-      <span class="brand-subtitle">{{ site.tagline }}</span>
-    </span>
+    <span class="brand-name">{{ site.title }}</span>
+    {% if page.nav == 'home' %}<span class="brand-subtitle">{{ site.description }}</span>{% endif %}
   </a>
 </header>
 

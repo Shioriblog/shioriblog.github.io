@@ -29,22 +29,20 @@ subscription: false
       {% if cover contains '/assets/images/posts/' %}
         {% assign cover_thumb = cover | replace_first: '/assets/images/posts/', '/assets/images/covers/' %}
       {% endif %}
-      <article class="feed-post">
-        <p class="feed-meta">
-          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
-          {% if post.categories.size > 0 %}<span aria-hidden="true">·</span>{{ post.categories | first }}{% endif %}
-        </p>
-        <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-        <div class="feed-row{% if cover == '' %} no-cover{% endif %}">
-          {% if cover != '' %}
-            <a class="feed-cover" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
-              <img src="{{ cover_thumb | relative_url }}" alt="" width="170" height="170" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='{{ cover | relative_url }}'">
-            </a>
-          {% endif %}
-          <div class="feed-copy">
-            <p>{{ post.excerpt | strip_html | normalize_whitespace | truncate: 110 }}</p>
-            <a class="feed-more" href="{{ post.url | relative_url }}" aria-label="阅读全文：{{ post.title | escape }}">阅读全文</a>
-          </div>
+      {% assign tilts = '-9deg,6deg,-4deg,10deg,-12deg,3deg,-7deg,8deg' | split: ',' %}
+      {% assign tilt_index = rendered_count | modulo: 8 %}
+      <article class="feed-post{% if cover == '' %} no-cover{% endif %}">
+        <div class="feed-date">{% include stamp.html date=post.date tilt=tilts[tilt_index] %}</div>
+        {% if cover != '' %}
+          <a class="feed-cover nb-tape" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
+            <img src="{{ cover_thumb | relative_url }}" alt="" width="170" height="170" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='{{ cover | relative_url }}'">
+          </a>
+        {% endif %}
+        <div class="feed-copy">
+          {% if post.categories.size > 0 %}{% include cat-link.html cat=post.categories.first %}{% endif %}
+          <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+          <p>{{ post.excerpt | strip_html | normalize_whitespace | truncate: 110 }}</p>
+          <a class="nb-go" href="{{ post.url | relative_url }}" aria-label="阅读全文：{{ post.title | escape }}">读下去 →</a>
         </div>
       </article>
     {% endfor %}
@@ -63,10 +61,19 @@ subscription: false
 
   <aside class="home-sidebar" aria-label="侧栏">
     <section class="side-hello" aria-labelledby="side-hello-title">
-      <h2 class="side-title" id="side-hello-title">HELLO</h2>
-      <a href="{{ '/about/' | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ '/assets/images/about-shiori.jpg' | relative_url }}" alt="" width="150" height="150" loading="lazy" decoding="async"></a>
+      <h2 class="sr-only" id="side-hello-title">HELLO</h2>
+      <a href="{{ '/about/' | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ '/assets/images/about-shiori.jpg' | relative_url }}" alt="" width="96" height="96" loading="lazy" decoding="async"></a>
       <p>我是 Shiori 栞。<br>坐标北美，平成废物<br>一般读者，又宅又腐<br>好好吃饭，随时摆烂</p>
-      <a class="side-link" href="{{ '/about/' | relative_url }}">关于我 →</a>
+      <a class="nb-go" href="{{ '/about/' | relative_url }}">关于我 →</a>
+    </section>
+
+    <section class="side-index" aria-labelledby="side-index-title">
+      <h2 class="nb-kicker" id="side-index-title">INDEX</h2>
+      {% assign side_cats = '日記の本番|honban|/categories/honban/,日記の練習|renshu|/categories/daily/,うたかたの日々|utakata|/categories/utakata/,言葉と歩く日記|kotoba|/categories/words/' | split: ',' %}
+      {% for item in side_cats %}
+        {% assign parts = item | split: '|' %}
+        <a class="cat-{{ parts[1] }}" href="{{ parts[2] | relative_url }}"><span lang="ja">{{ parts[0] }}</span><small>{{ site.categories[parts[0]] | size }}</small></a>
+      {% endfor %}
     </section>
 
     {% if latest_zine %}
@@ -74,30 +81,22 @@ subscription: false
       {% assign zine_intro = latest_zine.intro_url | default: '/zines/' %}
       {% assign zine_link = latest_zine.reader_url | default: '/zines/' %}
       <section class="side-zine" aria-labelledby="side-zine-title">
-        <h2 class="side-title" id="side-zine-title">ZINE</h2>
-        <a href="{{ zine_intro | relative_url }}">
+        <h2 class="nb-kicker" id="side-zine-title">ZINE</h2>
+        <a class="side-zine-cover" href="{{ zine_intro | relative_url }}">
           {% if latest_zine.cover %}<img src="{{ latest_zine.cover | relative_url }}" alt="《{{ latest_zine.title | escape }}》封面" width="{{ latest_zine.cover_width | default: 521 }}" height="{{ latest_zine.cover_height | default: 753 }}" loading="lazy" decoding="async">{% endif %}
           <span class="side-zine-title">{{ latest_zine.title }}</span>
         </a>
-        <p class="side-zine-meta">ISSUE {{ latest_zine.issue }} · <a href="{{ zine_link | relative_url }}">在线阅读 →</a></p>
+        <p class="side-zine-meta">ISSUE {{ latest_zine.issue }} · <a class="nb-go" href="{{ zine_link | relative_url }}">在线阅读 →</a></p>
       </section>
     {% endif %}
 
-    <section class="side-categories" aria-labelledby="side-categories-title">
-      <h2 class="side-title" id="side-categories-title">CATEGORIES</h2>
-      <a href="{{ '/categories/honban/' | relative_url }}" lang="ja">日記の本番</a>
-      <a href="{{ '/categories/daily/' | relative_url }}" lang="ja">日記の練習</a>
-      <a href="{{ '/categories/words/' | relative_url }}" lang="ja">言葉と歩く日記</a>
-      <a href="{{ '/categories/utakata/' | relative_url }}" lang="ja">うたかたの日々</a>
-    </section>
-
     <section class="side-comments" id="side-comments" aria-labelledby="side-comments-title" hidden>
-      <h2 class="side-title" id="side-comments-title">RECENT COMMENTS</h2>
+      <h2 class="nb-kicker" id="side-comments-title">RECENT COMMENTS</h2>
       <ul></ul>
     </section>
 
     <section class="side-subscribe" aria-labelledby="side-subscribe-title">
-      <h2 class="side-title" id="side-subscribe-title">SUBSCRIBE</h2>
+      <h2 class="nb-kicker" id="side-subscribe-title">SUBSCRIBE</h2>
       <p>新文章发布时，收到一封邮件。</p>
       <p id="side-subscribe-success" class="side-subscribe-status" role="status" hidden>感谢订阅！更新时会收到邮件 ^_^</p>
       <form id="side-subscribe-form" action="https://3693b1ad.sibforms.com/serve/MUIFAJi0O7F8qH7agDpwSWg6oAHlzhb-LHTu98WhY3r3yl4pYcWiAApt44BkjoJrBlTeQHIAJRBKyCJLlhjq-y0oURNC0TfTIjtSMN0A_Ft5ATNSyb3dfEkz3_sxQ9YSL7eF-0Q37f-Mm-WN_-Aq0HFa6-1qqdu-e6LoV3T2ivgpGah7gtKfxP7jitbT8coO_FQfJm_yvkHp_6SzIQ==" method="POST" target="side-subscribe-target">
@@ -204,7 +203,7 @@ subscription: false
           show()
         }
       }, { rootMargin: '600px 0px' })
-      observer.observe(document.querySelector('.side-categories') || box)
+      observer.observe(document.querySelector('.side-index') || box)
     } else {
       show()
     }
@@ -212,289 +211,126 @@ subscription: false
 </script>
 
 <style>
+  /* 首页：左边文章，右边侧栏。样式是手帐风格的 A 方案 */
   .home-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 250px;
-    gap: 4rem;
-    width: min(1000px, calc(100% - 4rem));
+    gap: 3.5rem;
+    width: min(1080px, calc(100% - 2rem));
     margin: 0 auto;
-    padding: 2.6rem 0 5rem;
+    padding: 3.2rem 0 4rem;
   }
 
-  /* 文章 */
+  /* 文章：邮戳日期 / 贴上去的照片 / 文字 */
+  .home-feed { display: grid; gap: 3.2rem; align-content: start; }
   .feed-post {
-    margin: 0 0 2.6rem;
-    padding: 0 0 2.6rem;
-    border-bottom: 1px solid var(--line);
-    text-align: center;
-  }
-
-  .feed-meta {
-    margin: 0 0 .55rem;
-    color: var(--muted);
-    font-family: var(--sans);
-    font-size: .68rem;
-    letter-spacing: .12em;
-  }
-
-  .feed-meta span {
-    margin: 0 .5rem;
-  }
-
-  .feed-post h2 {
-    margin: 0 0 1.4rem;
-    font-size: 1.55rem;
-    font-weight: 500;
-    letter-spacing: .06em;
-    line-height: 1.4;
-    text-wrap: balance;
-  }
-
-  .feed-post h2 a {
-    color: var(--ink);
-    text-decoration: none;
-  }
-
-  .feed-post h2 a:hover {
-    color: var(--accent);
-  }
-
-  .feed-row {
     display: grid;
-    grid-template-columns: 170px minmax(0, 1fr);
-    gap: 1.6rem;
+    grid-template-columns: 5.4rem 168px minmax(0, 1fr);
+    gap: 1.4rem;
     align-items: start;
-    text-align: left;
   }
-
-  .feed-row.no-cover {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .feed-cover img {
+  .feed-post.no-cover { grid-template-columns: 5.4rem minmax(0, 1fr); }
+  .feed-date { display: flex; justify-content: center; padding-top: .3rem; }
+  .feed-cover {
     display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1;
-    object-fit: cover;
+    padding: 6px;
+    background: var(--card);
+    box-shadow: 0 1px 2px var(--shadow), 0 10px 18px -8px var(--shadow), 0 3px 8px -2px var(--shadow);
+    transform: rotate(-1.6deg);
   }
+  .feed-post:nth-child(even) .feed-cover { transform: rotate(1.4deg); }
+  .feed-cover img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+  .feed-copy { min-width: 0; }
+  .feed-copy .nb-marker { margin-bottom: .55rem; }
+  .feed-post h2 { margin: 0 0 .6rem; font-size: 1.32rem; font-weight: 600; line-height: 1.5; text-wrap: balance; }
+  .feed-post h2 a { color: var(--ink); text-decoration: none; }
+  .feed-post h2 a:hover { color: var(--pen); }
+  .feed-copy p { margin: 0 0 .9rem; color: var(--body); font-size: .98rem; line-height: 2; }
+  .home-feed .pagination { margin-top: .4rem; }
 
-  .feed-copy p {
-    margin: 0 0 1.1rem;
-    color: var(--body);
-    font-size: .92rem;
-    line-height: 1.95;
-  }
+  /* 侧栏 */
+  .home-sidebar { display: grid; gap: 2.4rem; align-content: start; }
+  .home-sidebar section { margin: 0; }
 
-  .feed-more {
-    display: inline-block;
-    padding: .5rem 1.4rem;
-    border: 1px solid var(--ink);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: .74rem;
-    letter-spacing: .2em;
-    text-decoration: none;
-    transition: background .15s ease, color .15s ease;
-  }
-
-  .feed-more:hover,
-  .feed-more:focus-visible {
-    background: var(--ink);
-    color: var(--paper);
-  }
-
-  .home-feed .pagination {
-    margin-top: -.6rem;
-  }
-
-  /* 右栏 */
-  .home-sidebar section {
-    margin: 0 0 2.6rem;
+  .side-hello {
+    display: grid;
+    justify-items: center;
+    padding: 1.3rem 1.2rem 1.1rem;
+    background: var(--sticky);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .08);
+    transform: rotate(1.2deg);
     text-align: center;
   }
+  .side-hello img { width: 96px; height: 96px; margin: 0 0 .8rem; border-radius: 50%; object-fit: cover; }
+  .side-hello p { margin: 0 0 .7rem; color: var(--ink); font: 400 .92rem/1.8 var(--hand); }
 
-  .side-title {
-    margin: 0 0 1rem;
+  .side-index { display: grid; gap: .45rem; }
+  .side-index .nb-kicker { margin-bottom: .45rem; }
+  .side-index a {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: .55rem .8rem;
     color: var(--ink);
-    font-family: var(--sans);
-    font-size: .66rem;
-    font-weight: 600;
-    letter-spacing: .24em;
-  }
-
-  .side-hello img {
-    width: 150px;
-    height: 150px;
-    margin: 0 0 .9rem;
-    border-radius: 50%;
-    object-fit: cover;
-  }
-
-  .side-hello p {
-    margin: 0 0 .6rem;
-    color: var(--body);
-    font-size: .84rem;
-    line-height: 1.9;
-  }
-
-  .side-link,
-  .side-zine-meta a {
-    color: var(--accent);
-    font-family: var(--sans);
-    font-size: .7rem;
+    background: var(--card);
+    border-left: 6px solid var(--cc);
+    box-shadow: 0 1px 2px var(--shadow);
+    font: 400 .95rem/1.2 var(--hand);
     text-decoration: none;
   }
+  .side-index a:hover { color: var(--pen); }
+  .side-index small { color: var(--muted); font: 400 .75rem/1 var(--sans); }
 
-  .side-zine a {
-    color: var(--ink);
-    text-decoration: none;
-  }
+  .side-zine-cover { display: block; color: var(--ink); text-decoration: none; }
+  .side-zine-cover img { display: block; width: 132px; height: auto; box-shadow: 0 2px 6px rgba(0, 0, 0, .14); transform: rotate(-2deg); }
+  .side-zine-title { display: block; margin-top: .9rem; font-size: .92rem; line-height: 1.6; }
+  .side-zine-meta { margin: .3rem 0 0; color: var(--muted); font: 400 .8rem/1.6 var(--sans); }
+  .side-zine-meta .nb-go { font-size: .85rem; }
 
-  .side-zine img {
-    display: block;
-    width: 120px;
-    height: auto;
-    margin: 0 auto;
-    box-shadow: 0 1px 6px rgba(0, 0, 0, .08);
-  }
+  .side-comments ul { margin: 0; padding: 0; list-style: none; border-top: 1px dashed var(--line); }
+  .side-comments li { border-bottom: 1px dashed var(--line); }
+  .side-comments a { display: block; padding: .6rem 0; text-decoration: none; }
+  .side-comment-text { display: block; color: var(--ink); font-size: .86rem; line-height: 1.7; }
+  .side-comment-meta { display: block; margin-top: .15rem; color: var(--muted); font: 400 .78rem/1.5 var(--hand); }
+  .side-comments a:hover .side-comment-text { color: var(--pen); }
 
-  .side-zine-title {
-    display: block;
-    margin-top: .75rem;
-    font-size: .9rem;
-  }
-
-  .side-zine-meta {
-    margin: .25rem 0 0;
-    color: var(--muted);
-    font-family: var(--sans);
-    font-size: .68rem;
-  }
-
-  .side-categories a {
-    display: block;
-    margin: 0 0 .45rem;
-    padding: .55rem 0;
-    border: 1px solid var(--line);
-    color: var(--body);
-    font-family: var(--sans);
-    font-size: .78rem;
-    letter-spacing: .08em;
-    text-decoration: none;
-    transition: border-color .15s ease, color .15s ease;
-  }
-
-  .side-categories a:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-
-  .side-comments ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    text-align: left;
-  }
-
-  .side-comments li {
-    border-bottom: 1px solid var(--line);
-  }
-
-  .side-comments a {
-    display: block;
-    padding: .6rem 0;
-    text-decoration: none;
-  }
-
-  .side-comment-text {
-    display: block;
-    color: var(--ink);
-    font-size: .84rem;
-    line-height: 1.7;
-  }
-
-  .side-comment-meta {
-    display: block;
-    margin-top: .15rem;
-    color: var(--muted);
-    font-family: var(--sans);
-    font-size: .66rem;
-    line-height: 1.5;
-  }
-
-  .side-comments a:hover .side-comment-text {
-    color: var(--accent);
-  }
-
-  .side-subscribe p {
-    margin: 0 0 .7rem;
-    color: var(--body);
-    font-size: .8rem;
-  }
-
+  .side-subscribe p { margin: 0 0 .7rem; color: var(--body); font: 400 .9rem/1.7 var(--hand); }
+  .side-subscribe form { display: grid; grid-template-columns: minmax(0, 1fr) auto; border-bottom: 1.5px solid var(--ink); }
   .side-subscribe input[type="email"] {
-    width: 100%;
-    box-sizing: border-box;
-    margin: 0 0 .45rem;
-    padding: .55rem .7rem;
-    border: 1px solid var(--line);
-    border-radius: 0;
-    background: #fff;
-    color: var(--ink);
-    font-size: .8rem;
-  }
-
-  .side-subscribe button {
-    width: 100%;
-    padding: .55rem;
+    min-width: 0;
+    margin: 0;
+    padding: .5rem .2rem;
     border: 0;
     border-radius: 0;
-    background: var(--accent);
-    color: #fff;
-    font-family: var(--sans);
-    font-size: .76rem;
-    letter-spacing: .16em;
+    background: transparent;
+    color: var(--ink);
+    font: 400 .92rem/1.4 var(--hand);
+  }
+  .side-subscribe input[type="email"]:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+  .side-subscribe button {
+    padding: .4rem .9rem;
+    border: 0;
+    border-radius: 0;
+    background: var(--pen);
+    color: var(--card);
+    font: 400 .9rem/1 var(--hand);
     cursor: pointer;
   }
+  .side-subscribe button:hover { background: var(--ink); }
+  .side-subscribe .side-subscribe-note { margin: .7rem 0 0; color: var(--muted); font-size: .8rem; }
+  .side-subscribe-status { color: var(--pen) !important; }
 
-  .side-subscribe .side-subscribe-note {
-    margin: .7rem 0 0;
-    color: var(--muted);
-    font-size: .7rem;
-  }
-
-  .side-subscribe-status {
-    color: var(--accent);
-  }
-
-  @media (max-width: 820px) {
-    .home-layout {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 1rem;
-      width: min(100% - 2rem, 640px);
-      padding-top: 2rem;
-    }
-
-    .home-sidebar {
-      padding-top: 1.6rem;
-      border-top: 1px solid var(--line);
-    }
+  @media (max-width: 860px) {
+    .home-layout { grid-template-columns: minmax(0, 1fr); gap: 3rem; width: min(100% - 2rem, 680px); padding-top: 2.4rem; }
+    .home-sidebar { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2.4rem 2rem; padding-top: 2.4rem; border-top: 1px dashed #cfcfc6; }
   }
 
   @media (max-width: 640px) {
-    .feed-post h2 {
-      font-size: 1.3rem;
-    }
-
-    .feed-row {
-      grid-template-columns: 96px minmax(0, 1fr);
-      gap: 1rem;
-    }
-
-    .feed-copy p {
-      font-size: .86rem;
-      line-height: 1.8;
-    }
+    .feed-post, .feed-post.no-cover { grid-template-columns: 4.4rem minmax(0, 1fr); gap: 1rem 1.1rem; }
+    .feed-date { grid-row: 1 / span 2; }
+    .feed-cover, .feed-copy { grid-column: 2; }
+    .feed-cover { width: min(200px, 100%); }
+    .feed-post h2 { font-size: 1.18rem; }
+    .feed-copy p { font-size: .92rem; line-height: 1.9; }
   }
 </style>

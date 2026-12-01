@@ -1,0 +1,297 @@
+/* ==========================================================================
+   手帐风格（2026.12 改版）
+   方眼纸、邮戳日期、纸胶带贴的照片、荧光笔分类、印章。原版配色。
+   这个文件最后加载，盖过 style.css / fonts.css / likes.css 里的旧样式。
+   ========================================================================== */
+
+:root {
+  /* 纸和墨 */
+  --paper: #fbfbf7;
+  --grid: #f1f1ec;            /* 方格线：和纸几乎同色，凑近才看得到 */
+  --ink: #1f2a36;
+  --body: #3a434c;
+  --muted: #7b8591;
+  --line: #e2e2da;
+  --soft: #eef1f4;            /* 浅灰蓝：引用、提示框 */
+  --card: #ffffff;
+  --sticky: #f5edc8;          /* 便利贴 */
+  --pen: #2c4a6e;             /* 钢笔蓝：链接、按钮 */
+  --stamp: #b4513d;           /* 印泥红：邮戳、印章 */
+  --accent: var(--pen);
+  --tape: rgba(198, 170, 120, .55);
+  --tape2: rgba(214, 190, 146, .45);
+  --shadow: rgba(0, 0, 0, .14);
+
+  /* 分类颜色（荧光笔、索引标签） */
+  --c-honban: #b4513d;
+  --c-renshu: #d3a64a;
+  --c-utakata: #6f8f73;
+  --c-kotoba: #5d7896;
+  --c-tabe: #9a7b4f;
+  --c-zine: #8a7fa6;
+
+  /* 字体：hand 是手写感的钢笔字，只用在日期、标签这类小地方 */
+  --hand: "Klee One", "Noto Serif SC", "Songti SC", serif;
+  --latin: "Source Serif 4", "Noto Serif SC", Georgia, serif;
+  --sans: Inter, "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+}
+
+a:hover { color: var(--pen); }
+.ink-filter { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* 分类 → 颜色（用在 .nb-marker、索引标签上：class="cat-honban" 等） */
+.cat-honban { --cc: var(--c-honban); }
+.cat-renshu { --cc: var(--c-renshu); }
+.cat-utakata { --cc: var(--c-utakata); }
+.cat-kotoba { --cc: var(--c-kotoba); }
+.cat-tabe { --cc: var(--c-tabe); }
+.cat-zine { --cc: var(--c-zine); }
+
+/* ---------- 小部件 ---------- */
+
+/* 白色卡片 + 一点阴影 */
+.nb-card {
+  background: var(--card);
+  box-shadow: 0 1px 2px var(--shadow), 0 10px 20px -14px var(--shadow);
+}
+
+/* 顶上一段纸胶带 */
+.nb-tape { position: relative; }
+.nb-tape::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  z-index: 1;
+  width: 76px;
+  height: 20px;
+  translate: -50% 0;
+  rotate: -3deg;
+  background: repeating-linear-gradient(45deg, var(--tape) 0 6px, var(--tape2) 6px 12px);
+  pointer-events: none;
+}
+
+/* 荧光笔划过的分类名 */
+.nb-marker {
+  display: inline-block;
+  padding: .05rem .25rem;
+  color: var(--ink);
+  font-family: var(--hand);
+  font-size: .84rem;
+  line-height: 1.45;
+  letter-spacing: .01em;
+  text-decoration: none;
+  background: linear-gradient(176deg, transparent 52%, color-mix(in srgb, var(--cc, var(--stamp)) 48%, transparent) 52% 88%, transparent 88%);
+}
+a.nb-marker:hover { color: var(--ink); background-color: color-mix(in srgb, var(--cc, var(--stamp)) 10%, transparent); }
+
+/* 圆形邮戳：<span class="nb-stamp"><span class="y">2026</span><span class="d">30</span><span class="m">NOV·月</span></span> */
+.nb-stamp {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: .1rem;
+  width: 78px;
+  height: 78px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  color: var(--stamp);
+  box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px currentColor;
+  transform: rotate(var(--tilt, -9deg));
+  filter: url(#ink);
+  opacity: .9;
+  font-variant-numeric: lining-nums;
+}
+.nb-stamp .y,
+.nb-stamp .m { font: 600 .54rem/1 var(--sans); letter-spacing: .16em; }
+.nb-stamp .d { font: 600 1.75rem/1 var(--hand); }
+
+/* 长方形小印章（日记每一天、游记每一天、归档的月份） */
+.nb-ds {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .45rem;
+  padding: .32rem .7rem .26rem;
+  color: var(--stamp);
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  transform: rotate(-2deg);
+  filter: url(#ink);
+}
+.nb-ds b { font: 600 1.15rem/1 var(--hand); letter-spacing: .01em; }
+.nb-ds small { font: 600 .62rem/1 var(--sans); letter-spacing: .14em; }
+
+/* 「读下去 →」这类手写链接 */
+.nb-go {
+  color: var(--pen);
+  font-family: var(--hand);
+  font-size: .9rem;
+  text-decoration: none;
+  border-bottom: 1px dashed currentColor;
+}
+.nb-go:hover { color: var(--stamp); }
+
+.nb-kicker {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font: 600 .7rem/1 var(--sans);
+  letter-spacing: .2em;
+}
+
+/* ---------- 页头 ---------- */
+.site-header {
+  width: min(1000px, calc(100% - 2rem));
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
+  padding: 2.5rem 0 0;
+  border-bottom: 0;
+}
+.site-header nav ul { justify-content: center; flex-wrap: wrap; gap: .2rem 1.05rem; }
+.site-header nav a,
+.site-header nav a[aria-current="page"] {
+  padding-bottom: 0;
+  border-bottom: 0;
+  color: var(--muted);
+  font-family: var(--hand);
+  font-size: .98rem;
+  letter-spacing: .02em;
+}
+.site-header nav a:hover { color: var(--pen); }
+.site-header nav a[aria-current="page"] {
+  color: var(--pen);
+  text-decoration: underline wavy rgba(44, 74, 110, .45);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .38em;
+}
+.nav-search-toggle { color: var(--muted); }
+.nav-search-form, .nav-search-form input { background: var(--paper); }
+
+.site-header .brand {
+  display: grid;
+  justify-items: center;
+  gap: .15rem;
+  padding: .5rem 1.4rem .45rem;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+  transform: rotate(-1deg);
+  text-decoration: none;
+}
+.site-header .brand:hover { color: var(--ink); }
+.site-header .brand-name { margin: 0; font: 600 1.15rem/1.25 var(--serif); letter-spacing: .14em; }
+.home-page .site-header { gap: 1.4rem; }
+.home-page .site-header .brand { padding: 1rem 2.4rem .9rem; outline-offset: 4px; }
+.home-page .site-header .brand-name { font-size: 2rem; letter-spacing: .12em; }
+.site-header .brand-subtitle {
+  margin: 0;
+  color: var(--muted);
+  font: 400 .9rem/1.6 var(--hand);
+  letter-spacing: .02em;
+}
+
+/* ---------- 页脚 ---------- */
+.site-footer {
+  width: min(1000px, calc(100% - 2rem));
+  margin-top: 2rem;
+  padding-top: 2.4rem;
+  border-top: 1px dashed #cfcfc6;
+}
+.post-page .site-footer { border-top-color: #cfcfc6; }
+.site-footer-name { font-family: var(--serif) !important; font-weight: 600 !important; letter-spacing: .1em; }
+.site-footer-kicker { color: var(--muted) !important; font-weight: 600 !important; letter-spacing: .2em !important; }
+.site-footer a:hover { color: var(--pen); }
+.site-footer-form input { background: var(--card); }
+.site-footer-form button { background: var(--pen); border-color: var(--pen); font-family: var(--hand); }
+.site-footer-form button:hover { background: var(--ink); border-color: var(--ink); }
+.site-footer-status { border-left-color: var(--pen); }
+.site-footer-bottom { border-top: 1px dashed var(--line); }
+
+/* ---------- 返回顶部 ---------- */
+.back-to-top {
+  color: var(--pen);
+  border-color: var(--line);
+  background: var(--card);
+  box-shadow: 0 1px 2px var(--shadow), 0 8px 18px -10px var(--shadow);
+}
+.back-to-top:hover, .back-to-top:focus-visible { color: var(--stamp); border-color: var(--stamp); background: var(--card); }
+
+/* ---------- 分页 ---------- */
+.pagination { align-items: center; font-family: var(--hand); }
+.pagination a { color: var(--pen); text-decoration: none; border-bottom: 1px dashed currentColor; }
+
+/* ---------- 留言（Twikoo）：横线便签 ---------- */
+.comments { border-top: 1px dashed #cfcfc6; }
+.comments h2 {
+  color: var(--muted);
+  font: 600 .74rem/1 var(--sans);
+  letter-spacing: .2em;
+}
+.comments .tk-input .el-textarea__inner {
+  padding: 0 1rem;
+  border: 0;
+  background-color: var(--card);
+  background-image: linear-gradient(transparent calc(2.1rem - 1px), var(--line) calc(2.1rem - 1px));
+  background-size: 100% 2.1rem;
+  background-attachment: local;
+  box-shadow: 0 1px 2px var(--shadow);
+  color: var(--ink);
+  font-family: var(--hand);
+  font-size: 1rem;
+  line-height: 2.1rem;
+}
+.comments .tk-meta-input .el-input__inner { background: var(--card); border-color: var(--line); font-family: var(--hand); }
+.comments .el-input-group__prepend { background: var(--card); font-family: var(--hand); }
+.comments .tk-submit .el-button--primary { border-color: var(--pen); background: var(--pen); font-family: var(--hand); }
+.comments .tk-submit .el-button--primary:hover { border-color: var(--ink); background: var(--ink); }
+.comments .tk-comments-container a,
+.comments .tk-action-link,
+.comments .tk-nick-link { color: var(--pen); }
+.comments .tk-content { font-family: var(--serif); }
+.comments .tk-time { font-family: var(--hand); }
+
+/* ---------- 普通页面通用 ---------- */
+.simple-page h1,
+.nb-page-title {
+  margin: 0;
+  color: var(--ink);
+  font: 600 1.9rem/1.3 var(--serif);
+  letter-spacing: .06em;
+}
+.nb-page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .4rem 1rem;
+  margin: 0 0 2.6rem;
+}
+.nb-page-head .en { color: var(--muted); font: 600 .7rem/1 var(--sans); letter-spacing: .22em; }
+.nb-page-head p { flex-basis: 100%; margin: .3rem 0 0; color: var(--muted); font: 400 .95rem/1.9 var(--hand); }
+.nb-page-head p a { color: var(--pen); }
+
+@media (max-width: 640px) {
+  .site-header { padding-top: 1.8rem; gap: .9rem; }
+  .site-header nav { margin-top: 0; }
+  .site-header nav a, .site-header nav a[aria-current="page"] { font-size: .92rem; }
+  .home-page .site-header .brand { padding: .8rem 1.4rem .7rem; }
+  .home-page .site-header .brand-name { font-size: 1.6rem; }
+  .site-header .brand-subtitle { font-size: .8rem; text-align: center; }
+  .nb-stamp { width: 64px; height: 64px; }
+  .nb-stamp .d { font-size: 1.4rem; }
+  .nb-stamp .y, .nb-stamp .m { font-size: .48rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
