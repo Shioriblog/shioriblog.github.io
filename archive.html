@@ -7,7 +7,6 @@ nav: archive
 <main class="simple-page archive-page" id="content">
   <div class="nb-page-head">
     <h1>归档</h1><span class="en">ARCHIVES</span>
-    <p>一年一页，像手帐前面的年历。写了文章的日子点上颜色，颜色是那篇文章的分类。</p>
   </div>
   {% assign posts_by_year = site.posts | group_by_exp: 'post', 'post.date | date: "%Y"' %}
 
