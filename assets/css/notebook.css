@@ -152,6 +152,7 @@ a.nb-marker:hover { color: var(--ink); background-color: color-mix(in srgb, var(
   width: min(1000px, calc(100% - 2rem));
   margin: 0 auto;
   display: grid;
+  justify-content: center;
   justify-items: center;
   gap: 1.1rem;
   padding: 2.5rem 0 0;
