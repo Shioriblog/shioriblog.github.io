@@ -419,7 +419,8 @@ body.post-page .article-content h3::after { content: none; }
 }
 
 /* 引用：一张浅灰蓝的小纸条，左上角一小段胶带 */
-.article-content blockquote:not(.diary-epigraph) {
+.article-content blockquote:not(.diary-epigraph),
+.post-type-essay .article-content blockquote.diary-epigraph {
   position: relative;
   margin: 2.2rem 0;
   padding: 1.2rem 1.4rem 1.1rem;
@@ -432,7 +433,8 @@ body.post-page .article-content h3::after { content: none; }
   font-size: .98rem;
   line-height: 1.95;
 }
-.article-content blockquote:not(.diary-epigraph)::before {
+.article-content blockquote:not(.diary-epigraph)::before,
+.post-type-essay .article-content blockquote.diary-epigraph::before {
   content: "";
   position: absolute;
   top: -9px;
@@ -779,7 +781,8 @@ body.post-page .article-content h3.nb-leg::before { content: none; }
 .post-type-essay .article-content .nb-polaroid + figcaption { display: none; }
 
 /* 白纸上的引用：一小张方格纸 */
-.post-type-essay .article-content blockquote:not(.diary-epigraph) {
+.post-type-essay .article-content blockquote:not(.diary-epigraph),
+.post-type-essay .article-content blockquote.diary-epigraph {
   background-color: var(--paper);
   background-image:
     linear-gradient(#e9e9e2 1px, transparent 1px),

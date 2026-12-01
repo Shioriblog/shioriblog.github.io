@@ -117,7 +117,8 @@
       }
 
       // 开头的俳句：竖排写在一张贴着胶带的卡片上，旁边是翻译和作者
-      const epigraph = content.querySelector('blockquote.diary-epigraph')
+      // 普通文章（白纸）开头的题词保持引用的样子（方格纸），只有日记做成俳句卡片
+      const epigraph = type === 'diary' ? content.querySelector('blockquote.diary-epigraph') : null
       let card = null
       if (epigraph) {
         const firstP = epigraph.querySelector('p')
