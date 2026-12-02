@@ -96,10 +96,12 @@ subscription: false
 
     <section class="side-comments" id="side-comments" aria-labelledby="side-comments-title" hidden>
       <h2 class="nb-kicker" id="side-comments-title">RECENT COMMENTS</h2>
-      <ul></ul>
+      <div class="side-torn"><div class="side-torn-paper"><ul></ul></div></div>
     </section>
 
     <section class="side-subscribe" aria-labelledby="side-subscribe-title">
+      {% comment %} 订阅：一个航空信封，三角封口、「栞」字火漆印、右上角一张小邮票 {% endcomment %}
+      <span class="env-flap" aria-hidden="true"></span><span class="env-seal" aria-hidden="true">栞</span><span class="env-postage" aria-hidden="true">独居<br>日记</span>
       <h2 class="nb-kicker" id="side-subscribe-title">SUBSCRIBE</h2>
       <p>新文章发布时，收到一封邮件。</p>
       <p id="side-subscribe-success" class="side-subscribe-status" role="status" hidden>感谢订阅！更新时会收到邮件 ^_^</p>
@@ -303,12 +305,68 @@ subscription: false
   .side-zine-meta { margin: .3rem 0 0; color: var(--muted); font: 400 .8rem/1.6 var(--sans); }
   .side-zine-meta .nb-go { font-size: .85rem; }
 
-  .side-comments ul { margin: 0; padding: 0; list-style: none; border-top: 1px dashed var(--line); }
+  /* 近期留言：写在一张撕下来的纸上，上下是毛边 */
+  .side-torn { filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .13)); }
+  .side-torn-paper {
+    padding: 1.5rem 1.2rem 1.4rem;
+    background: var(--card);
+    transform: rotate(-.8deg);
+    clip-path: polygon(0 6px, 4% 2px, 9% 5px, 14% 1px, 20% 4px, 26% 0, 31% 5px, 37% 2px, 43% 6px, 49% 1px, 55% 4px, 61% 0, 67% 5px, 73% 2px, 79% 6px, 85% 1px, 91% 4px, 96% 0, 100% 5px,
+      100% calc(100% - 4px), 96% 100%, 90% calc(100% - 5px), 84% calc(100% - 1px), 78% calc(100% - 6px), 72% calc(100% - 2px), 66% 100%, 60% calc(100% - 5px), 54% calc(100% - 1px), 48% calc(100% - 6px), 42% calc(100% - 2px), 36% 100%, 30% calc(100% - 4px), 24% calc(100% - 1px), 18% calc(100% - 6px), 12% calc(100% - 2px), 6% 100%, 0 calc(100% - 5px));
+  }
+  .side-comments ul { margin: 0; padding: 0; list-style: none; }
   .side-comments li { border-bottom: 1px dashed var(--line); }
+  .side-comments li:last-child { border-bottom: 0; }
   .side-comments a { display: block; padding: .6rem 0; text-decoration: none; }
   .side-comment-text { display: block; color: var(--ink); font-size: .86rem; line-height: 1.7; }
   .side-comment-meta { display: block; margin-top: .15rem; color: var(--muted); font: 400 .78rem/1.5 var(--hand); }
   .side-comments a:hover .side-comment-text { color: var(--pen); }
+
+  /* 订阅：航空信封 */
+  .side-subscribe {
+    position: relative;
+    margin-top: .6rem !important;
+    padding: 5rem 1.2rem 1.3rem;
+    border: 6px solid transparent;
+    background:
+      linear-gradient(#fdfaf3, #fdfaf3) padding-box,
+      repeating-linear-gradient(135deg, var(--stamp) 0 10px, transparent 10px 20px, var(--pen) 20px 30px, transparent 30px 40px) border-box;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .12), 0 12px 20px -14px rgba(0, 0, 0, .25);
+  }
+  .side-subscribe > * { position: relative; z-index: 2; }
+  .side-subscribe .env-flap { position: absolute; top: 0; left: 0; right: 0; z-index: 1; height: 3.6rem; background: #f3ecdc; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+  .side-subscribe .env-seal {
+    position: absolute;
+    top: 2.7rem;
+    left: 50%;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    translate: -50% 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #d0705c, #a8402d 70%);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .25);
+    color: #fbe9e2;
+    font: 600 .8rem/1 "Noto Serif SC", serif;
+  }
+  .side-subscribe .env-postage {
+    position: absolute;
+    top: .9rem;
+    right: .9rem;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 46px;
+    border: 2px dotted #cdbfa6;
+    background: #fff;
+    color: var(--stamp);
+    font: 600 .62rem/1.1 var(--hand);
+    text-align: center;
+    transform: rotate(4deg);
+  }
 
   .side-subscribe p { margin: 0 0 .7rem; color: var(--body); font: 400 .9rem/1.7 var(--hand); }
   .side-subscribe form { display: grid; grid-template-columns: minmax(0, 1fr) auto; border-bottom: 1.5px solid var(--ink); }
