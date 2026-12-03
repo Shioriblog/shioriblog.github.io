@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    
+    <meta name="robots" content="noindex">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500&family=Noto+Serif+JP:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=IBM+Plex+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@1,400&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="/assets/images/shiori-icon.png">
+    <link rel="stylesheet" href="/assets/css/style.css?v=1796336771">
+    <link rel="stylesheet" href="/assets/css/fonts.css?v=1796336771">
+    
+    
+    <link rel="stylesheet" href="/assets/css/catalog.css?v=1796336771">
+    <link rel="alternate" type="application/atom+xml" title="独居日记" href="/newsletter.xml">
+    <!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>うたかたの日々 | 独居日记</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="うたかたの日々" />
+<meta name="author" content="Shiori 栞" />
+<meta property="og:locale" content="zh_CN" />
+<meta name="description" content="岁月的泡沫。翻看「うたかたの日々」里的文章。" />
+<meta name="twitter:description" property="og:description" content="岁月的泡沫。翻看「うたかたの日々」里的文章。" />
+<link rel="canonical" href="https://shioriblog.org/categories/utakata/" />
+<meta property="og:url" content="https://shioriblog.org/categories/utakata/" />
+<meta property="og:site_name" content="独居日记" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="うたかたの日々" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Shiori 栞"},"description":"岁月的泡沫。翻看「うたかたの日々」里的文章。","headline":"うたかたの日々","url":"https://shioriblog.org/categories/utakata/"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+    
+    <script>
+      // 记下这次是从哪个网站进来的（只记网站名），点赞时一起发给统计程序。只存在这个浏览器标签页里，关掉就没了。
+      try {
+        var shioriRef = document.referrer ? new URL(document.referrer).hostname.toLowerCase().replace(/^www\./, '') : ''
+        if (shioriRef && shioriRef !== location.hostname.replace(/^www\./, '')) sessionStorage.setItem('shioriblog-entry-from', shioriRef)
+        else if (!shioriRef && !sessionStorage.getItem('shioriblog-entry-from')) sessionStorage.setItem('shioriblog-entry-from', 'direct')
+      } catch (_) {}
+    </script>
+  </head>
+  
+  
+  
+  <body>
+    
+    <a class="skip-link" href="#content">跳到正文</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="/" aria-label="独居日记首页"><span class="brand-name">独居日记</span><span class="brand-subtitle">好好吃饭，随时摆烂</span></a>
+    <nav aria-label="主导航">
+      <ul class="site-nav">
+        <li><a href="/">主页</a></li>
+<li><a href="/travel/">旅行</a></li>
+<li><a href="/zines/">ZINE</a></li>
+<li><a href="/categories/" aria-current="page">分类</a></li>
+<li><a href="/archive/">归档</a></li>
+<li><a href="/about/">关于</a></li>
+<li><a href="/friends/">友链</a></li>
+
+        <li class="nav-search">
+          <button class="nav-search-toggle" type="button" aria-label="搜索" aria-expanded="false" aria-controls="nav-search-form" title="搜索">
+            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+          </button>
+          <form id="nav-search-form" class="nav-search-form" action="/search/" method="get" role="search" hidden>
+            <label class="sr-only" for="nav-search-input">搜索文章</label>
+            <input id="nav-search-input" name="q" type="search" autocomplete="off" placeholder="搜索…" aria-label="搜索文章">
+          </form>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+(() => {
+  const wrap = document.querySelector('.nav-search');
+  if (!wrap) return;
+
+  const toggle = wrap.querySelector('.nav-search-toggle');
+  const form = wrap.querySelector('.nav-search-form');
+  const input = wrap.querySelector('input');
+
+  const open = () => {
+    form.hidden = false;
+    wrap.classList.add('is-open');
+    toggle.setAttribute('aria-expanded', 'true');
+    requestAnimationFrame(() => input.focus());
+  };
+
+  const close = () => {
+    wrap.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    form.hidden = true;
+  };
+
+  toggle.addEventListener('click', () => {
+    if (form.hidden) open();
+    else close();
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!form.hidden && !wrap.contains(event.target)) close();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !form.hidden) {
+      close();
+      toggle.focus();
+    }
+  });
+
+  form.addEventListener('submit', (event) => {
+    if (!input.value.trim()) {
+      event.preventDefault();
+      input.focus();
+    }
+  });
+})();
+</script>
+
+    
+<main class="c-page category-archive-page" id="content">
+  
+
+  
+  
+
+  <div class="c-page-head">
+    <div class="c-lab"><a class="c-vert is-mono" href="/categories/">CATEGORIES</a></div>
+    <div class="c-body">
+      <h1 lang="ja" style="letter-spacing:.08em;font-family:var(--jp)">うたかたの日々</h1>
+      <p>岁月的泡沫 · 8 篇</p>
+    </div>
+  </div>
+
+  <dl class="c-meta">
+    
+      <div><dt id="category-tags-title">TAGS</dt><dd>
+        <div class="category-tag-list" role="group" aria-label="按主题筛选文章">
+          <button class="category-archive-tag is-active" type="button" data-tag-filter="all">
+            <span>ALL</span><sup>8</sup>
+          </button>
+
+          
+          
+            
+              
+              
+
+              
+            
+          
+            
+              
+              
+
+              
+            
+          
+            
+              
+              
+
+              
+            
+          
+            
+              
+              
+
+              
+            
+          
+            
+              
+              
+
+              
+            
+          
+            
+              
+              
+
+              
+            
+          
+            
+              
+              
+
+              
+            
+          
+            
+              
+              
+
+              
+            
+          
+            
+              
+              
+
+              
+            
+          
+            
+          
+            
+              
+              
+
+              
+            
+          
+            
+              
+              
+
+              
+            
+          
+            
+              
+              
+
+              
+                
+                
+
+                <button class="category-archive-tag" type="button" data-tag-filter="友人閑話">
+                  <span lang="ja">友人閑話</span><sup>3</sup>
+                </button>
+              
+            
+          
+            
+              
+              
+
+              
+                
+                
+
+                <button class="category-archive-tag" type="button" data-tag-filter="日記">
+                  <span lang="ja">日記</span><sup>5</sup>
+                </button>
+              
+            
+          
+            
+              
+              
+
+              
+            
+          
+            
+              
+              
+
+              
+            
+          
+            
+              
+              
+
+              
+            
+          
+            
+              
+              
+
+              
+            
+          
+            
+              
+              
+
+              
+            
+          
+            
+              
+              
+
+              
+            
+          
+        </div>
+      </dd></div>
+    
+    <div class="category-filter-status" id="category-filter-status" role="status" hidden><dt>SHOWING</dt><dd><span lang="ja" id="category-filter-name"></span> · <span id="category-filter-count"></span> <button type="button" id="category-filter-clear">显示全部 ×</button></dd></div>
+  </dl>
+
+  
+  
+  
+    <section class="c-year" aria-label="2026年">
+      <div class="c-year-lab"><h2>2026</h2></div>
+      <div class="c-year-body">
+        
+        
+          
+          <div class="c-month">
+            <h3>十一月</h3>
+            
+              
+              <a class="c-entry" href="/2026/11/29/2026%E5%B9%B411%E6%9C%88%E6%97%A5%E8%AE%B0/" data-post-tags="日記"><span class="d">11.29</span><span class="t">2026年11月日记（下）</span><span class="c" lang="ja">日記 · </span></a>
+            
+              
+              <a class="c-entry" href="/2026/11/23/%E6%98%AF%E5%91%BD%E8%BF%90%E8%AE%A9%E6%88%91%E8%AF%B4%E5%87%BA%E4%BA%86%E8%BF%99%E4%B8%AA%E9%97%AE%E9%A2%98/" data-post-tags="友人閑話"><span class="d">11.23</span><span class="t">是命运让我说出了这个问题</span><span class="c" lang="ja">友人閑話 · </span></a>
+            
+              
+              <a class="c-entry" href="/2026/11/12/2026%E5%B9%B411%E6%9C%88%E6%97%A5%E8%AE%B0/" data-post-tags="日記"><span class="d">11.12</span><span class="t">2026年11月日记（上）</span><span class="c" lang="ja">日記 · </span></a>
+            
+          </div>
+        
+          
+          <div class="c-month">
+            <h3>十月</h3>
+            
+              
+              <a class="c-entry" href="/2026/10/30/2026%E5%B9%B410%E6%9C%88%E6%97%A5%E8%AE%B0/" data-post-tags="日記"><span class="d">10.30</span><span class="t">2026年10月日记（下）</span><span class="c" lang="ja">日記 · </span></a>
+            
+              
+              <a class="c-entry" href="/2026/10/14/2026%E5%B9%B410%E6%9C%88%E6%97%A5%E8%AE%B0/" data-post-tags="日記"><span class="d">10.14</span><span class="t">2026年10月日记（上）</span><span class="c" lang="ja">日記 · </span></a>
+            
+          </div>
+        
+          
+          <div class="c-month">
+            <h3>九月</h3>
+            
+              
+              <a class="c-entry" href="/2026/09/30/2026%E5%B9%B49%E6%9C%88%E6%97%A5%E8%AE%B0/" data-post-tags="日記"><span class="d">09.30</span><span class="t">2026年9月日记</span><span class="c" lang="ja">日記 · </span></a>
+            
+              
+              <a class="c-entry" href="/2026/09/28/%E4%BA%BA%E5%8F%AA%E6%9C%89%E9%80%9A%E8%BF%87%E6%BF%80%E6%80%92%E7%A5%9E%E6%89%8D%E8%83%BD%E4%B8%8E%E7%A5%9E%E5%BB%BA%E7%AB%8B%E8%81%94%E7%B3%BB/" data-post-tags="友人閑話"><span class="d">09.28</span><span class="t">人只有通过激怒神才能与神建立联系</span><span class="c" lang="ja">友人閑話 · </span></a>
+            
+          </div>
+        
+          
+          <div class="c-month">
+            <h3>八月</h3>
+            
+              
+              <a class="c-entry" href="/2026/08/29/%E6%88%91%E5%B0%B1%E6%98%AF%E9%9D%A0%E5%90%83%E4%BA%BA%E8%84%91%E5%AD%90%E8%BF%87%E6%B4%BB%E7%9A%84%E5%83%B5%E5%B0%B8%E8%80%8C%E4%BD%A0%E7%9A%84%E8%84%91%E5%AD%90%E6%AF%94%E8%BE%83%E5%A5%BD%E5%90%83/" data-post-tags="友人閑話"><span class="d">08.29</span><span class="t">我就是靠吃人脑子过活的僵尸而你的脑子比较好吃</span><span class="c" lang="ja">友人閑話 · </span></a>
+            
+          </div>
+        
+      </div>
+    </section>
+  
+
+  <script>
+    (() => {
+      const filters = Array.from(document.querySelectorAll('.category-archive-tag'))
+      const yearGroups = Array.from(document.querySelectorAll('.c-year'))
+      const posts = yearGroups.flatMap(group => Array.from(group.querySelectorAll('.c-entry')))
+      if (!yearGroups.length || !posts.length || !filters.length) return
+
+      const status = document.getElementById('category-filter-status')
+      const statusName = document.getElementById('category-filter-name')
+      const statusCount = document.getElementById('category-filter-count')
+
+      const params = new URLSearchParams(window.location.search)
+      const requestedTag = params.get('tag')
+      let activeTag = requestedTag && filters.some(button => button.dataset.tagFilter === requestedTag)
+        ? requestedTag
+        : 'all'
+
+      const matchesTag = (post, tag) => {
+        if (tag === 'all') return true
+        const tags = (post.dataset.postTags || '').split('|').filter(Boolean)
+        return tags.includes(tag)
+      }
+
+      const syncUrl = () => {
+        const url = new URL(window.location.href)
+        if (activeTag === 'all') url.searchParams.delete('tag')
+        else url.searchParams.set('tag', activeTag)
+        history.replaceState(null, '', `${url.pathname}${url.search}`)
+      }
+
+      const render = (updateUrl = false) => {
+        posts.forEach((post) => {
+          post.hidden = !matchesTag(post, activeTag)
+        })
+
+        yearGroups.forEach((yearGroup) => {
+          const hasVisiblePost = Array.from(yearGroup.querySelectorAll('.c-entry')).some(post => !post.hidden)
+          yearGroup.hidden = !hasVisiblePost
+          yearGroup.querySelectorAll('.c-month').forEach((m) => { m.hidden = !m.querySelector('.c-entry:not([hidden])') })
+        })
+
+        filters.forEach((button) => {
+          const active = button.dataset.tagFilter === activeTag
+          button.classList.toggle('is-active', active)
+          button.setAttribute('aria-pressed', String(active))
+        })
+
+        if (status) {
+          status.hidden = activeTag === 'all'
+          if (activeTag !== 'all') {
+            statusName.textContent = activeTag
+            statusCount.textContent = `${posts.filter(post => !post.hidden).length} 篇`
+          }
+        }
+
+        if (updateUrl) syncUrl()
+      }
+
+      filters.forEach((button) => {
+        button.addEventListener('click', () => {
+          activeTag = button.dataset.tagFilter
+          render(true)
+        })
+      })
+
+      document.getElementById('category-filter-clear')?.addEventListener('click', () => {
+        activeTag = 'all'
+        render(true)
+      })
+
+      render(false)
+    })()
+  </script>
+</main>
+
+<style>
+  .category-archive-page .c-page-head h1 { letter-spacing: .08em; }
+  .category-tag-list { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .category-archive-tag { position: relative; padding: 0 0 2px; border: 0; border-bottom: 1px solid transparent; background: none; color: var(--ink); font: 400 13px/1.6 var(--serif); cursor: pointer; }
+  .category-archive-tag sup { position: static; margin-left: 4px; color: var(--muted); font: 400 10px/1 var(--mono); vertical-align: baseline; }
+  .category-archive-tag:hover { color: var(--accent); }
+  .category-archive-tag.is-active { color: var(--accent); border-bottom-color: var(--accent); }
+  .category-archive-tag.has-tooltip::after { content: attr(data-tooltip); position: absolute; left: 0; bottom: calc(100% + 4px); z-index: 10; padding: 2px 6px; border: 1px solid var(--rule); background: #fff; color: var(--muted); font: 400 10px/1.4 var(--mono); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .12s ease; }
+  .category-archive-tag.has-tooltip:hover::after { opacity: 1; }
+  .category-filter-status[hidden] { display: none !important; }
+  .category-filter-status dd { color: var(--accent); }
+  .category-filter-status button { margin-left: 12px; padding: 0; border: 0; background: none; color: var(--muted); font: 400 12px/1.4 var(--sans); cursor: pointer; }
+  .category-filter-status button:hover { color: var(--accent); }
+</style>
+
+    
+<footer class="site-footer">
+  
+  <div class="site-footer-bottom">
+    <span>© 2026 Shiori 栞 · 已发表 93 篇 · 请勿全文转载</span>
+    <nav aria-label="页脚链接"><a href="/about/#subscribe">订阅</a><a href="/newsletter.xml">RSS</a><a href="/about/">关于</a><a href="/privacy/">Privacy</a></nav>
+  </div>
+</footer>
+
+<script>
+  (() => {
+    const form = document.getElementById("footer-subscribe-form")
+    const frame = document.getElementById("footer-subscribe-target")
+    const success = document.getElementById("footer-subscribe-success")
+    const button = document.getElementById("footer-subscribe-button")
+    if (!form || !frame || !success || !button) return
+    let submitted = false
+    form.addEventListener('submit', () => {
+      submitted = true
+      button.disabled = true
+      button.textContent = '提交中…'
+      success.hidden = true
+    })
+    frame.addEventListener('load', () => {
+      if (!submitted) return
+      submitted = false
+      success.hidden = false
+      form.reset()
+      button.disabled = false
+      button.textContent = "订阅 →"
+    })
+  })()
+</script>
+
+
+
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="返回页面顶部" title="返回顶部">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M6.5 14.5 12 9l5.5 5.5" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </button>
+
+    <script>
+      (() => {
+        const button = document.getElementById('back-to-top')
+        if (!button) return
+
+        const updateVisibility = () => {
+          button.classList.toggle('is-visible', window.scrollY > 520)
+        }
+
+        updateVisibility()
+        window.addEventListener('scroll', updateVisibility, { passive: true })
+
+        button.addEventListener('click', () => {
+          const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' })
+        })
+      })()
+    </script>
+
+    
+    
+      <!-- Cloudflare Web Analytics（在统计页勾选「这台设备不计入统计」后，这个浏览器不加载） -->
+      <script>
+        (() => {
+          try { if (localStorage.getItem('shiori-skip-analytics') === '1') return } catch (_) {}
+          const token = "17f59f664edc4eee966afed69fcf5598"
+          const beacon = document.createElement('script')
+          beacon.defer = true
+          beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js'
+          beacon.setAttribute('data-cf-beacon', JSON.stringify({ token: token }))
+          document.body.appendChild(beacon)
+        })()
+      </script>
+      <!-- End Cloudflare Web Analytics -->
+    
+  </body>
+</html>

@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    
+    <meta name="robots" content="noindex, follow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500&family=Noto+Serif+JP:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=IBM+Plex+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@1,400&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="/assets/images/shiori-icon.png">
+    <link rel="stylesheet" href="/assets/css/style.css?v=1796336771">
+    <link rel="stylesheet" href="/assets/css/fonts.css?v=1796336771">
+    
+    
+    <link rel="stylesheet" href="/assets/css/catalog.css?v=1796336771">
+    <link rel="alternate" type="application/atom+xml" title="独居日记" href="/newsletter.xml">
+    <!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>ZINE | 独居日记</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="ZINE" />
+<meta name="author" content="Shiori 栞" />
+<meta property="og:locale" content="zh_CN" />
+<meta name="description" content="独居日记的 digital zine。按主题选编一些旧文做成可带走的小册子。" />
+<meta name="twitter:description" property="og:description" content="独居日记的 digital zine。按主题选编一些旧文做成可带走的小册子。" />
+<link rel="canonical" href="https://shioriblog.org/zines/" />
+<meta property="og:url" content="https://shioriblog.org/zines/" />
+<meta property="og:site_name" content="独居日记" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="ZINE" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Shiori 栞"},"description":"独居日记的 digital zine。按主题选编一些旧文做成可带走的小册子。","headline":"ZINE","url":"https://shioriblog.org/zines/"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+    
+    <script>
+      // 记下这次是从哪个网站进来的（只记网站名），点赞时一起发给统计程序。只存在这个浏览器标签页里，关掉就没了。
+      try {
+        var shioriRef = document.referrer ? new URL(document.referrer).hostname.toLowerCase().replace(/^www\./, '') : ''
+        if (shioriRef && shioriRef !== location.hostname.replace(/^www\./, '')) sessionStorage.setItem('shioriblog-entry-from', shioriRef)
+        else if (!shioriRef && !sessionStorage.getItem('shioriblog-entry-from')) sessionStorage.setItem('shioriblog-entry-from', 'direct')
+      } catch (_) {}
+    </script>
+  </head>
+  
+  
+  
+  <body>
+    
+    <a class="skip-link" href="#content">跳到正文</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="/" aria-label="独居日记首页"><span class="brand-name">独居日记</span><span class="brand-subtitle">好好吃饭，随时摆烂</span></a>
+    <nav aria-label="主导航">
+      <ul class="site-nav">
+        <li><a href="/">主页</a></li>
+<li><a href="/travel/">旅行</a></li>
+<li><a href="/zines/" aria-current="page">ZINE</a></li>
+<li><a href="/categories/">分类</a></li>
+<li><a href="/archive/">归档</a></li>
+<li><a href="/about/">关于</a></li>
+<li><a href="/friends/">友链</a></li>
+
+        <li class="nav-search">
+          <button class="nav-search-toggle" type="button" aria-label="搜索" aria-expanded="false" aria-controls="nav-search-form" title="搜索">
+            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+          </button>
+          <form id="nav-search-form" class="nav-search-form" action="/search/" method="get" role="search" hidden>
+            <label class="sr-only" for="nav-search-input">搜索文章</label>
+            <input id="nav-search-input" name="q" type="search" autocomplete="off" placeholder="搜索…" aria-label="搜索文章">
+          </form>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+(() => {
+  const wrap = document.querySelector('.nav-search');
+  if (!wrap) return;
+
+  const toggle = wrap.querySelector('.nav-search-toggle');
+  const form = wrap.querySelector('.nav-search-form');
+  const input = wrap.querySelector('input');
+
+  const open = () => {
+    form.hidden = false;
+    wrap.classList.add('is-open');
+    toggle.setAttribute('aria-expanded', 'true');
+    requestAnimationFrame(() => input.focus());
+  };
+
+  const close = () => {
+    wrap.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    form.hidden = true;
+  };
+
+  toggle.addEventListener('click', () => {
+    if (form.hidden) open();
+    else close();
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!form.hidden && !wrap.contains(event.target)) close();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !form.hidden) {
+      close();
+      toggle.focus();
+    }
+  });
+
+  form.addEventListener('submit', (event) => {
+    if (!input.value.trim()) {
+      event.preventDefault();
+      input.focus();
+    }
+  });
+})();
+</script>
+
+    <main class="c-page zines-page" id="content">
+  <div class="c-page-head">
+    <div class="c-lab"><span class="c-vert is-mono">DIGITAL ZINE</span></div>
+    <div class="c-body">
+      <h1 style="letter-spacing:.12em">ZINE</h1>
+      <p>按主题选编一些旧文，做成可以带走的电子小册子。</p>
+    </div>
+  </div>
+
+  
+  
+    
+    
+    
+    
+    
+    <section class="zine-issue" aria-labelledby="zine-title-1">
+      <div class="zine-no"><span class="k">ISSUE</span><span class="n">01</span><span class="d">2026.09</span></div>
+      <div class="zine-body">
+        
+          <div class="zine-cover"><img src="/assets/zines/issue-01-cover.png" alt="《有梦想无计划就是人生》封面" width="521" height="753" decoding="async"></div>
+          <div class="zine-info">
+            <h2 id="zine-title-1"><a href="/zines/issue-01/read/">有梦想无计划就是人生</a></h2>
+            <p class="zine-meta">2025 年 · 7 篇随笔 · PDF · 1.2 MB</p>
+            <p class="zine-desc">关于独居、日常的琐碎，以及慢慢摸索着过自己的生活。七篇写于 2025 年的文章，重新编排成「独居日记」的第一本小册子。</p>
+            <div class="zine-actions">
+              <a class="dl" href="https://github.com/Shioriblog/shioriblog.github.io/releases/download/zine/issue-01.pdf" download="shiori-zine-issue-01.pdf" aria-label="下载《有梦想无计划就是人生》PDF">下载 PDF</a>
+              <a class="read" href="/zines/issue-01/read/">在线阅读</a>
+              <a class="c-go" href="/2026/09/23/zine-issue-01/">阅读介绍 →</a>
+            </div>
+          </div>
+        
+      </div>
+    </section>
+    
+      <section class="zine-toc" aria-label="ISSUE 01 目录">
+        <h3>CONTENTS</h3>
+        <ol>
+          
+            
+            <li><span class="no">01</span><a href="/2025/02/25/%E7%94%9F%E6%B4%BB%E7%9A%84%E5%9F%BA%E7%9F%B3/">生活的基石</a><time datetime="2025-02-25">2025.02.25</time></li>
+          
+            
+            <li><span class="no">02</span><a href="/2025/03/04/%E7%BB%B4%E4%BF%AE%E5%92%8C%E5%8A%A8%E6%89%8B%E8%83%BD%E5%8A%9B/">维修和动手能力</a><time datetime="2025-03-04">2025.03.04</time></li>
+          
+            
+            <li><span class="no">03</span><a href="/2025/03/10/%E8%A2%AB%E5%81%B7%E8%B5%B0%E4%BA%86%E4%B8%80%E5%B0%8F%E6%97%B6/">被偷走了一小时</a><time datetime="2025-03-10">2025.03.10</time></li>
+          
+            
+            <li><span class="no">04</span><a href="/2025/09/24/%E6%9F%90%E7%A7%8D%E4%B8%AD%E5%B9%B4%E5%8D%B1%E6%9C%BA/">某种中年危机</a><time datetime="2025-09-24">2025.09.24</time></li>
+          
+            
+            <li><span class="no">05</span><a href="/2025/05/07/%E7%8B%AC%E5%A4%84%E7%9A%84%E6%97%B6%E9%97%B4/">独处的时间</a><time datetime="2025-05-07">2025.05.07</time></li>
+          
+            
+            <li><span class="no">06</span><a href="/2025/08/12/%E5%9B%9E%E5%AE%B6/">回家</a><time datetime="2025-08-12">2025.08.12</time></li>
+          
+            
+            <li><span class="no">07</span><a href="/2025/05/22/%E6%9C%89%E6%A2%A6%E6%83%B3%E6%97%A0%E8%AE%A1%E5%88%92%E5%B0%B1%E6%98%AF%E4%BA%BA%E7%94%9F/">有梦想无计划就是人生</a><time datetime="2025-05-22">2025.05.22</time></li>
+          
+            
+            <li><span class="no">08</span><span>后记</span><time>—</time></li>
+          
+        </ol>
+      </section>
+    
+  
+</main>
+
+<style>
+  .zine-issue { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 24px var(--gap); }
+  .zine-toc + .zine-issue { margin-top: 80px; }
+  .zine-no { flex: 0 0 var(--lab); display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+  .zine-no .k { color: var(--muted); font: 400 10px/1.4 var(--mono); letter-spacing: .2em; }
+  .zine-no .n { color: var(--accent); font: 400 40px/1 var(--mono); }
+  .zine-no .d { margin-top: 6px; color: var(--muted); font: 400 11px/1.4 var(--mono); }
+  .is-coming .zine-no .n { color: var(--pale); }
+  .zine-body { flex: 1 1 480px; min-width: 0; display: flex; flex-wrap: wrap; gap: 32px; }
+  .is-coming .zine-body { align-items: center; }
+  .zine-cover { flex: 0 0 220px; background: var(--ph); }
+  .zine-cover img { display: block; width: 100%; height: auto; }
+  .zine-cover.is-blank { flex-basis: 120px; aspect-ratio: 3 / 4; background: none; border: 1px dashed var(--pale); box-sizing: border-box; }
+  .zine-info { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  .zine-info h2 { margin: 0; font: 500 24px/1.5 var(--serif); }
+  .is-coming .zine-info { gap: 10px; }
+  .is-coming .zine-info h2 { font-size: 20px; line-height: 1.6; color: var(--body); }
+  .zine-meta { margin: 0; color: var(--muted); font: 400 11px/1.6 var(--mono); letter-spacing: .12em; }
+  .zine-desc { margin: 0; color: var(--body); font-size: 14px; line-height: 1.95; }
+  .is-coming .zine-desc { color: var(--muted); font-size: 13px; }
+  .zine-status { color: var(--accent); font: 400 11px/1.4 var(--mono); letter-spacing: .2em; }
+  .zine-actions { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; font: 400 13px/1.4 var(--sans); }
+  .zine-actions .dl { padding: 11px 18px; background: var(--ink); color: #fff; }
+  .zine-actions .dl:hover { background: var(--accent); color: #fff; }
+  .zine-actions .read { padding: 10px 18px; border: 1px solid var(--rule); }
+  .zine-actions .c-go { font-size: 13px; }
+  .zine-toc { margin-top: 48px; display: flex; flex-wrap: wrap; gap: 8px var(--gap); }
+  .zine-toc h3 { flex: 0 0 var(--lab); margin: 0; padding-top: 14px; text-align: right; color: var(--muted); font: 400 11px/1.4 var(--mono); letter-spacing: .2em; }
+  .zine-toc ol { flex: 1 1 480px; min-width: 0; margin: 0; padding: 0; list-style: none; }
+  .zine-toc li { display: grid; grid-template-columns: 32px minmax(0, 1fr) 88px; gap: 12px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .zine-toc .no, .zine-toc time { color: var(--muted); font: 400 11px/1.4 var(--mono); }
+  .zine-toc time { text-align: right; }
+  .zine-toc li a, .zine-toc li > span:not(.no) { font-size: 15px; }
+  @media (max-width: 720px) {
+    .zine-no { flex: 0 0 100%; flex-direction: row; align-items: baseline; gap: 10px; }
+    .zine-no .n { font-size: 32px; }
+    .zine-no .d { margin: 0 0 0 auto; }
+    .zine-cover { flex-basis: 140px; }
+    .zine-toc h3 { flex: 0 0 100%; text-align: left; padding-top: 0; }
+    .zine-toc li { grid-template-columns: 28px minmax(0, 1fr) auto; }
+  }
+</style>
+
+    
+<footer class="site-footer">
+  
+  <div class="site-footer-bottom">
+    <span>© 2026 Shiori 栞 · 已发表 93 篇 · 请勿全文转载</span>
+    <nav aria-label="页脚链接"><a href="/about/#subscribe">订阅</a><a href="/newsletter.xml">RSS</a><a href="/about/">关于</a><a href="/privacy/">Privacy</a></nav>
+  </div>
+</footer>
+
+<script>
+  (() => {
+    const form = document.getElementById("footer-subscribe-form")
+    const frame = document.getElementById("footer-subscribe-target")
+    const success = document.getElementById("footer-subscribe-success")
+    const button = document.getElementById("footer-subscribe-button")
+    if (!form || !frame || !success || !button) return
+    let submitted = false
+    form.addEventListener('submit', () => {
+      submitted = true
+      button.disabled = true
+      button.textContent = '提交中…'
+      success.hidden = true
+    })
+    frame.addEventListener('load', () => {
+      if (!submitted) return
+      submitted = false
+      success.hidden = false
+      form.reset()
+      button.disabled = false
+      button.textContent = "订阅 →"
+    })
+  })()
+</script>
+
+
+
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="返回页面顶部" title="返回顶部">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M6.5 14.5 12 9l5.5 5.5" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </button>
+
+    <script>
+      (() => {
+        const button = document.getElementById('back-to-top')
+        if (!button) return
+
+        const updateVisibility = () => {
+          button.classList.toggle('is-visible', window.scrollY > 520)
+        }
+
+        updateVisibility()
+        window.addEventListener('scroll', updateVisibility, { passive: true })
+
+        button.addEventListener('click', () => {
+          const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' })
+        })
+      })()
+    </script>
+
+    
+    
+      <!-- Cloudflare Web Analytics（在统计页勾选「这台设备不计入统计」后，这个浏览器不加载） -->
+      <script>
+        (() => {
+          try { if (localStorage.getItem('shiori-skip-analytics') === '1') return } catch (_) {}
+          const token = "17f59f664edc4eee966afed69fcf5598"
+          const beacon = document.createElement('script')
+          beacon.defer = true
+          beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js'
+          beacon.setAttribute('data-cf-beacon', JSON.stringify({ token: token }))
+          document.body.appendChild(beacon)
+        })()
+      </script>
+      <!-- End Cloudflare Web Analytics -->
+    
+  </body>
+</html>

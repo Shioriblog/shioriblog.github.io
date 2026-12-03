@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    
+    <meta name="robots" content="noindex">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500&family=Noto+Serif+JP:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=IBM+Plex+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@1,400&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="/assets/images/shiori-icon.png">
+    <link rel="stylesheet" href="/assets/css/style.css?v=1796336771">
+    <link rel="stylesheet" href="/assets/css/fonts.css?v=1796336771">
+    
+    
+    <link rel="stylesheet" href="/assets/css/catalog.css?v=1796336771">
+    <link rel="alternate" type="application/atom+xml" title="独居日记" href="/newsletter.xml">
+    <!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Privacy | 独居日记</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Privacy" />
+<meta name="author" content="Shiori 栞" />
+<meta property="og:locale" content="zh_CN" />
+<meta name="description" content="独居、食物、语言、旅行，以及与世界保持联系的日记。" />
+<meta name="twitter:description" property="og:description" content="独居、食物、语言、旅行，以及与世界保持联系的日记。" />
+<link rel="canonical" href="https://shioriblog.org/privacy/" />
+<meta property="og:url" content="https://shioriblog.org/privacy/" />
+<meta property="og:site_name" content="独居日记" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Privacy" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Shiori 栞"},"description":"独居、食物、语言、旅行，以及与世界保持联系的日记。","headline":"Privacy","url":"https://shioriblog.org/privacy/"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+    
+    <script>
+      // 记下这次是从哪个网站进来的（只记网站名），点赞时一起发给统计程序。只存在这个浏览器标签页里，关掉就没了。
+      try {
+        var shioriRef = document.referrer ? new URL(document.referrer).hostname.toLowerCase().replace(/^www\./, '') : ''
+        if (shioriRef && shioriRef !== location.hostname.replace(/^www\./, '')) sessionStorage.setItem('shioriblog-entry-from', shioriRef)
+        else if (!shioriRef && !sessionStorage.getItem('shioriblog-entry-from')) sessionStorage.setItem('shioriblog-entry-from', 'direct')
+      } catch (_) {}
+    </script>
+  </head>
+  
+  
+  
+  <body>
+    
+    <a class="skip-link" href="#content">跳到正文</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="/" aria-label="独居日记首页"><span class="brand-name">独居日记</span><span class="brand-subtitle">好好吃饭，随时摆烂</span></a>
+    <nav aria-label="主导航">
+      <ul class="site-nav">
+        <li><a href="/">主页</a></li>
+<li><a href="/travel/">旅行</a></li>
+<li><a href="/zines/">ZINE</a></li>
+<li><a href="/categories/">分类</a></li>
+<li><a href="/archive/">归档</a></li>
+<li><a href="/about/">关于</a></li>
+<li><a href="/friends/">友链</a></li>
+
+        <li class="nav-search">
+          <button class="nav-search-toggle" type="button" aria-label="搜索" aria-expanded="false" aria-controls="nav-search-form" title="搜索">
+            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+          </button>
+          <form id="nav-search-form" class="nav-search-form" action="/search/" method="get" role="search" hidden>
+            <label class="sr-only" for="nav-search-input">搜索文章</label>
+            <input id="nav-search-input" name="q" type="search" autocomplete="off" placeholder="搜索…" aria-label="搜索文章">
+          </form>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+(() => {
+  const wrap = document.querySelector('.nav-search');
+  if (!wrap) return;
+
+  const toggle = wrap.querySelector('.nav-search-toggle');
+  const form = wrap.querySelector('.nav-search-form');
+  const input = wrap.querySelector('input');
+
+  const open = () => {
+    form.hidden = false;
+    wrap.classList.add('is-open');
+    toggle.setAttribute('aria-expanded', 'true');
+    requestAnimationFrame(() => input.focus());
+  };
+
+  const close = () => {
+    wrap.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    form.hidden = true;
+  };
+
+  toggle.addEventListener('click', () => {
+    if (form.hidden) open();
+    else close();
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!form.hidden && !wrap.contains(event.target)) close();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !form.hidden) {
+      close();
+      toggle.focus();
+    }
+  });
+
+  form.addEventListener('submit', (event) => {
+    if (!input.value.trim()) {
+      event.preventDefault();
+      input.focus();
+    }
+  });
+})();
+</script>
+
+    <main class="c-page privacy-page" id="content">
+  <div class="c-page-head">
+    <div class="c-lab"><span class="c-vert is-mono">PRIVACY</span></div>
+    <div class="c-body">
+      <h1>关于隐私</h1>
+      <p>这个博客会处理少量信息，用来了解网站使用情况，并提供留言、订阅和点赞功能。本站不会出售读者的个人信息。</p>
+    </div>
+  </div>
+  <div class="c-page-rest">
+  <section>
+    <h2>访问统计</h2>
+    <p>本站使用 Cloudflare Web Analytics 了解页面访问量、热门页面、访问来源、大致的国家或地区，以及网页性能。Cloudflare Web Analytics 不使用 cookie 或 localStorage 来追踪访问者，也不会跨网站追踪个人。</p>
+  </section>
+
+  <section>
+    <h2>留言</h2>
+    <p>留言功能由 Twikoo 提供，后端部署在 Netlify。你在留言时主动填写的昵称、邮箱、网站和留言内容会用于显示留言及回复通知；邮箱不会公开显示。Twikoo 和 Netlify 会处理提交、保存和显示留言所需的信息。</p>
+  </section>
+
+  <section>
+    <h2>邮件订阅</h2>
+    <p>如果你主动订阅新文章，填写的邮箱地址会提交给 Brevo，并由 Brevo 保存相关的订阅记录，用于发送本站的新文章通知。你可以随时通过邮件中的退订链接取消订阅。</p>
+  </section>
+
+  <section>
+    <h2>点赞</h2>
+    <p>文章点赞使用本站自己的 Cloudflare Worker 和 Durable Object。浏览器会在 localStorage 中保存一个随机生成的访客标识，用来记住这个浏览器是否已经给某篇文章点过赞，并避免重复计数。这个标识不包含姓名或邮箱，也不会与留言或订阅信息关联。点赞时还会记录大概的国家或地区（由 Cloudflare 根据网络判断，不保存 IP 地址）和你是从哪个网站来到本站的（只记网站名，比如「豆瓣」，不记具体页面），用来了解读者从哪里来。来源网站名只在当前浏览器标签页里暂存，关闭标签页就会清除。</p>
+  </section>
+
+  <section>
+    <h2>网站托管与外部资源</h2>
+    <p>本站托管在 GitHub Pages，域名在 Cloudflare 注册，DNS 也由 Cloudflare 解析（不经过 Cloudflare 代理）。页面还会从 Google Fonts 和 jsDelivr 加载字体或前端脚本，友链页的小图标通过 Google 的网站图标服务加载（个别直接从友链网站加载）；这些服务可能会接收到浏览器请求资源时产生的常规技术信息。</p>
+  </section>
+
+  <p class="privacy-note">如果本站以后增加或更换会影响读者隐私的功能，这一页也会随之更新。</p>
+  <p class="privacy-updated">Last updated: October 10, 2026</p>
+  </div>
+</main>
+
+<style>
+  .privacy-page { width: auto; }
+
+  .privacy-kicker {
+    margin: 0 0 1.2rem;
+    color: var(--accent);
+    font-family: var(--sans);
+    font-size: .72rem;
+    font-weight: 500;
+    letter-spacing: .16em;
+  }
+
+  .privacy-page h1 {
+    margin: 0 0 1rem;
+    color: var(--ink);
+    font-size: 2rem;
+    font-weight: 500;
+  }
+
+  .privacy-intro {
+    margin: 0 0 2.8rem;
+    color: var(--muted);
+    line-height: 1.9;
+  }
+
+  .privacy-page section {
+    margin-top: 2rem;
+  }
+
+  .privacy-page h2 {
+    margin: 0 0 .55rem;
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .privacy-page section p,
+  .privacy-note {
+    margin: 0;
+    color: var(--body);
+    line-height: 1.9;
+  }
+
+  .privacy-note {
+    margin-top: 2.4rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .privacy-updated {
+    margin: 1.2rem 0 0;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: .72rem;
+  }
+
+  @media (max-width: 640px) {
+    .privacy-page {
+      width: min(100% - 2rem, 34rem);
+      padding-top: 2.8rem;
+    }
+  }
+</style>
+
+
+    
+<footer class="site-footer">
+  
+  <div class="site-footer-bottom">
+    <span>© 2026 Shiori 栞 · 已发表 93 篇 · 请勿全文转载</span>
+    <nav aria-label="页脚链接"><a href="/about/#subscribe">订阅</a><a href="/newsletter.xml">RSS</a><a href="/about/">关于</a><a href="/privacy/">Privacy</a></nav>
+  </div>
+</footer>
+
+<script>
+  (() => {
+    const form = document.getElementById("footer-subscribe-form")
+    const frame = document.getElementById("footer-subscribe-target")
+    const success = document.getElementById("footer-subscribe-success")
+    const button = document.getElementById("footer-subscribe-button")
+    if (!form || !frame || !success || !button) return
+    let submitted = false
+    form.addEventListener('submit', () => {
+      submitted = true
+      button.disabled = true
+      button.textContent = '提交中…'
+      success.hidden = true
+    })
+    frame.addEventListener('load', () => {
+      if (!submitted) return
+      submitted = false
+      success.hidden = false
+      form.reset()
+      button.disabled = false
+      button.textContent = "订阅 →"
+    })
+  })()
+</script>
+
+
+
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="返回页面顶部" title="返回顶部">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M6.5 14.5 12 9l5.5 5.5" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </button>
+
+    <script>
+      (() => {
+        const button = document.getElementById('back-to-top')
+        if (!button) return
+
+        const updateVisibility = () => {
+          button.classList.toggle('is-visible', window.scrollY > 520)
+        }
+
+        updateVisibility()
+        window.addEventListener('scroll', updateVisibility, { passive: true })
+
+        button.addEventListener('click', () => {
+          const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' })
+        })
+      })()
+    </script>
+
+    
+    
+      <!-- Cloudflare Web Analytics（在统计页勾选「这台设备不计入统计」后，这个浏览器不加载） -->
+      <script>
+        (() => {
+          try { if (localStorage.getItem('shiori-skip-analytics') === '1') return } catch (_) {}
+          const token = "17f59f664edc4eee966afed69fcf5598"
+          const beacon = document.createElement('script')
+          beacon.defer = true
+          beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js'
+          beacon.setAttribute('data-cf-beacon', JSON.stringify({ token: token }))
+          document.body.appendChild(beacon)
+        })()
+      </script>
+      <!-- End Cloudflare Web Analytics -->
+    
+  </body>
+</html>
