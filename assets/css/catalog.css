@@ -472,3 +472,7 @@ nav a { padding-bottom: 0; }
   .home-index { order: 4; }
   .home-hello { order: 5; }
 }
+
+/* 普通文章：第一段的第一个字放大，占两行，绿色 */
+.post-type-essay .article-content > p:first-of-type { display: flow-root; }
+.post-type-essay .article-content > p:first-of-type::first-letter { float: left; margin: .09em .14em 0 0; color: var(--accent); font-size: 3.6em; font-weight: 500; line-height: 1; }
