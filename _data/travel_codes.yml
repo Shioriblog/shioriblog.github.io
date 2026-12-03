@@ -1,0 +1,16 @@
+# 旅行页登机牌上的三字代码（城市的 travel_city → 机场代码）。
+# 新去了一个城市，在这里加一行；没写的城市，登机牌上就用城市名的前三个字母。
+Boston: BOS
+Seattle: SEA
+Paris: CDG
+Taipei: TPE
+Beijing: PEK
+Hong Kong: HKG
+Macau: MFM
+Chicago: ORD
+Columbus: CMH
+Berlin: BER
+Prague: PRG
+Vancouver: YVR
+Tainan: TNN
+Aranya · Datong: DAT

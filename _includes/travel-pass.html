@@ -1,0 +1,29 @@
+{%- comment -%}
+  旅行页的一张登机牌 = 一趟旅行。include.rows 是这趟旅行去的城市（已按旅行顺序排好）。
+  有游记的城市：照片用第一篇游记的封面，下面列出每篇游记的链接。
+  一篇游记都没有：灰色虚线框的「未使用」票。
+{%- endcomment -%}
+{%- assign rows = include.rows -%}
+{%- assign first = rows | first -%}
+{%- assign last = rows | last -%}
+{%- assign cover = nil -%}{%- assign has_post = false -%}{%- assign post_count = 0 -%}
+{%- for r in rows -%}{%- if r.url -%}{%- assign has_post = true -%}{%- assign post_count = post_count | plus: 1 -%}{%- unless cover -%}{%- assign cover = r -%}{%- endunless -%}{%- endif -%}{%- endfor -%}
+{%- capture codes -%}{%- for r in rows -%}{%- assign city = r.travel_city -%}{%- assign code = site.data.travel_codes[city] | default: city | slice: 0, 3 | upcase -%}{{ code }}{%- unless forloop.last %} → {% endunless -%}{%- endfor -%}{%- endcapture -%}
+{%- assign last_city = last.travel_city -%}{%- assign last_code = site.data.travel_codes[last_city] | default: last_city | slice: 0, 3 | upcase -%}
+{%- assign trip_name = first.trip | split: '-' | last -%}
+<article class="pass{% unless has_post %} is-unused{% endunless %}">
+  {%- if cover -%}
+  {%- assign thumb = cover.travel_image | replace: '/assets/images/posts/', '/assets/images/thumbs/' -%}
+  <span class="pass-ph"><img src="{{ thumb | relative_url }}" alt="" loading="lazy" decoding="async" width="480" height="320"{% if thumb != cover.travel_image %} onerror="this.onerror=null;this.src='{{ cover.travel_image | relative_url }}'"{% endif %}></span>
+  {%- endif %}
+  <div class="pass-main">
+    <small>{% if has_post %}BOARDING PASS{% else %}NO TRAVELOGUE{% endif %}{% if first.trip and rows.size > 1 %} · {{ trip_name }}{% endif %}</small>
+    <span class="pass-route">{{ codes }}</span>
+    <span class="pass-city">{% for r in rows %}{{ r.travel_city }}{% unless forloop.last %} · {% endunless %}{% endfor %}{% assign zh = rows | map: 'travel_place' | compact | join: ' · ' %}{% if zh != '' %}<span>{{ zh }}</span>{% endif %}</span>
+    <time class="pass-date" datetime="{{ first.travel_date | date: '%Y-%m-%d' }}">{{ first.travel_date | date: '%Y.%m.%d' }}{% if last.travel_date != first.travel_date %}—{{ last.travel_date | date: '%m.%d' }}{% endif %}</time>
+    {%- if has_post %}
+    <span class="pass-links">{% for r in rows %}{% if r.url %}<a class="nb-go" href="{{ r.url | relative_url }}">{% if post_count > 1 %}{{ r.travel_place | default: r.travel_city }} · {% endif %}读游记 →</a>{% endif %}{% endfor %}</span>
+    {%- endif %}
+  </div>
+  <span class="pass-stub" aria-hidden="true">{{ first.travel_date | date: '%Y' }} · {{ last_code }}</span>
+</article>

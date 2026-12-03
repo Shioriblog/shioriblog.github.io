@@ -11,67 +11,119 @@ nav: travel
   </div>
 
   {% comment %}
-    写了游记的城市（食べたり、歩いたり 分类的文章）和 _data/travel_log.yml 里没写游记的城市合在一起，
-    按旅行日期排，新的在前。同一趟旅行（trip 相同）的城市排在一起，组内按旅行顺序，上面写一行小字。
-    每一年是一个圆形邮戳。写了游记的城市有一张小照片，没写的只有灰色的名字。
+    一整条竖着的航线：纸飞机在最上面，从最新的旅行往下飞回过去。
+    写了游记的城市（食べたり、歩いたり 分类的文章）和 _data/travel_log.yml 里没写游记的城市合在一起，按旅行日期排，新的在前。
+    同一趟旅行（trip 相同）合成一张登机牌，航段按旅行顺序写，比如 BER → PRG。三字代码在 _data/travel_codes.yml。
+    每一年在航线上用一块小翻牌标出来；登机牌左右交错。虚线由下面的小脚本按站点位置画出来。
   {% endcomment %}
   {% assign travel_rows = site.categories['食べたり、歩いたり'] | concat: site.data.travel_log | sort: 'travel_date' | reverse %}
   {% assign travel_years = travel_rows | group_by_exp: 'row', "row.travel_date | date: '%Y'" %}
 
-  {% for year in travel_years %}
-    <section class="travel-year-group" aria-label="{{ year.name }} 年">
-      <div class="travel-year-stamp"><span class="nb-stamp" aria-hidden="true"><span class="y">TRAVEL</span><span class="d">{{ year.name }}</span><span class="m">{{ year.items | size }} {% if year.items.size > 1 %}CITIES{% else %}CITY{% endif %}</span></span><h2 class="sr-only">{{ year.name }}</h2></div>
-      <div class="cities">
-        {% assign seen_trips = '|' %}
-        {% for item in year.items %}
-          {% if item.trip %}
-            {% capture trip_key %}|{{ item.trip }}|{% endcapture %}
-            {% if seen_trips contains trip_key %}{% continue %}{% endif %}
-            {% assign seen_trips = seen_trips | append: item.trip | append: '|' %}
-            {% assign trip_rows = year.items | where: 'trip', item.trip | sort: 'travel_date' %}
-            {% if trip_rows.size > 1 %}<p class="trip">{{ item.trip | replace: '-', ' · ' }}</p>{% endif %}
-            {% for row in trip_rows %}{% include travel-row.html row=row %}{% endfor %}
-          {% else %}
-            {% include travel-row.html row=item %}
-          {% endif %}
+  <div class="flight" data-flight>
+    <svg class="flight-line" aria-hidden="true"></svg>
+    <svg class="flight-plane" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 19 L37 4 L28 35 L19 24 Z M19 24 L37 4 M19 24 L17 32 L22 27" fill="#fff" stroke="#2c4a6e" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    {% assign side = 0 %}
+    {% for year in travel_years %}
+      <section class="flight-year" aria-label="{{ year.name }} 年">
+        <h2 class="flight-board"><span class="sr-only">{{ year.name }} 年</span>{% assign digits = year.name | split: '' %}<span aria-hidden="true">{% for c in digits %}<b>{{ c }}</b>{% endfor %}</span><small>{{ year.items | size }} {% if year.items.size > 1 %}CITIES{% else %}CITY{% endif %}</small></h2>
+        {% assign trips = year.items | group_by_exp: 'row', "row.trip | default: row.travel_date" %}
+        {% for trip in trips %}
+          {% assign trip_rows = trip.items | sort: 'travel_date' %}
+          <div class="flight-stop {% if side == 0 %}is-left{% else %}is-right{% endif %}">
+            <span class="flight-dot{% assign any_post = trip_rows | map: 'url' | compact | size %}{% if any_post == 0 %} is-empty{% endif %}"></span>
+            {% include travel-pass.html rows=trip_rows %}
+          </div>
+          {% assign side = 1 | minus: side %}
         {% endfor %}
-      </div>
-    </section>
-  {% else %}
-    <p class="empty-state">游记会从这里慢慢积累。</p>
-  {% endfor %}
+      </section>
+    {% else %}
+      <p class="empty-state">游记会从这里慢慢积累。</p>
+    {% endfor %}
+  </div>
 </main>
+
+<script>
+  // 按每一站的位置画一条弯弯的虚线（窗口大小变了就重画）
+  (() => {
+    const box = document.querySelector('[data-flight]')
+    if (!box) return
+    const svg = box.querySelector('.flight-line')
+    const draw = () => {
+      const r = box.getBoundingClientRect()
+      const pts = [box.querySelector('.flight-plane'), ...box.querySelectorAll('.flight-board b:first-child, .flight-dot')]
+        .filter(Boolean)
+        .map((e) => { const b = e.getBoundingClientRect(); return [b.left + b.width / 2 - r.left, b.top + b.height / 2 - r.top] })
+      if (pts.length < 2) return
+      const x0 = box.querySelector('.flight-dot') ? box.querySelector('.flight-dot').getBoundingClientRect().left + 5.5 - r.left : pts[0][0]
+      let d = `M${pts[0][0]} ${pts[0][1]}`
+      for (let i = 1; i < pts.length; i++) {
+        const [, b] = pts[i - 1]
+        const [, e] = pts[i]
+        const s = (i % 2 ? 1 : -1) * (r.width < 600 ? 7 : 24)
+        d += ` C ${x0 + s} ${b + (e - b) * .35}, ${x0 + s} ${b + (e - b) * .65}, ${x0} ${e}`
+      }
+      svg.setAttribute('viewBox', `0 0 ${r.width} ${r.height}`)
+      svg.innerHTML = `<path d="${d}" fill="none" stroke="#7b8591" stroke-width="1.6" stroke-dasharray="6 7" stroke-linecap="round"/>`
+    }
+    draw()
+    addEventListener('load', draw)
+    addEventListener('resize', () => requestAnimationFrame(draw))
+  })()
+</script>
 
 <style>
   .travel-page { width: min(880px, calc(100% - 2rem)); padding-top: 3.2rem; }
-  .travel-year-group { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 1.8rem; margin-bottom: 3.2rem; }
-  .travel-year-stamp .nb-stamp { position: sticky; top: 1.5rem; width: 96px; height: 96px; --tilt: -8deg; }
-  .travel-year-stamp .nb-stamp .d { font-size: 1.55rem; }
-  .travel-year-stamp .nb-stamp .y,
-  .travel-year-stamp .nb-stamp .m { font-size: .52rem; letter-spacing: .18em; }
-  .cities { display: grid; }
-  .city { display: grid; grid-template-columns: 3.4rem 132px minmax(0, 1fr); gap: 1.3rem; align-items: center; padding: 1.1rem 0; border-bottom: 1px dashed var(--line); color: var(--ink); text-decoration: none; }
-  .city:first-child { padding-top: .4rem; }
-  .city .mon { color: var(--stamp); font: 600 .95rem/1 var(--hand); letter-spacing: .04em; }
-  .city .ph { display: block; padding: 5px; background: var(--card); box-shadow: 0 1px 2px var(--shadow), 0 8px 14px -8px var(--shadow); transform: rotate(-1.5deg); }
-  .city:nth-child(even) .ph { transform: rotate(1.3deg); }
-  .city .ph img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
-  .city .nm { display: grid; gap: .15rem; justify-items: start; }
-  .city .nm b { color: var(--ink); font: 400 1.45rem/1.25 var(--latin); }
-  .city .nm span { color: var(--muted); font: 400 .85rem/1.4 var(--hand); }
-  .city .nm .nb-go { margin-top: .45rem; color: var(--pen); }
-  a.city:hover .nm b { color: var(--pen); }
-  .city.np { grid-template-columns: 3.4rem minmax(0, 1fr); padding: .7rem 0; }
-  .city.np .mon { color: var(--muted); }
-  .city.np .nm b { color: var(--muted); font-size: 1.1rem; }
-  .trip { margin: .9rem 0 -.3rem; color: var(--muted); font: 400 .78rem/1 var(--hand); }
-  .cities > .trip:first-child { margin-top: 0; }
+  .flight { position: relative; padding: 4.2rem 0 1rem; --mid: 50%; }
+  .flight-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .flight-plane { position: absolute; top: 0; left: calc(var(--mid) - 20px); width: 40px; transform: rotate(-80deg); z-index: 1; }
 
+  /* 年份：机场翻牌 */
+  .flight-board { position: relative; z-index: 1; display: grid; justify-items: center; gap: .35rem; margin: 1.8rem 0 1.4rem; }
+  .flight-board > span { display: flex; gap: 2px; padding: 6px; background: var(--paper); }
+  .flight-board b { position: relative; display: grid; place-items: center; width: 24px; height: 32px; background: #22303e; color: #f4f1e8; font: 700 1.15rem/1 "Courier New", monospace; border-radius: 2px; }
+  .flight-board b::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0, 0, 0, .55); }
+  .flight-board small { padding: 0 .4rem; background: var(--paper); color: var(--muted); font: 600 .58rem/1.4 var(--sans); letter-spacing: .2em; }
+
+  /* 每一站：中间一个红点，登机牌左右交错 */
+  .flight-stop { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); align-items: center; margin: -.4rem 0; }
+  .flight-dot { grid-column: 2; grid-row: 1; justify-self: center; position: relative; z-index: 1; width: 11px; height: 11px; border-radius: 50%; background: var(--stamp); box-shadow: 0 0 0 3px var(--paper); }
+  .flight-dot.is-empty { background: #fff; border: 1.5px solid var(--muted); }
+  .flight-stop .pass { grid-row: 1; }
+  .flight-stop.is-left .pass { grid-column: 1; transform: rotate(-1deg); }
+  .flight-stop.is-right .pass { grid-column: 3; transform: rotate(1deg); }
+
+  /* 登机牌 */
+  .pass { position: relative; z-index: 1; display: grid; grid-template-columns: 104px minmax(0, 1fr) 40px; min-height: 124px; background: var(--card); box-shadow: 0 1px 2px rgba(0, 0, 0, .12), 0 10px 16px -12px rgba(0, 0, 0, .3); color: var(--ink); }
+  .pass-ph { display: block; overflow: hidden; }
+  .pass-ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .pass-main { display: grid; align-content: start; gap: .1rem; min-width: 0; padding: .6rem .75rem .65rem; border-top: 4px solid var(--pen); }
+  .pass-main small { color: var(--muted); font: 600 .52rem/1.4 var(--sans); letter-spacing: .14em; }
+  .pass-route { font: 700 1.1rem/1.3 "Courier New", monospace; letter-spacing: .03em; }
+  .pass-city { color: var(--ink); font: 400 .92rem/1.35 var(--latin); }
+  .pass-city span { margin-left: .35rem; color: var(--muted); font: 400 .76rem/1.35 var(--hand); }
+  .pass-date { color: var(--stamp); font: 700 .76rem/1.4 "Courier New", monospace; }
+  .pass-links { display: flex; flex-wrap: wrap; gap: .1rem .8rem; margin-top: .3rem; }
+  .pass-links .nb-go { color: var(--pen); font-size: .8rem; }
+  .pass-stub { display: grid; place-items: center; padding: .5rem 0; border-left: 1.5px dashed #c9c9c0; border-top: 4px solid var(--stamp); writing-mode: vertical-rl; color: var(--muted); font: 700 .66rem/1 "Courier New", monospace; letter-spacing: .2em; background: repeating-linear-gradient(0deg, var(--ink) 0 1.5px, transparent 1.5px 3px, var(--ink) 3px 4px, transparent 4px 7px) right 5px center / 7px 70% no-repeat; }
+  .pass.is-unused { grid-template-columns: minmax(0, 1fr) 40px; min-height: 0; background: #f6f6f1; box-shadow: none; border: 1.5px dashed #cfcfc6; color: var(--muted); }
+  .pass.is-unused .pass-main,
+  .pass.is-unused .pass-stub { border-top-color: #cfcfc6; }
+  .pass.is-unused .pass-stub { background: none; }
+  .pass.is-unused .pass-city,
+  .pass.is-unused .pass-date { color: var(--muted); }
+
+  /* 手机：航线贴着左边往下，登机牌都在右边 */
   @media (max-width: 720px) {
-    .travel-year-group { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-    .travel-year-stamp .nb-stamp { position: static; width: 80px; height: 80px; }
-    .city { grid-template-columns: 2.8rem 96px minmax(0, 1fr); gap: .9rem; }
-    .city .nm b { font-size: 1.15rem; }
-    .city.np { grid-template-columns: 2.8rem minmax(0, 1fr); }
+    .flight { padding-top: 3.4rem; }
+    .flight-plane { left: -6px; }
+    .flight-board { justify-items: start; margin-left: 4px; }
+    .flight-board > span { padding-left: 0; }
+    .flight-stop { grid-template-columns: 28px minmax(0, 1fr); gap: .5rem; margin: 0 0 1.1rem; }
+    .flight-dot { grid-column: 1; }
+    .flight-stop.is-left .pass,
+    .flight-stop.is-right .pass { grid-column: 2; }
+    .pass { grid-template-columns: 84px minmax(0, 1fr) 34px; }
+    .pass-route { font-size: 1rem; }
+    .pass-stub { color: transparent; background-position: center; }
   }
 </style>
