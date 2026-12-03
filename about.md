@@ -23,11 +23,13 @@ subscription: false
 
   <section class="about-history" aria-labelledby="about-history-label">
     <p class="nb-kicker" id="about-history-label">BLOG HISTORY</p>
-    <div class="about-timeline">
-      <article><time class="about-ds" datetime="2022-06">2022.06</time><div><p>在 Notion 上重新开始写 blog。<br>最初只是想记录生活上的一些改变和新的开始。</p><a class="nb-go" href="{{ '/2022/06/07/生活上的改变和新开始/' | relative_url }}">生活上的改变和新开始 →</a></div></article>
-      <article><time class="about-ds" datetime="2023-12">2023.12</time><div><p>从 Notion 搬到 WordPress。</p></div></article>
-      <article><time class="about-ds" datetime="2025-02">2025.02</time><div><p>改变了写 blog 的方式，更加日常随笔化，并正式把这里改名为「独居日记」。</p><a class="nb-go" href="{{ '/2025/02/25/生活的基石/' | relative_url }}">生活的基石 →</a></div></article>
-      <article><time class="about-ds" datetime="2026-09">2026.09</time><div><p>从 WordPress 搬到 GitHub Pages。<br>和 ChatGPT 一起搭起了现在这个个人静态 blog。<br>发布了第一本 digital zine。</p><a class="nb-go" href="{{ '/2026/09/23/zine-issue-01/' | relative_url }}">独居日记 · zine · issue 01 →</a></div></article>
+    <div class="about-route">
+      <svg class="about-route-line" viewBox="0 0 900 120" preserveAspectRatio="none" aria-hidden="true"><path d="M30 95 C 120 20, 200 20, 250 70 S 380 120, 470 60 S 640 10, 700 70 S 800 110, 880 50" fill="none" stroke="#7b8591" stroke-width="1.6" stroke-dasharray="6 7" stroke-linecap="round" vector-effect="non-scaling-stroke"/><g fill="#b4513d"><circle cx="30" cy="95" r="5"/><circle cx="250" cy="70" r="5"/><circle cx="470" cy="60" r="5"/><circle cx="700" cy="70" r="5"/></g></svg>
+      <svg class="about-plane" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 19 L37 4 L28 35 L19 24 Z M19 24 L37 4 M19 24 L17 32 L22 27" fill="#fff" stroke="#2c4a6e" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <article><div class="about-bp"><div class="about-bp-main"><small>FLIGHT</small><span class="about-bp-fl">SH 2206</span><span class="about-bp-rt">— → NTN</span><small>DEP</small><time class="about-bp-dt" datetime="2022-06">2022.06</time></div><span class="about-bp-stub" aria-hidden="true"></span></div><div><p>在 Notion 上重新开始写 blog。<br>最初只是想记录生活上的一些改变和新的开始。</p><a class="nb-go" href="{{ '/2022/06/07/生活上的改变和新开始/' | relative_url }}">生活上的改变和新开始 →</a></div></article>
+      <article><div class="about-bp"><div class="about-bp-main"><small>FLIGHT</small><span class="about-bp-fl">SH 2312</span><span class="about-bp-rt">NTN → WP</span><small>DEP</small><time class="about-bp-dt" datetime="2023-12">2023.12</time></div><span class="about-bp-stub" aria-hidden="true"></span></div><div><p>从 Notion 搬到 WordPress。</p></div></article>
+      <article><div class="about-bp"><div class="about-bp-main"><small>FLIGHT</small><span class="about-bp-fl">SH 2502</span><span class="about-bp-rt">WP → 独居</span><small>DEP</small><time class="about-bp-dt" datetime="2025-02">2025.02</time></div><span class="about-bp-stub" aria-hidden="true"></span></div><div><p>改变了写 blog 的方式，更加日常随笔化，并正式把这里改名为「独居日记」。</p><a class="nb-go" href="{{ '/2025/02/25/生活的基石/' | relative_url }}">生活的基石 →</a></div></article>
+      <article><div class="about-bp"><div class="about-bp-main"><small>FLIGHT</small><span class="about-bp-fl">SH 2609</span><span class="about-bp-rt">WP → GH</span><small>DEP</small><time class="about-bp-dt" datetime="2026-09">2026.09</time></div><span class="about-bp-stub" aria-hidden="true"></span></div><div><p>从 WordPress 搬到 GitHub Pages。<br>和 ChatGPT 一起搭起了现在这个个人静态 blog。<br>发布了第一本 digital zine。</p><a class="nb-go" href="{{ '/2026/09/23/zine-issue-01/' | relative_url }}">独居日记 · zine · issue 01 →</a></div></article>
     </div>
   </section>
 
@@ -112,11 +114,20 @@ subscription: false
   .about-fields dd.big { font: 600 1.5rem/1.5 var(--serif); }
   .about-fields dd a { color: var(--pen); }
   .about-history { margin-top: 3.4rem; }
-  .about-timeline { position: relative; display: grid; gap: 1.8rem; padding-left: 1.2rem; }
-  .about-timeline::before { content: ""; position: absolute; top: .4rem; bottom: .4rem; left: 4.4rem; border-left: 1.5px dashed var(--line); }
-  .about-timeline article { display: grid; grid-template-columns: 6.4rem minmax(0, 1fr); gap: 1.4rem; align-items: start; }
-  .about-ds { position: relative; z-index: 1; justify-self: start; padding: .28rem .55rem .22rem; color: var(--stamp); background: var(--paper); border: 1.5px solid currentColor; border-radius: 4px; font: 600 .95rem/1 var(--hand); transform: rotate(-3deg); filter: url(#ink); }
-  .about-timeline p { margin: 0 0 .4rem; color: var(--body); font-size: .98rem; line-height: 1.95; }
+  /* BLOG HISTORY：一条虚线航线，每一站一张小登机牌 */
+  .about-route { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem; padding-top: 7.2rem; }
+  .about-route-line { position: absolute; left: 0; top: 0; width: 100%; height: 7.5rem; overflow: visible; }
+  .about-plane { position: absolute; right: -.4rem; top: 1.2rem; width: 2.5rem; transform: rotate(10deg); }
+  .about-route article { display: grid; align-content: start; gap: .9rem; min-width: 0; }
+  .about-bp { display: grid; grid-template-columns: minmax(0, 1fr) 2.1rem; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 8px 14px -10px rgba(0,0,0,.25); color: var(--ink); transform: rotate(-1.5deg); }
+  .about-route article:nth-of-type(even) .about-bp { transform: rotate(1.2deg); }
+  .about-bp-main { display: grid; padding: .55rem .7rem .5rem; border-top: 4px solid var(--pen); }
+  .about-bp small { font: 600 .55rem/1.4 var(--sans); letter-spacing: .14em; color: var(--muted); }
+  .about-bp-fl { font: 700 .78rem/1.3 "Courier New", monospace; color: var(--stamp); }
+  .about-bp-rt { margin: .1rem 0 .2rem; font: 700 1rem/1.4 "Courier New", monospace; letter-spacing: .04em; white-space: nowrap; }
+  .about-bp-dt { font: 700 .82rem/1.3 "Courier New", monospace; }
+  .about-bp-stub { border-left: 1.5px dashed #c9c9c0; border-top: 4px solid var(--stamp); background: repeating-linear-gradient(90deg, var(--ink) 0 1.5px, transparent 1.5px 3px, var(--ink) 3px 4px, transparent 4px 7px) center / 14px 70% no-repeat; }
+  .about-route p { margin: 0 0 .4rem; color: var(--body); font-size: .95rem; line-height: 1.85; }
   .about-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; margin-top: 3.4rem; }
   .about-trio section { display: grid; align-content: start; gap: .8rem; padding: 1.4rem 1.3rem 1.3rem; }
   .about-trio .nb-kicker { margin: 0; }
@@ -170,5 +181,13 @@ subscription: false
     .about-polaroid { max-width: 180px; }
     .about-fields div { grid-template-columns: 5rem minmax(0, 1fr); }
     .about-trio { grid-template-columns: minmax(0, 1fr); }
+    /* 手机上：航线竖过来，从上往下飞，飞机在最下面 */
+    .about-route { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding: .4rem 0 3.4rem 1.8rem; }
+    .about-route::before { content: ""; position: absolute; left: .45rem; top: .8rem; bottom: 2.6rem; border-left: 1.6px dashed var(--muted); }
+    .about-route-line { display: none; }
+    .about-route article { position: relative; }
+    .about-route article::before { content: ""; position: absolute; left: -1.62rem; top: .9rem; width: 10px; height: 10px; border-radius: 50%; background: var(--stamp); }
+    .about-bp { max-width: 15rem; }
+    .about-plane { right: auto; left: -.2rem; top: auto; bottom: 0; width: 2.2rem; transform: rotate(100deg); }
   }
 </style>
