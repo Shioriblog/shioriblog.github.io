@@ -53,8 +53,47 @@
       pre.append(row('c-epi', 'EPIGRAPH', epigraph))
     }
 
+    // ---------- 游记：连着的几张图（photo-row、WordPress 相册、单张图）合成一组相册，三张一排、方形 ----------
+    if (type === 'travel') {
+      const imgOnly = (node) => {
+        if (node.nodeType !== 1) return false
+        if (node.matches('.photo-row, .wp-block-gallery, .wp-block-jetpack-tiled-gallery')) return node.querySelector('img')
+        if (node.matches('figure, p, div')) return node.querySelector('img') && !node.textContent.replace(/\s+/g, '').length && !node.querySelector('.book-card')
+        return false
+      }
+      const skipBlank = (node) => { while (node && node.nodeType !== 1 && !(node.textContent || '').trim()) node = node.nextSibling; return node }
+      let node = content.firstChild
+      while (node) {
+        node = skipBlank(node)
+        if (!node) break
+        if (!imgOnly(node)) { node = node.nextSibling; continue }
+        const run = [node]
+        let next = skipBlank(node.nextSibling)
+        while (next && imgOnly(next)) { run.push(next); next = skipBlank(next.nextSibling) }
+        const imgs = run.flatMap((n) => Array.from(n.querySelectorAll('img')))
+        if (imgs.length >= 2) {
+          const gal = el('div', `c-gal${imgs.length === 2 || imgs.length === 4 ? ' is-two' : ''}`)
+          imgs.forEach((img) => {
+            img.removeAttribute('style')
+            img.removeAttribute('width')
+            img.removeAttribute('height')
+            const fig = el('figure')
+            const cap = el('figcaption')
+            cap.append(el('b'))
+            const alt = (img.getAttribute('alt') || '').trim()
+            if (alt) cap.append(el('span', null, alt))
+            fig.append(img, cap)
+            gal.append(fig)
+          })
+          run[0].before(gal)
+          run.forEach((n) => n.remove())
+        }
+        node = next
+      }
+    }
+
     // ---------- 图 ----------
-    const skip = '.photo-row, .wp-block-gallery, .wp-block-jetpack-tiled-gallery, .book-card, .book-card-list, .book-card-pair, .article-image-pair-grid, .conversation-log'
+    const skip = '.c-gal, .photo-row, .wp-block-gallery, .wp-block-jetpack-tiled-gallery, .book-card, .book-card-list, .book-card-pair, .article-image-pair-grid, .conversation-log'
     let figNo = 0
     content.querySelectorAll('img').forEach((img) => {
       if (img.closest(skip)) return
@@ -263,6 +302,13 @@
         })
       }
     }
+
+    // 图的编号按出现的顺序重新排一遍（单张图 FIG. 01，相册里每张写 02、03…）
+    let no = 0
+    content.querySelectorAll('.c-fig-cap b, .c-gal figcaption b').forEach((b) => {
+      no += 1
+      b.textContent = b.closest('.c-gal') ? pad(no) : `FIG. ${pad(no)}`
+    })
 
     // ---------- 结尾的小绿方块 ----------
     const paras = Array.from(content.querySelectorAll('p')).filter((p) => !p.closest('blockquote, figure, .c-gap, .book-card, .conversation-log') && p.textContent.trim())
