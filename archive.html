@@ -29,17 +29,24 @@ nav: archive
         {% assign posts_by_month = year.items | group_by_exp: 'post', 'post.date | date: "%-m"' %}
         {% for month in posts_by_month %}
           {% assign month_index = month.name | plus: 0 | minus: 1 %}
-          <div class="archive-month">
-            <h2 class="archive-month-stamp">{{ month.name }}月<small>{{ month_names[month_index] }}</small></h2>
+          {% comment %} 每个月一张老式借书卡：红色表头、蓝色横线、紫色日期戳，右栏像索书号一样写分类，最后留一行空白，底部打孔 {% endcomment %}
+          <div class="archive-card">
+            <div class="archive-card-head">
+              <span aria-hidden="true">独居日记 · ARCHIVES · {{ year.name }}</span>
+              <h2>{{ month.name }}月 <small>{{ month_names[month_index] }}</small></h2>
+              <span>{{ month.items | size }} 篇</span>
+            </div>
+            <div class="archive-card-cols" aria-hidden="true"><span>DATE</span><span>TITLE</span><span>CALL NO.</span></div>
             <ul>
               {% for post in month.items %}
                 {% assign first_category = post.categories | first %}
                 <li>
-                  <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m.%d' }}</time>
-                  <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-                  {% if first_category %}{% include cat-link.html cat=first_category %}{% endif %}
+                  <span class="archive-card-date"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %d %y' | upcase }}</time></span>
+                  <a class="archive-card-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+                  <span class="archive-card-call">{% if first_category %}{% include cat-link.html cat=first_category %}{% endif %}</span>
                 </li>
               {% endfor %}
+              <li class="archive-card-blank" aria-hidden="true"><span></span><span></span><span></span></li>
             </ul>
           </div>
         {% endfor %}
@@ -142,35 +149,45 @@ nav: archive
   .archive-legend { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: 1.2rem; color: var(--muted); font: 400 .8rem/1 var(--hand); }
   .archive-legend span::before { content: ""; display: inline-block; width: .6rem; height: .6rem; margin-right: .35rem; border-radius: 50%; background: var(--cc); vertical-align: -.02rem; }
   .archive-year-panels { margin-top: 2.4rem; }
-  .archive-year-panel { display: grid; gap: 2rem; }
+  .archive-year-panel { display: grid; gap: 2.2rem; }
   .archive-year-panel[hidden] { display: none; }
-  .archive-month { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: 1rem; }
-  .archive-month-stamp {
-    align-self: start;
-    margin: 0;
-    padding: .3rem .6rem .25rem;
-    color: var(--stamp);
-    border: 1.5px solid currentColor;
-    border-radius: 4px;
-    font: 600 .95rem/1.2 var(--hand);
-    text-align: center;
-    transform: rotate(-3deg);
-    filter: url(#ink);
-  }
-  .archive-month-stamp small { display: block; font: 600 .55rem/1.2 var(--sans); letter-spacing: .16em; }
-  .archive-month ul { margin: 0; padding: 0; list-style: none; }
-  .archive-month li { display: grid; grid-template-columns: 2.8rem minmax(0, 1fr) auto; gap: .8rem; align-items: baseline; padding: .5rem 0; border-bottom: 1px dashed var(--line); }
-  .archive-month time { color: var(--muted); font: 400 .85rem/1.6 var(--hand); }
-  .archive-month li > a:not(.nb-marker) { color: var(--ink); font-size: .98rem; line-height: 1.6; text-decoration: none; }
-  .archive-month li > a:not(.nb-marker):hover { color: var(--pen); }
-  .archive-month .nb-marker { font-size: .78rem; white-space: nowrap; }
+
+  /* 借书卡 */
+  .archive-card { position: relative; padding: 1.1rem 1.6rem 2.3rem; background: #fffdf6; box-shadow: 0 1px 2px rgba(0, 0, 0, .12), 0 12px 18px -12px rgba(0, 0, 0, .3); transform: rotate(.4deg); --rule: #cfdcea; --col: #ecc3bb; }
+  .archive-card:nth-child(even) { transform: rotate(-.4deg); }
+  .archive-card::after { content: ""; position: absolute; left: 50%; bottom: .75rem; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .25); }
+  .archive-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-bottom: .5rem; border-bottom: 2px solid #c45a4a; color: var(--muted); font: 600 .62rem/1 var(--sans); letter-spacing: .2em; }
+  .archive-card-head h2 { margin: 0; color: var(--ink); font: 600 1.15rem/1 var(--hand); letter-spacing: 0; }
+  .archive-card-head h2 small { margin-left: .2rem; color: var(--muted); font: 600 .62rem/1 var(--sans); letter-spacing: .16em; }
+  .archive-card-cols,
+  .archive-card li { display: grid; grid-template-columns: 7.2rem minmax(0, 1fr) 8.6rem; }
+  .archive-card-cols span { padding: .55rem .5rem .45rem; color: var(--muted); border-bottom: 1px solid #9fb8d1; font: 600 .56rem/1 var(--sans); letter-spacing: .18em; }
+  .archive-card-cols span + span,
+  .archive-card li > * + * { border-left: 1px solid var(--col); }
+  .archive-card ul { margin: 0; padding: 0; list-style: none; }
+  .archive-card li { align-items: stretch; border-bottom: 1px solid var(--rule); }
+  .archive-card li > * { display: flex; align-items: center; min-width: 0; padding: .5rem .5rem; }
+  .archive-card-date time { display: inline-block; padding: .2rem .32rem .16rem; color: #6b5b9a; border: 1.2px solid currentColor; border-radius: 3px; font: 700 .72rem/1 "Courier New", monospace; letter-spacing: .05em; white-space: nowrap; opacity: .85; transform: rotate(-1.5deg); }
+  .archive-card li:nth-child(even) .archive-card-date time { transform: rotate(1.2deg); }
+  .archive-card li:nth-child(3n) .archive-card-date time { transform: rotate(-.6deg); }
+  a.archive-card-title { color: var(--ink); font-size: .98rem; line-height: 1.6; text-decoration: none; }
+  a.archive-card-title:hover { color: var(--pen); }
+  .archive-card-call .nb-marker { padding: 0; background: none; color: var(--cc, var(--stamp)); font: 400 .82rem/1.4 var(--hand); text-decoration: none; white-space: nowrap; }
+  .archive-card-call .nb-marker:hover { text-decoration: underline; }
+  .archive-card-blank { height: 2.3rem; }
 
   @media (max-width: 720px) {
     .archive-yearbook { padding: 1.2rem 1rem 1rem; }
     .archive-months { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .archive-month { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
-    .archive-month-stamp { justify-self: start; }
-    .archive-month li { grid-template-columns: 2.8rem minmax(0, 1fr); }
-    .archive-month .nb-marker { grid-column: 2; justify-self: start; }
+    .archive-card { padding: 1rem 1rem 2.2rem; }
+    .archive-card-head > span:first-child { display: none; }
+    .archive-card-cols { display: none; }
+    .archive-card li { grid-template-columns: 6rem minmax(0, 1fr); }
+    .archive-card li > * { padding: .45rem .4rem; }
+    .archive-card-call { grid-column: 2; border-left: 1px solid var(--col); padding-top: 0 !important; }
+    .archive-card li > .archive-card-call { border-left: 1px solid var(--col); }
+    .archive-card-date { grid-row: span 2; }
+    .archive-card-date time { font-size: .66rem; }
+    .archive-card-blank span:last-child { display: none; }
   }
 </style>
