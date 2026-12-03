@@ -534,3 +534,11 @@ nav a { padding-bottom: 0; }
 .c-endmatter .post-like-heart { font-size: 14px; }
 .c-endmatter .post-like-count { color: var(--muted); font: 400 11px/1 var(--mono); }
 .c-endmatter .article-like { justify-content: flex-start !important; }
+
+/* 日记每天的日期：大号的日子 + 星期 */
+.c-day > .c-day-lab .big { color: var(--accent); font: 300 40px/1 var(--mono); }
+.c-day > .c-day-lab .w { margin-top: 6px; color: var(--muted); font: 400 11px/1.6 var(--mono); letter-spacing: .2em; white-space: nowrap; }
+@media (max-width: 720px) {
+  .c-day > .c-day-lab .big { font-size: 32px; }
+  .c-day > .c-day-lab .w { margin-top: 0; }
+}
