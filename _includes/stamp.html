@@ -1,4 +1,0 @@
-{% comment %}
-  圆形邮戳日期。用法：{% include stamp.html date=post.date tilt="-9deg" %}
-  上面年份，中间日子，下面「月份英文缩写·星期（日文）」
-{% endcomment %}{% assign _wd = include.date | date: '%w' | plus: 0 %}{% assign _wds = '日,月,火,水,木,金,土' | split: ',' %}<span class="nb-stamp"{% if include.tilt %} style="--tilt: {{ include.tilt }}"{% endif %} aria-label="{{ include.date | date: '%Y年%-m月%-d日' }}"><span class="y" aria-hidden="true">{{ include.date | date: '%Y' }}</span><span class="d" aria-hidden="true">{{ include.date | date: '%-d' }}</span><span class="m" aria-hidden="true">{{ include.date | date: '%b' | upcase }}·{{ _wds[_wd] }}</span></span>

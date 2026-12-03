@@ -1,4 +1,0 @@
-{% comment %}
-  荧光笔样式的分类链接。用法：{% include cat-link.html cat=category %}
-  颜色和链接都按分类名来；没有对应的分类就用印泥红、链到分类页。
-{% endcomment %}{% case include.cat %}{% when '日記の本番' %}{% assign _cc = 'honban' %}{% assign _cu = '/categories/honban/' %}{% when '日記の練習' %}{% assign _cc = 'renshu' %}{% assign _cu = '/categories/daily/' %}{% when 'うたかたの日々' %}{% assign _cc = 'utakata' %}{% assign _cu = '/categories/utakata/' %}{% when '言葉と歩く日記' %}{% assign _cc = 'kotoba' %}{% assign _cu = '/categories/words/' %}{% when '食べたり、歩いたり' %}{% assign _cc = 'tabe' %}{% assign _cu = '/travel/' %}{% when 'zine' %}{% assign _cc = 'zine' %}{% assign _cu = '/zines/' %}{% else %}{% assign _cc = '' %}{% assign _cu = '/categories/' %}{% endcase %}<a class="nb-marker{% if _cc != '' %} cat-{{ _cc }}{% endif %}" href="{{ _cu | relative_url }}"{% unless include.cat == 'zine' %} lang="ja"{% endunless %}>{% if include.cat == 'zine' %}ZINE{% else %}{{ include.cat }}{% endif %}</a>
