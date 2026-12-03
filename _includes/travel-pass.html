@@ -20,7 +20,8 @@
     <small>{% if has_post %}BOARDING PASS{% else %}NO TRAVELOGUE{% endif %}{% if first.trip and rows.size > 1 %} · {{ trip_name }}{% endif %}</small>
     <span class="pass-route">{{ codes }}</span>
     <span class="pass-city">{% for r in rows %}{{ r.travel_city }}{% unless forloop.last %} · {% endunless %}{% endfor %}{% assign zh = rows | map: 'travel_place' | compact | join: ' · ' %}{% if zh != '' %}<span>{{ zh }}</span>{% endif %}</span>
-    <time class="pass-date" datetime="{{ first.travel_date | date: '%Y-%m-%d' }}">{{ first.travel_date | date: '%Y.%m.%d' }}{% if last.travel_date != first.travel_date %}—{{ last.travel_date | date: '%m.%d' }}{% endif %}</time>
+    {%- assign m1 = first.travel_date | date: '%Y.%m' -%}{%- assign m2 = last.travel_date | date: '%Y.%m' -%}
+    <time class="pass-date" datetime="{{ first.travel_date | date: '%Y-%m' }}">{{ m1 }}{% if m2 != m1 %}—{{ last.travel_date | date: '%m' }}{% endif %}</time>
     {%- if has_post %}
     <span class="pass-links">{% for r in rows %}{% if r.url %}<a class="nb-go" href="{{ r.url | relative_url }}">{% if post_count > 1 %}{{ r.travel_place | default: r.travel_city }} · {% endif %}读游记 →</a>{% endif %}{% endfor %}</span>
     {%- endif %}
