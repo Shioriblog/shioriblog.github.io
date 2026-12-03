@@ -480,10 +480,13 @@ nav a { padding-bottom: 0; }
 /* 游记的相册：三张一排，方形；两张或四张的时候两张一排。下面一行小字：编号 + 图注 */
 .c-gal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 12px; margin: 0 0 34px; }
 .c-gal.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.c-gal figure { display: flex; flex-direction: column; gap: 6px; margin: 0; min-width: 0; }
+.c-gal figure { margin: 0; min-width: 0; }
 .c-article .article-content .c-gal img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; background: var(--ph); }
 .c-gal figcaption { display: flex; gap: 8px; color: var(--body); font: 400 12px/1.5 var(--sans); }
 .c-gal figcaption b { padding-top: 2px; color: var(--muted); font: 400 10px/1.4 var(--mono); }
 @media (max-width: 720px) {
   .c-gal { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 8px; }
 }
+
+.c-day .c-fig > div.c-fig-cap { display: none; }
+@media (max-width: 720px) { .c-fig > div.c-fig-cap { display: none; } }
