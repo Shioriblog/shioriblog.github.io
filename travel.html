@@ -13,7 +13,7 @@ nav: travel
   {% comment %}
     一整条竖着的航线：纸飞机在最上面，从最新的旅行往下飞回过去。
     写了游记的城市（食べたり、歩いたり 分类的文章）和 _data/travel_log.yml 里没写游记的城市合在一起，按旅行日期排，新的在前。
-    同一趟旅行（trip 相同）合成一张登机牌，航段按旅行顺序写，比如 BER → PRG。三字代码在 _data/travel_codes.yml。
+    同一趟旅行（trip 相同）合成一张登机牌（但每篇游记各一张：一趟写了几篇的就分开），航段按旅行顺序写，比如 BER → PRG。三字代码在 _data/travel_codes.yml。
     每一年在航线上用一块小翻牌标出来；登机牌左右交错。虚线由下面的小脚本按站点位置画出来。
   {% endcomment %}
   {% assign travel_rows = site.categories['食べたり、歩いたり'] | concat: site.data.travel_log | sort: 'travel_date' | reverse %}
@@ -29,11 +29,24 @@ nav: travel
         {% assign trips = year.items | group_by_exp: 'row', "row.trip | default: row.travel_date" %}
         {% for trip in trips %}
           {% assign trip_rows = trip.items | sort: 'travel_date' %}
+          {% assign post_count = trip_rows | map: 'url' | compact | size %}
+          {% comment %} 每一篇游记一张登机牌：一趟里写了两篇以上的，分开成几张；没写游记的城市并进同一趟那篇的登机牌 {% endcomment %}
+          {% if post_count > 1 %}
+            {% for one in trip.items %}
+              {% assign one_rows = trip.items | where: 'url', one.url %}
+              <div class="flight-stop {% if side == 0 %}is-left{% else %}is-right{% endif %}">
+                <span class="flight-dot{% unless one.url %} is-empty{% endunless %}"></span>
+                {% include travel-pass.html rows=one_rows %}
+              </div>
+              {% assign side = 1 | minus: side %}
+            {% endfor %}
+          {% else %}
           <div class="flight-stop {% if side == 0 %}is-left{% else %}is-right{% endif %}">
-            <span class="flight-dot{% assign any_post = trip_rows | map: 'url' | compact | size %}{% if any_post == 0 %} is-empty{% endif %}"></span>
+            <span class="flight-dot{% if post_count == 0 %} is-empty{% endif %}"></span>
             {% include travel-pass.html rows=trip_rows %}
           </div>
           {% assign side = 1 | minus: side %}
+          {% endif %}
         {% endfor %}
       </section>
     {% else %}
