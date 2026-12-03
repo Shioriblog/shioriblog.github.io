@@ -6,10 +6,15 @@ nav: search
 subscription: false
 ---
 
-<main id="content" class="simple-page search-page">
-  <p class="page-title">Search</p>
-  <h1>搜索</h1>
-  <p class="search-intro">在独居日记里找一找。</p>
+<main id="content" class="c-page search-page">
+  <div class="c-page-head">
+    <div class="c-lab"><span class="c-vert is-mono">SEARCH</span></div>
+    <div class="c-body">
+      <h1>搜索</h1>
+      <p>在独居日记里找一找。</p>
+    </div>
+  </div>
+  <div class="c-page-rest">
 
   <form class="search-form" role="search" onsubmit="return false;">
     <label class="sr-only" for="site-search">搜索文章</label>
@@ -18,6 +23,7 @@ subscription: false
 
   <p id="search-status" class="search-status" aria-live="polite">输入关键词开始搜索。</p>
   <div id="search-results" class="search-results"></div>
+  </div>
 </main>
 
 <script id="search-data" type="application/json">
@@ -35,7 +41,10 @@ subscription: false
 </script>
 
 <style>
-  .search-page { max-width: 860px; }
+  .search-page { max-width: 864px; }
+  .search-page .search-form input { font-family: var(--serif); border-bottom-color: var(--rule); }
+  .search-page .search-status { font-family: var(--mono); letter-spacing: .06em; }
+  .search-page .search-results { border-top-color: var(--rule); }
   .search-intro {
     margin: -.55rem 0 2rem;
     color: var(--muted);

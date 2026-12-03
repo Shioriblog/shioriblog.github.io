@@ -494,3 +494,43 @@ nav a { padding-bottom: 0; }
 .c-day .c-fig > div.c-fig-cap { display: none; }
 @media (max-width: 720px) { .c-fig > div.c-fig-cap { display: none; } }
 .home-side section[hidden] { display: none; }
+
+/* 搜索、隐私等页面：开头下面的内容放在右边那一栏 */
+.c-page-rest { margin: 56px 0 0 calc(var(--lab) + var(--gap)); }
+.privacy-page .c-page-rest h2 { margin: 40px 0 8px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--ink); font: 500 15px/1.6 var(--serif); letter-spacing: .06em; }
+.privacy-page .c-page-rest section:first-child h2 { border-top: 1px solid var(--rule); }
+.privacy-page .c-page-rest p, .privacy-page .c-page-rest li { color: var(--body); font-size: 14px; line-height: 1.95; }
+.privacy-page .c-page-rest a { color: var(--accent); }
+@media (max-width: 720px) { .c-page-rest { margin-left: 0; margin-top: 40px; } }
+
+/* 对话文章开头的说明：NOTE 一行 */
+.c-note { margin-top: 56px; }
+.c-note .c-lab { padding-top: 6px; }
+.c-note .c-body p { margin: 0 0 10px; color: var(--body); font-size: 15px; line-height: 1.95; }
+.c-note .c-body p:last-child { margin-bottom: 0; }
+.c-note .c-body a { color: var(--accent); }
+.c-note + .c-lede, .c-note + .c-epi { margin-top: 40px; }
+
+/* zine 介绍文章里的封面和按钮：和 ZINE 页一样（文章里写的是行内样式，这里用 !important 盖过去） */
+.c-article .article-content .zine-issue-cover { margin: 48px 0 0 calc(var(--lab) + var(--gap)) !important; text-align: left !important; }
+.c-article .article-content .zine-issue-cover img { width: 220px !important; margin: 0 !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; }
+.c-article .article-content .zine-issue-cover figcaption { margin-top: 10px !important; color: var(--muted) !important; font: 400 11px/1.6 var(--mono) !important; letter-spacing: .16em !important; }
+.c-article .article-content .zine-issue-cover + div { margin: 20px 0 48px calc(var(--lab) + var(--gap)) !important; text-align: left !important; }
+.c-article .article-content .zine-issue-cover + div > div:first-child { justify-content: flex-start !important; gap: 10px 20px !important; }
+.c-article .article-content .zine-issue-cover + div a { min-width: 0 !important; min-height: 0 !important; padding: 10px 18px !important; border: 1px solid var(--rule) !important; border-radius: 0 !important; background: #fff !important; color: var(--ink) !important; font: 400 13px/1.4 var(--sans) !important; letter-spacing: 0 !important; text-decoration: none !important; box-shadow: none !important; }
+.c-article .article-content .zine-issue-cover + div a:first-child { background: var(--ink) !important; color: #fff !important; }
+.c-article .article-content .zine-issue-cover + div a:hover { border-color: var(--accent) !important; color: var(--accent) !important; }
+.c-article .article-content .zine-issue-cover + div a:first-child:hover { background: var(--accent) !important; color: #fff !important; }
+.c-article .article-content .zine-issue-cover + div > div:last-child { margin-top: 10px !important; color: var(--muted) !important; font: 400 11px/1.6 var(--mono) !important; letter-spacing: .12em !important; }
+.c-article .article-content .zine-issue-cover + div + div { display: none; }
+@media (max-width: 720px) {
+  .c-article .article-content .zine-issue-cover, .c-article .article-content .zine-issue-cover + div { margin-left: 0 !important; }
+}
+
+/* 喜欢按钮：白底细黑线 */
+.c-endmatter .post-like-button { gap: 8px; padding: 8px 14px; border: 1px solid var(--rule); border-radius: 0; background: #fff; color: var(--ink); font: 400 12px/1 var(--sans); }
+.c-endmatter .post-like-button:hover, .c-endmatter .post-like-button:focus-visible { border-color: var(--accent); background: #fff; color: var(--accent); }
+.c-endmatter .post-like-button.is-liked { border-color: var(--accent); color: var(--accent); }
+.c-endmatter .post-like-heart { font-size: 14px; }
+.c-endmatter .post-like-count { color: var(--muted); font: 400 11px/1 var(--mono); }
+.c-endmatter .article-like { justify-content: flex-start !important; }

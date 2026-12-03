@@ -23,12 +23,22 @@ layout: default
         {% else %}
           <p class="sub" id="c-sub" hidden></p>
         {% endif %}
-        {% if post_type == 'diary' %}<div class="c-cal-wrap" id="c-cal" hidden></div>{% endif %}
+        {% if post_type == 'diary' %}
+          {% comment %} 上半月 / 下半月日记：标题里的（上）（下）互换，找到另一篇就在月历旁边放链接 {% endcomment %}
+          {% assign pair = nil %}{% assign pair_label = '' %}
+          {% if page.title contains '（下）' %}
+            {% assign pair_title = page.title | replace: '（下）', '（上）' %}{% assign pair = site.posts | where: 'title', pair_title | first %}{% assign pair_label = '← 上半月' %}
+          {% elsif page.title contains '（上）' %}
+            {% assign pair_title = page.title | replace: '（上）', '（下）' %}{% assign pair = site.posts | where: 'title', pair_title | first %}{% assign pair_label = '下半月 →' %}
+          {% endif %}
+          <div class="c-cal-wrap" id="c-cal"{% if pair %} data-pair-url="{{ pair.url | relative_url }}" data-pair-label="{{ pair_label }}"{% endif %} hidden></div>
+        {% endif %}
       </div>
     </header>
 
     <dl class="c-meta">
-      <div><dt>DATE</dt><dd class="is-mono"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d %a' | upcase }}</time></dd></div>
+      {% assign wd_names = '日,月,火,水,木,金,土' | split: ',' %}{% assign wd = page.date | date: '%w' | plus: 0 %}
+      <div><dt>DATE</dt><dd class="is-mono"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }} <span lang="ja">{{ wd_names[wd] }}</span></time></dd></div>
       {% if post_type == 'travel' %}
         {% assign trip_date = page.travel_date | default: page.date %}
         <div id="c-trip-row" hidden><dt>TRIP</dt><dd class="is-mono" id="c-trip">{{ trip_date | date: '%m.%d' }}</dd></div>
@@ -40,7 +50,7 @@ layout: default
         <div><dt>TAG</dt><dd>{% for tag in page.tags %}{% unless tag == 'featured' %}<a href="{{ cat_url | relative_url }}?tag={{ tag | url_encode }}" lang="ja">{{ tag }}</a>{% endunless %}{% endfor %}</dd></div>
       {% endif %}
       {% if post_type == 'dialogue' %}<div id="c-cast-row" hidden><dt>CAST</dt><dd class="c-cast" id="c-cast"></dd></div>{% endif %}
-      {% if post_type == 'essay' or post_type == 'travel' %}<div><dt>LENGTH</dt><dd class="is-mono" id="article-reading-text">—</dd></div>{% endif %}
+      <div><dt>LENGTH</dt><dd class="is-mono" id="article-reading-text">—</dd></div>
     </dl>
     <div id="c-pre"></div>
 

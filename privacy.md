@@ -4,11 +4,15 @@ title: Privacy
 permalink: /privacy/
 ---
 
-<main class="privacy-page" id="content">
-  <p class="privacy-kicker">PRIVACY</p>
-  <h1>关于隐私</h1>
-  <p class="privacy-intro">这个博客会处理少量信息，用来了解网站使用情况，并提供留言、订阅和点赞功能。本站不会出售读者的个人信息。</p>
-
+<main class="c-page privacy-page" id="content">
+  <div class="c-page-head">
+    <div class="c-lab"><span class="c-vert is-mono">PRIVACY</span></div>
+    <div class="c-body">
+      <h1>关于隐私</h1>
+      <p>这个博客会处理少量信息，用来了解网站使用情况，并提供留言、订阅和点赞功能。本站不会出售读者的个人信息。</p>
+    </div>
+  </div>
+  <div class="c-page-rest">
   <section>
     <h2>访问统计</h2>
     <p>本站使用 Cloudflare Web Analytics 了解页面访问量、热门页面、访问来源、大致的国家或地区，以及网页性能。Cloudflare Web Analytics 不使用 cookie 或 localStorage 来追踪访问者，也不会跨网站追踪个人。</p>
@@ -36,14 +40,11 @@ permalink: /privacy/
 
   <p class="privacy-note">如果本站以后增加或更换会影响读者隐私的功能，这一页也会随之更新。</p>
   <p class="privacy-updated">Last updated: October 10, 2026</p>
+  </div>
 </main>
 
 <style>
-  .privacy-page {
-    width: min(680px, calc(100% - 4rem));
-    margin: 0 auto;
-    padding: 3.5rem 0 5rem;
-  }
+  .privacy-page { width: auto; }
 
   .privacy-kicker {
     margin: 0 0 1.2rem;

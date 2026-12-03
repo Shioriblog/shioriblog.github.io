@@ -48,6 +48,14 @@
       }
       lede.remove()
     }
+    // 对话文章开头的说明（post-preface）：变成 NOTE 一行
+    const preface = content.querySelector(':scope > .post-preface')
+    if (preface && pre) {
+      const body = el('div')
+      while (preface.firstChild) body.append(preface.firstChild)
+      preface.remove()
+      pre.append(row('c-note', 'NOTE', body))
+    }
     if (epigraph && pre) {
       epigraph.classList.remove('diary-epigraph')
       pre.append(row('c-epi', 'EPIGRAPH', epigraph))
@@ -58,6 +66,7 @@
       const imgOnly = (node) => {
         if (node.nodeType !== 1) return false
         if (node.matches('.photo-row, .wp-block-gallery, .wp-block-jetpack-tiled-gallery')) return node.querySelector('img')
+        if (node.matches('.zine-issue-cover')) return false
         if (node.matches('figure, p, div')) return node.querySelector('img') && !node.textContent.replace(/\s+/g, '').length && !node.querySelector('.book-card')
         return false
       }
@@ -89,7 +98,7 @@
     }
 
     // ---------- 图 ----------
-    const skip = '.c-gal, .photo-row, .wp-block-gallery, .wp-block-jetpack-tiled-gallery, .book-card, .book-card-list, .book-card-pair, .article-image-pair-grid, .conversation-log'
+    const skip = '.zine-issue-cover, .c-gal, .photo-row, .wp-block-gallery, .wp-block-jetpack-tiled-gallery, .book-card, .book-card-list, .book-card-pair, .article-image-pair-grid, .conversation-log'
     let figNo = 0
     content.querySelectorAll('img').forEach((img) => {
       if (img.closest(skip)) return
@@ -213,6 +222,12 @@
         cal.append(top, grid)
         const first = parsed[0], lastDay = parsed[parsed.length - 1]
         const note = el('p', 'c-cal-note', `本篇 ${parsed.length} 天 · ${pad(first.m)}.${pad(first.d)} — ${pad(lastDay.m)}.${pad(lastDay.d)}`)
+        // 上半月 / 下半月：互相链接
+        if (holder.dataset.pairUrl) {
+          const a = el('a', null, holder.dataset.pairLabel)
+          a.href = holder.dataset.pairUrl
+          note.append(document.createElement('br'), a)
+        }
         holder.append(cal, note)
         holder.hidden = false
       }
@@ -300,7 +315,7 @@
     }
 
     // ---------- 结尾的小绿方块 ----------
-    const paras = Array.from(content.querySelectorAll('p')).filter((p) => !p.closest('blockquote, figure, .c-gap, .book-card, .conversation-log') && p.textContent.trim())
+    const paras = Array.from(content.querySelectorAll('p')).filter((p) => !p.closest('blockquote, figure, .c-gap, .book-card, .conversation-log, .post-preface, .c-note') && p.textContent.trim())
     const lastP = paras[paras.length - 1]
     if (lastP) lastP.append(el('span', 'c-end'))
   })()

@@ -77,7 +77,7 @@ subscription: false
           {% endif %}
         {% endif %}
         <article class="home-latest">
-          <div class="home-latest-top"><span>LATEST</span><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d %a' | upcase }}</time></div>
+          <div class="home-latest-top"><span>LATEST</span><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }} <span lang="ja">{{ wd_names[wd] }}</span></time></div>
           {% if cover != '' %}<a class="home-latest-cover" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ cover | relative_url }}" alt="" decoding="async"></a>{% endif %}
           <div class="home-latest-foot">
             <div>
