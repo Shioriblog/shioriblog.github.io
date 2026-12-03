@@ -8,13 +8,13 @@
     {% if robots_meta %}<meta name="robots" content="{{ robots_meta }}">{% endif %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500&family=Noto+Serif+JP:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=IBM+Plex+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@1,400&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="{{ '/assets/images/shiori-icon.png' | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
     <link rel="stylesheet" href="{{ '/assets/css/fonts.css' | relative_url }}?v={{ site.time | date: '%s' }}">
     {% if page.layout == 'post' %}<link rel="stylesheet" href="{{ '/assets/css/likes.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% endif %}
-    {% comment %} 手帐风格（2026.12 改版）：放在最后，盖过上面几个样式表 {% endcomment %}
-    <link rel="stylesheet" href="{{ '/assets/css/notebook.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+    {% comment %} 目录风格（2026.12 改版）：放在最后，盖过上面几个样式表 {% endcomment %}
+    <link rel="stylesheet" href="{{ '/assets/css/catalog.css' | relative_url }}?v={{ site.time | date: '%s' }}">
     <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/newsletter.xml' | relative_url }}">
     {% seo %}
 
@@ -49,32 +49,12 @@
   </head>
   {% assign body_classes = '' %}
   {% if page.nav == 'home' %}{% assign body_classes = body_classes | append: ' home-page' %}{% endif %}
-  {% if page.layout == 'post' %}
-    {% assign body_classes = body_classes | append: ' post-page' %}
-    {% if page.categories contains '言葉と歩く日記' or page.categories contains '食べたり、歩いたり' %}
-      {% assign body_classes = body_classes | append: ' post-category-travel' %}
-    {% endif %}
-    {% if page.categories contains '食べたり、歩いたり' %}
-      {% assign body_classes = body_classes | append: ' post-category-tabetari' %}
-    {% endif %}
-    {% if page.categories contains 'うたかたの日々' %}
-      {% assign body_classes = body_classes | append: ' post-category-utakata' %}
-    {% endif %}
-  {% endif %}
+  {% if page.layout == 'post' %}{% assign body_classes = body_classes | append: ' post-page' %}{% endif %}
   <body{% unless body_classes == '' %} class="{{ body_classes | strip }}"{% endunless %}>
-    {% comment %} 印章的墨迹效果：边缘有点毛、墨色不均（邮戳日期、印章、名章都用它） {% endcomment %}
-    <svg class="ink-filter" width="0" height="0" aria-hidden="true" focusable="false">
-      <filter id="ink" x="-10%" y="-10%" width="120%" height="120%">
-        <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="noise"/>
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" result="rough"/>
-        <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 2.05" result="spots"/>
-        <feComposite in="rough" in2="spots" operator="in"/>
-      </filter>
-    </svg>
-    {% include header.html %}
+    {% comment %} 首页自己有左边栏（网站名、导航）和页脚，这里不再放 {% endcomment %}
+    {% unless page.nav == 'home' %}{% include header.html %}{% endunless %}
     {{ content }}
-    {% include footer.html %}
-    {% unless page.subscription == false %}{% include subscription.html %}{% endunless %}
+    {% unless page.nav == 'home' %}{% include footer.html %}{% endunless %}
 
     <button class="back-to-top" id="back-to-top" type="button" aria-label="返回页面顶部" title="返回顶部">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">

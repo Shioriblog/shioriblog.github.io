@@ -1,0 +1,28 @@
+{%- comment -%}
+  Brevo 订阅表单的小脚本（页脚、首页、关于页共用）：提交时按钮变「提交中…」，提交完显示感谢的话。
+  参数：form（表单 id）、frame（iframe id）、success（提示 id）、button（按钮 id）、label（按钮原来的字）
+{%- endcomment -%}
+<script>
+  (() => {
+    const form = document.getElementById({{ include.form | jsonify }})
+    const frame = document.getElementById({{ include.frame | jsonify }})
+    const success = document.getElementById({{ include.success | jsonify }})
+    const button = document.getElementById({{ include.button | jsonify }})
+    if (!form || !frame || !success || !button) return
+    let submitted = false
+    form.addEventListener('submit', () => {
+      submitted = true
+      button.disabled = true
+      button.textContent = '提交中…'
+      success.hidden = true
+    })
+    frame.addEventListener('load', () => {
+      if (!submitted) return
+      submitted = false
+      success.hidden = false
+      form.reset()
+      button.disabled = false
+      button.textContent = {{ include.label | default: '订阅' | jsonify }}
+    })
+  })()
+</script>

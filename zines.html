@@ -7,193 +7,103 @@ nav: zines
 robots: noindex, follow
 sitemap: false
 ---
-<main class="simple-page zines-page" id="content">
-  <div class="nb-page-head">
-    <h1>ZINE</h1><span class="en">独居日记 · DIGITAL ZINE</span>
-    <p>按主题选编一些旧文，做成可以带走的电子小册子。</p>
+<main class="c-page zines-page" id="content">
+  <div class="c-page-head">
+    <div class="c-lab"><span class="c-vert is-mono">DIGITAL ZINE</span></div>
+    <div class="c-body">
+      <h1 style="letter-spacing:.12em">ZINE</h1>
+      <p>按主题选编一些旧文，做成可以带走的电子小册子。</p>
+    </div>
   </div>
 
   {% comment %}
-    一块木头书架：每一期 zine 封面朝外立在架子上（还没发布的用牛皮纸 + 红绳包起来）。
-    点哪一本，架子下面的白卡就显示那一本的介绍、按钮和收录篇目（没有 JavaScript 时，白卡全部按顺序显示）。
-    架子右边那几本只露书脊的是装饰。
+    每一期一块：左边 ISSUE 大号期数和年月，右边封面、标题、简介、按钮，下面一张 CONTENTS 目录（篇名后面是那篇文章的日期）。
+    还没发布的（pdf 留空）：期数是灰色，封面是虚线框，写「IN PROGRESS · 编辑中」。数据在 _data/zines.yml。
   {% endcomment %}
-  <div class="zine-shelf" role="tablist" aria-label="选一本 zine">
-    <span class="zine-bookend" aria-hidden="true"></span>
-    {% for zine in site.data.zines %}
-      {% assign has_pdf = false %}{% if zine.pdf and zine.pdf != '' %}{% assign has_pdf = true %}{% endif %}
-      {% assign has_cover = false %}{% if zine.cover and zine.cover != '' %}{% assign has_cover = true %}{% endif %}
-      <button class="zine-book{% unless has_pdf %} is-wrapped{% endunless %}"{% if has_pdf %} data-published{% endif %} type="button" role="tab" id="zine-tab-{{ forloop.index }}" aria-controls="zine-panel-{{ forloop.index }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">
-        {% if has_pdf and has_cover %}
-          <img src="{{ zine.cover | relative_url }}" alt="" width="{{ zine.cover_width | default: 521 }}" height="{{ zine.cover_height | default: 753 }}" decoding="async">
-        {% elsif has_pdf %}
-          <span class="zine-plain"><span>独居日记 · ISSUE {{ zine.issue | escape }}</span><b>{{ zine.title | escape }}</b><span>Shiori 栞</span></span>
-        {% else %}
-          <span class="zine-kraft"><span>ISSUE {{ zine.issue | escape }}<br>{{ zine.title | escape }}{% if zine.date_label %}<br>{{ zine.date_label | escape }} 拆封{% endif %}</span></span>
-        {% endif %}
-        <span class="zine-tag">ISSUE {{ zine.issue | escape }}{% if zine.date_label %} · {{ zine.date_label | escape }}{% endif %}</span>
-      </button>
-    {% endfor %}
-    <span class="zine-spines" aria-hidden="true"><span class="cat-utakata">独居日记</span><span class="cat-renshu">ZINE</span><span class="cat-honban">栞</span></span>
-    <span class="zine-bookend" aria-hidden="true"></span>
-  </div>
-  <div class="zine-plank" aria-hidden="true"></div>
-
   {% for zine in site.data.zines %}
-    {% assign has_pdf = false %}
-    {% assign has_intro = false %}
-    {% assign has_reader = false %}
-    {% if zine.pdf and zine.pdf != '' %}{% assign has_pdf = true %}{% endif %}
-    {% if zine.intro_url and zine.intro_url != '' %}{% assign has_intro = true %}{% endif %}
-    {% if zine.reader_url and zine.reader_url != '' %}{% assign has_reader = true %}{% endif %}
-    {% assign pdf_url = zine.pdf %}
-    {% unless pdf_url contains '://' %}{% assign pdf_url = pdf_url | relative_url %}{% endunless %}
-    {% assign intro_url = zine.intro_url %}
-    {% unless intro_url contains '://' %}{% assign intro_url = intro_url | relative_url %}{% endunless %}
-    {% assign reader_url = zine.reader_url %}
-    {% unless reader_url contains '://' %}{% assign reader_url = reader_url | relative_url %}{% endunless %}
-    <article class="zine-card" role="tabpanel" id="zine-panel-{{ forloop.index }}" aria-labelledby="zine-title-{{ forloop.index }}">
+    {% assign has_pdf = false %}{% if zine.pdf and zine.pdf != '' %}{% assign has_pdf = true %}{% endif %}
+    {% assign has_cover = false %}{% if zine.cover and zine.cover != '' %}{% assign has_cover = true %}{% endif %}
+    {% assign intro_url = zine.intro_url %}{% unless intro_url contains '://' %}{% assign intro_url = intro_url | relative_url %}{% endunless %}
+    {% assign reader_url = zine.reader_url %}{% unless reader_url contains '://' %}{% assign reader_url = reader_url | relative_url %}{% endunless %}
+    {% assign pdf_url = zine.pdf %}{% unless pdf_url contains '://' %}{% assign pdf_url = pdf_url | relative_url %}{% endunless %}
+    <section class="zine-issue{% unless has_pdf %} is-coming{% endunless %}" aria-labelledby="zine-title-{{ forloop.index }}">
+      <div class="zine-no"><span class="k">ISSUE</span><span class="n">{{ zine.issue | escape }}</span><span class="d">{{ zine.date_label | escape }}</span></div>
       <div class="zine-body">
-        <div class="zine-top">
-          <span class="nb-stamp" aria-hidden="true"><span class="y">ISSUE</span><span class="d">{{ zine.issue | escape }}</span><span class="m">{{ zine.date_label | escape }}</span></span>
-          <div>
-            <p class="sr-only">ISSUE {{ zine.issue | escape }}{% if zine.date_label %} / {{ zine.date_label | escape }}{% endif %}</p>
-            <h2 id="zine-title-{{ forloop.index }}">{% if has_reader %}<a class="zine-title-link" href="{{ reader_url | escape }}">{{ zine.title | escape }}</a>{% else %}{{ zine.title | escape }}{% endif %}</h2>
-            <p class="zine-meta">{{ zine.collection | escape }}{% if has_pdf %} · PDF{% if zine.pages and zine.pages != '' %} · {{ zine.pages }} 页{% endif %}{% if zine.file_size and zine.file_size != '' %} · {{ zine.file_size | escape }}{% endif %}{% endif %}</p>
-          </div>
-        </div>
-        <p class="zine-description">{{ zine.description | escape }}</p>
         {% if has_pdf %}
-          <div class="zine-actions">
-            <a class="zine-download" href="{{ pdf_url | escape }}" download="{{ zine.download_name | escape }}" aria-label="下载《{{ zine.title | escape }}》PDF">下载 PDF <span aria-hidden="true">↓</span></a>
-            {% if has_reader %}
-              <a class="zine-read cat-utakata" href="{{ reader_url | escape }}">在线阅读 <span aria-hidden="true">→</span></a>
-            {% endif %}
-            {% if has_intro %}
-              <a class="zine-read cat-renshu" href="{{ intro_url | escape }}">阅读介绍 <span aria-hidden="true">↗</span></a>
-            {% else %}
-              <span class="zine-read zine-read-pending cat-renshu" role="link" aria-disabled="true" aria-label="阅读介绍，暂未开放">阅读介绍 <span aria-hidden="true">↗</span></span>
-            {% endif %}
+          <div class="zine-cover">{% if has_cover %}<img src="{{ zine.cover | relative_url }}" alt="《{{ zine.title | escape }}》封面" width="{{ zine.cover_width | default: 521 }}" height="{{ zine.cover_height | default: 753 }}" decoding="async">{% endif %}</div>
+          <div class="zine-info">
+            <h2 id="zine-title-{{ forloop.index }}">{% if zine.reader_url and zine.reader_url != '' %}<a href="{{ reader_url | escape }}">{{ zine.title | escape }}</a>{% else %}{{ zine.title | escape }}{% endif %}</h2>
+            <p class="zine-meta">{{ zine.collection | escape }} · PDF{% if zine.file_size and zine.file_size != '' %} · {{ zine.file_size | escape }}{% endif %}</p>
+            <p class="zine-desc">{{ zine.description | escape }}</p>
+            <div class="zine-actions">
+              <a class="dl" href="{{ pdf_url | escape }}" download="{{ zine.download_name | escape }}" aria-label="下载《{{ zine.title | escape }}》PDF">下载 PDF</a>
+              {% if zine.reader_url and zine.reader_url != '' %}<a class="read" href="{{ reader_url | escape }}">在线阅读</a>{% endif %}
+              {% if zine.intro_url and zine.intro_url != '' %}<a class="c-go" href="{{ intro_url | escape }}">阅读介绍 →</a>{% endif %}
+            </div>
           </div>
         {% else %}
-          <p class="zine-status">即将发布</p>
+          <div class="zine-cover is-blank" aria-hidden="true"></div>
+          <div class="zine-info">
+            <span class="zine-status">IN PROGRESS · 编辑中</span>
+            <h2 id="zine-title-{{ forloop.index }}">{{ zine.title | escape }}</h2>
+            {% if zine.description %}<p class="zine-desc">{{ zine.description | escape }}</p>{% endif %}
+          </div>
         {% endif %}
       </div>
-      {% if zine.contents and zine.contents.size > 0 %}
-        <div class="zine-contents">
-          <p class="nb-kicker">收录篇目</p>
-          <ol>{% for title in zine.contents %}{% assign source_post = site.posts | where: 'title', title | first %}<li>{% if source_post %}<a href="{{ source_post.url | relative_url }}">{{ title | escape }}</a>{% else %}{{ title | escape }}{% endif %}</li>{% endfor %}</ol>
-        </div>
-      {% endif %}
-    </article>
+    </section>
+    {% if has_pdf and zine.contents and zine.contents.size > 0 %}
+      <section class="zine-toc" aria-label="ISSUE {{ zine.issue }} 目录">
+        <h3>CONTENTS</h3>
+        <ol>
+          {% for title in zine.contents %}
+            {% assign source_post = site.posts | where: 'title', title | first %}
+            <li><span class="no">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>{% if source_post %}<a href="{{ source_post.url | relative_url }}">{{ title | escape }}</a><time datetime="{{ source_post.date | date: '%Y-%m-%d' }}">{{ source_post.date | date: '%Y.%m.%d' }}</time>{% else %}<span>{{ title | escape }}</span><time>—</time>{% endif %}</li>
+          {% endfor %}
+        </ol>
+      </section>
+    {% endif %}
   {% endfor %}
 </main>
 
-<script>
-  // 点架子上的哪一本，下面就只显示那一本的白卡
-  (() => {
-    const tabs = Array.from(document.querySelectorAll('.zine-book'))
-    const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')))
-    if (!tabs.length) return
-    document.querySelector('.zines-page').classList.add('is-tabbed')
-    const show = (index, focus) => {
-      tabs.forEach((tab, i) => {
-        const on = i === index
-        tab.setAttribute('aria-selected', String(on))
-        tab.tabIndex = on ? 0 : -1
-        if (panels[i]) panels[i].hidden = !on
-      })
-      if (focus) tabs[index].focus()
-    }
-    tabs.forEach((tab, i) => {
-      tab.addEventListener('click', () => show(i))
-      tab.addEventListener('keydown', (event) => {
-        const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key]
-        if (!step) return
-        event.preventDefault()
-        show((i + step + tabs.length) % tabs.length, true)
-      })
-    })
-    // 一开始显示最新已经发布的那一本（还没发布的牛皮纸包装不算）
-    const first = tabs.findIndex((tab) => tab.hasAttribute('data-published'))
-    show(first < 0 ? 0 : first)
-  })()
-</script>
-
 <style>
-  .zines-page { width: min(880px, calc(100% - 2rem)); padding-top: 3.2rem; }
-
-  /* 书架 */
-  .zine-shelf { display: flex; align-items: flex-end; gap: 2.2rem; min-height: 290px; padding: 1.6rem 2.4rem 0; }
-  .zine-bookend { flex: 0 0 14px; height: 110px; background: var(--pen); border-radius: 2px 2px 0 0; }
-  .zine-book { position: relative; flex: 0 0 170px; padding: 0; border: 0; background: none; cursor: pointer; transform: perspective(600px) rotateY(8deg) rotate(-1.5deg); transform-origin: bottom; transition: transform .25s ease; }
-  .zine-book:nth-of-type(even) { transform: perspective(600px) rotateY(-8deg) rotate(1deg); }
-  .zine-book:hover,
-  .zine-book[aria-selected="true"] { transform: perspective(600px) rotateY(0) rotate(0) translateY(-6px); }
-  .zine-book img,
-  .zine-plain,
-  .zine-kraft { display: block; width: 100%; height: auto; aspect-ratio: 521 / 753; box-shadow: -3px 0 0 rgba(0, 0, 0, .1), 0 2px 3px rgba(0, 0, 0, .25), 6px 10px 14px -6px rgba(0, 0, 0, .35); }
-  .zine-plain { display: grid; align-content: space-between; padding: 1rem .9rem; background: var(--card); color: var(--muted); font: 400 .8rem/1.5 var(--hand); text-align: left; }
-  .zine-plain b { color: var(--ink); font: 600 1rem/1.5 var(--serif); }
-  .zine-kraft { display: grid; place-items: center; background-color: #c8a77a; background-image: linear-gradient(90deg, transparent 46%, #b2533e 46% 54%, transparent 54%), linear-gradient(0deg, transparent 46%, #b2533e 46% 54%, transparent 54%); }
-  .zine-kraft > span { padding: .45rem .7rem; background: var(--paper); color: var(--ink); font: 400 .82rem/1.5 var(--hand); transform: rotate(-4deg); box-shadow: 0 1px 2px rgba(0, 0, 0, .2); }
-  .zine-tag { position: absolute; left: 50%; bottom: -2.4rem; z-index: 2; padding: .25rem .6rem; background: var(--card); border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(0, 0, 0, .1); color: var(--muted); font: 400 .78rem/1.4 var(--hand); white-space: nowrap; transform: translateX(-50%) rotate(-2deg); }
-  .zine-book[aria-selected="true"] .zine-tag { color: var(--stamp); border-color: currentColor; }
-  .zine-spines { display: flex; align-items: flex-end; gap: 3px; margin-left: auto; }
-  .zine-spines span { display: grid; place-items: center; width: 26px; color: #fff; background: var(--cc); font: 400 .72rem/1 var(--hand); letter-spacing: .15em; writing-mode: vertical-rl; }
-  .zine-spines span:nth-child(1) { height: 200px; }
-  .zine-spines span:nth-child(2) { height: 180px; }
-  .zine-spines span:nth-child(3) { height: 210px; }
-  .zine-plank { height: 22px; background: linear-gradient(#c79a66, #a97a48 60%, #8a5f34); border-radius: 2px; box-shadow: 0 12px 14px -8px rgba(0, 0, 0, .35); }
-
-  /* 架子下面的白卡 */
-  .zine-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.4rem; margin-top: 2.2rem; padding: 1.6rem 1.8rem 1.4rem; background: var(--card); box-shadow: 0 1px 2px var(--shadow); }
-  .zine-card[hidden] { display: none; }
-  .zines-page:not(.is-tabbed) .zine-card + .zine-card { margin-top: 1.4rem; }
-  .zine-top { display: flex; align-items: center; gap: 1rem; }
-  .zine-top .nb-stamp { flex: 0 0 auto; width: 70px; height: 70px; --tilt: -10deg; }
-  .zine-top .nb-stamp .d { font-size: 1.2rem; }
-  .zine-top .nb-stamp .y, .zine-top .nb-stamp .m { font-size: .5rem; }
-  .zine-body h2 { margin: 0; color: var(--ink); font-size: 1.4rem; font-weight: 600; line-height: 1.45; text-wrap: balance; }
-  .zine-title-link { color: inherit; text-decoration: none; }
-  .zine-title-link:hover { color: var(--pen); }
-  .zine-meta { margin: .2rem 0 0; color: var(--muted); font: 400 .84rem/1.6 var(--hand); }
-  .zine-description { margin: 1rem 0 .4rem; color: var(--body); font-size: .97rem; line-height: 1.95; }
-  .zine-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.2rem 0 .4rem; }
-  .zine-actions a, .zine-actions span.zine-read {
-    display: inline-flex;
-    align-items: center;
-    gap: .4rem;
-    padding: .55rem 1rem .5rem;
-    color: var(--ink);
-    background: var(--card);
-    border-left: 6px solid var(--cc, var(--pen));
-    box-shadow: 0 1px 2px var(--shadow);
-    font: 400 .92rem/1 var(--hand);
-    text-decoration: none;
-  }
-  .zine-actions .zine-download { color: var(--card); background: var(--pen); border-left-color: var(--stamp); }
-  .zine-actions a:hover { color: var(--pen); }
-  .zine-actions .zine-download:hover { color: var(--card); background: var(--ink); }
-  .zine-read-pending { opacity: .55; }
-  .zine-status { display: inline-block; margin: 1rem 0 0; padding: .3rem .7rem; color: var(--stamp); border: 1.5px solid currentColor; border-radius: 4px; font: 600 .85rem/1 var(--hand); transform: rotate(-3deg); }
-  .zine-contents .nb-kicker { margin-bottom: .6rem; }
-  .zine-contents ol { margin: 0; padding: 0; list-style: none; counter-reset: n; columns: 2 9rem; column-gap: 1.4rem; }
-  .zine-contents li { counter-increment: n; break-inside: avoid; color: var(--ink); font-size: .92rem; line-height: 2.1rem; }
-  .zine-contents li::before { content: counter(n, decimal-leading-zero); margin-right: .5rem; color: var(--stamp); font: 600 .68rem/1 var(--sans); }
-  .zine-contents a { color: inherit; text-decoration: none; }
-  .zine-contents a:hover { color: var(--pen); }
-
+  .zine-issue { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 24px var(--gap); }
+  .zine-toc + .zine-issue { margin-top: 80px; }
+  .zine-no { flex: 0 0 var(--lab); display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+  .zine-no .k { color: var(--muted); font: 400 10px/1.4 var(--mono); letter-spacing: .2em; }
+  .zine-no .n { color: var(--accent); font: 400 40px/1 var(--mono); }
+  .zine-no .d { margin-top: 6px; color: var(--muted); font: 400 11px/1.4 var(--mono); }
+  .is-coming .zine-no .n { color: var(--pale); }
+  .zine-body { flex: 1 1 480px; min-width: 0; display: flex; flex-wrap: wrap; gap: 32px; }
+  .is-coming .zine-body { align-items: center; }
+  .zine-cover { flex: 0 0 220px; background: var(--ph); }
+  .zine-cover img { display: block; width: 100%; height: auto; }
+  .zine-cover.is-blank { flex-basis: 120px; aspect-ratio: 3 / 4; background: none; border: 1px dashed var(--pale); box-sizing: border-box; }
+  .zine-info { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  .zine-info h2 { margin: 0; font: 500 24px/1.5 var(--serif); }
+  .is-coming .zine-info { gap: 10px; }
+  .is-coming .zine-info h2 { font-size: 20px; line-height: 1.6; color: var(--body); }
+  .zine-meta { margin: 0; color: var(--muted); font: 400 11px/1.6 var(--mono); letter-spacing: .12em; }
+  .zine-desc { margin: 0; color: var(--body); font-size: 14px; line-height: 1.95; }
+  .is-coming .zine-desc { color: var(--muted); font-size: 13px; }
+  .zine-status { color: var(--accent); font: 400 11px/1.4 var(--mono); letter-spacing: .2em; }
+  .zine-actions { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; font: 400 13px/1.4 var(--sans); }
+  .zine-actions .dl { padding: 11px 18px; background: var(--ink); color: #fff; }
+  .zine-actions .dl:hover { background: var(--accent); color: #fff; }
+  .zine-actions .read { padding: 10px 18px; border: 1px solid var(--rule); }
+  .zine-actions .c-go { font-size: 13px; }
+  .zine-toc { margin-top: 48px; display: flex; flex-wrap: wrap; gap: 8px var(--gap); }
+  .zine-toc h3 { flex: 0 0 var(--lab); margin: 0; padding-top: 14px; text-align: right; color: var(--muted); font: 400 11px/1.4 var(--mono); letter-spacing: .2em; }
+  .zine-toc ol { flex: 1 1 480px; min-width: 0; margin: 0; padding: 0; list-style: none; }
+  .zine-toc li { display: grid; grid-template-columns: 32px minmax(0, 1fr) 88px; gap: 12px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .zine-toc .no, .zine-toc time { color: var(--muted); font: 400 11px/1.4 var(--mono); }
+  .zine-toc time { text-align: right; }
+  .zine-toc li a, .zine-toc li > span:not(.no) { font-size: 15px; }
   @media (max-width: 720px) {
-    .zine-shelf { gap: .9rem; min-height: 0; padding: 1rem .6rem 0; }
-    .zine-book { flex: 0 1 118px; min-width: 0; }
-    .zine-tag { bottom: -2.1rem; font-size: .7rem; }
-    .zine-spines { flex: 0 0 auto; gap: 2px; }
-    .zine-spines span { width: 16px; font-size: .56rem; }
-    .zine-spines span:nth-child(1) { height: 140px; }
-    .zine-spines span:nth-child(2) { height: 126px; }
-    .zine-spines span:nth-child(3) { height: 150px; }
-    .zine-bookend { height: 80px; flex-basis: 8px; }
-    .zine-card { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; padding: 1.3rem 1.2rem; }
+    .zine-no { flex: 0 0 100%; flex-direction: row; align-items: baseline; gap: 10px; }
+    .zine-no .n { font-size: 32px; }
+    .zine-no .d { margin: 0 0 0 auto; }
+    .zine-cover { flex-basis: 140px; }
+    .zine-toc h3 { flex: 0 0 100%; text-align: left; padding-top: 0; }
+    .zine-toc li { grid-template-columns: 28px minmax(0, 1fr) auto; }
   }
 </style>

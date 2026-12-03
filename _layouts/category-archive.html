@@ -1,11 +1,12 @@
 ---
 layout: default
 ---
-{% case page.category_name %}{% when '日記の本番' %}{% assign cat_class = 'cat-honban' %}{% when '日記の練習' %}{% assign cat_class = 'cat-renshu' %}{% when 'うたかたの日々' %}{% assign cat_class = 'cat-utakata' %}{% when '言葉と歩く日記' %}{% assign cat_class = 'cat-kotoba' %}{% else %}{% assign cat_class = '' %}{% endcase %}
-<main class="simple-page category-archive-page {{ cat_class }}" id="content">
+{% comment %}
+  分类页（日記の本番 等）：开头竖排的分类名 + 大标题 + 副标题和篇数；
+  信息表里一行 TAGS，点一个只看那个标签的文章（网址会带上 ?tag=…）；下面和归档页一样，按年、按月一行一篇。
+{% endcomment %}
+<main class="c-page category-archive-page" id="content">
   {% assign category_posts = site.categories[page.category_name] %}
-
-  <p class="category-archive-kicker"><a href="{{ '/categories/' | relative_url }}">CATEGORIES</a><span aria-hidden="true">/</span></p>
 
   {% assign has_visible_tags = false %}
   {% for tag in site.tags %}
@@ -18,65 +19,17 @@ layout: default
     {% endunless %}
   {% endfor %}
 
-  {% comment %}
-    文件夹：分类首页那张卡片打开以后，变成一个分类颜色的文件夹。
-    分类名写在文件夹的标签上；每篇文章是夹在里面的一张索引卡（小图、日期、标题、开头一句）。
-    标签（TAGS）是文件夹右边的侧边索引，点了只看那个标签的文章。
-  {% endcomment %}
-  <div class="folder">
-    <h1 class="folder-tab" lang="ja">{{ page.category_name }}</h1>
-    <div class="folder-body">
-      <p class="category-archive-subtitle">{{ page.category_description }} · {{ category_posts | size }} 篇</p>
-      <p class="category-filter-status" id="category-filter-status" role="status" hidden>
-        <span>标签「<span id="category-filter-name" lang="ja"></span>」</span>
-        <span class="category-filter-count" id="category-filter-count"></span>
-        <button type="button" id="category-filter-clear">显示全部 ×</button>
-      </p>
-      {% assign category_years = category_posts | group_by_exp: 'post', "post.date | date: '%Y'" %}
-      {% for year in category_years %}
-        <section class="category-archive-year-group" aria-label="{{ year.name }}年">
-          <div class="category-archive-year"><span>{{ year.name }}</span></div>
-          <ul class="category-archive-posts">
-            {% for post in year.items %}
-              {% comment %} 小图：cover: 路径 → 用这张；cover: false → 不显示；没写 → 正文第一张图（和首页一样） {% endcomment %}
-              {% assign cover = '' %}
-              {% if post.cover == false %}
-                {% assign cover = '' %}
-              {% elsif post.cover %}
-                {% assign cover = post.cover %}
-              {% else %}
-                {% assign img_parts = post.content | split: '<img ' %}
-                {% if img_parts.size > 1 %}
-                  {% assign src_parts = img_parts[1] | split: 'src="' %}
-                  {% if src_parts.size > 1 %}{% assign cover = src_parts[1] | split: '"' | first %}{% endif %}
-                {% endif %}
-              {% endif %}
-              {% assign cover_thumb = cover %}
-              {% if cover contains '/assets/images/posts/' %}
-                {% assign cover_thumb = cover | replace_first: '/assets/images/posts/', '/assets/images/covers/' %}
-              {% endif %}
-              <li class="index-card{% if cover == '' %} no-cover{% endif %}" data-post-tags="{{ post.tags | join: '|' | escape }}">
-                {% if cover != '' %}
-                  <a class="index-card-ph" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ cover_thumb | relative_url }}" alt="" width="240" height="180" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='{{ cover | relative_url }}'"></a>
-                {% endif %}
-                <div class="index-card-copy">
-                  <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
-                  <a class="index-card-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
-                  <p>{{ post.excerpt | strip_html | normalize_whitespace | truncate: 80 }}</p>
-                </div>
-              </li>
-            {% endfor %}
-          </ul>
-        </section>
-      {% else %}
-        <p class="empty-state">这里还没有文章。</p>
-      {% endfor %}
+  <div class="c-page-head">
+    <div class="c-lab"><a class="c-vert is-mono" href="{{ '/categories/' | relative_url }}">CATEGORIES</a></div>
+    <div class="c-body">
+      <h1 lang="ja" style="letter-spacing:.08em;font-family:var(--jp)">{{ page.category_name }}</h1>
+      <p>{{ page.category_description }} · {{ category_posts | size }} 篇</p>
     </div>
+  </div>
 
+  <dl class="c-meta">
     {% if has_visible_tags %}
-      <aside class="category-tag-sidebar" aria-labelledby="category-tags-title">
-        <p class="category-tag-title sr-only" id="category-tags-title">TAGS</p>
-
+      <div><dt id="category-tags-title">TAGS</dt><dd>
         <div class="category-tag-list" role="group" aria-label="按主题筛选文章">
           <button class="category-archive-tag is-active" type="button" data-tag-filter="all">
             <span>ALL</span><sup>{{ category_posts | size }}</sup>
@@ -114,15 +67,39 @@ layout: default
             {% endunless %}
           {% endfor %}
         </div>
-      </aside>
+      </dd></div>
     {% endif %}
-  </div>
+    <div class="category-filter-status" id="category-filter-status" role="status" hidden><dt>SHOWING</dt><dd><span lang="ja" id="category-filter-name"></span> · <span id="category-filter-count"></span> <button type="button" id="category-filter-clear">显示全部 ×</button></dd></div>
+  </dl>
+
+  {% assign month_cn = '一月,二月,三月,四月,五月,六月,七月,八月,九月,十月,十一月,十二月' | split: ',' %}
+  {% assign category_years = category_posts | group_by_exp: 'post', "post.date | date: '%Y'" %}
+  {% for year in category_years %}
+    <section class="c-year" aria-label="{{ year.name }}年">
+      <div class="c-year-lab"><h2>{{ year.name }}</h2></div>
+      <div class="c-year-body">
+        {% assign posts_by_month = year.items | group_by_exp: 'post', 'post.date | date: "%-m"' %}
+        {% for month in posts_by_month %}
+          {% assign mi = month.name | plus: 0 | minus: 1 %}
+          <div class="c-month">
+            <h3>{{ month_cn[mi] }}</h3>
+            {% for post in month.items %}
+              {% assign visible_tags = '' %}{% for t in post.tags %}{% unless t == 'featured' %}{% assign visible_tags = visible_tags | append: t | append: ' · ' %}{% endunless %}{% endfor %}
+              <a class="c-entry" href="{{ post.url | relative_url }}" data-post-tags="{{ post.tags | join: '|' | escape }}"><span class="d">{{ post.date | date: '%m.%d' }}</span><span class="t">{{ post.title }}</span><span class="c" lang="ja">{{ visible_tags | remove_last: ' · ' }}</span></a>
+            {% endfor %}
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+  {% else %}
+    <p>这里还没有文章。</p>
+  {% endfor %}
 
   <script>
     (() => {
       const filters = Array.from(document.querySelectorAll('.category-archive-tag'))
-      const yearGroups = Array.from(document.querySelectorAll('.category-archive-year-group'))
-      const posts = yearGroups.flatMap(group => Array.from(group.querySelectorAll('.category-archive-posts li')))
+      const yearGroups = Array.from(document.querySelectorAll('.c-year'))
+      const posts = yearGroups.flatMap(group => Array.from(group.querySelectorAll('.c-entry')))
       if (!yearGroups.length || !posts.length || !filters.length) return
 
       const status = document.getElementById('category-filter-status')
@@ -154,8 +131,9 @@ layout: default
         })
 
         yearGroups.forEach((yearGroup) => {
-          const hasVisiblePost = Array.from(yearGroup.querySelectorAll('.category-archive-posts li')).some(post => !post.hidden)
+          const hasVisiblePost = Array.from(yearGroup.querySelectorAll('.c-entry')).some(post => !post.hidden)
           yearGroup.hidden = !hasVisiblePost
+          yearGroup.querySelectorAll('.c-month').forEach((m) => { m.hidden = !m.querySelector('.c-entry:not([hidden])') })
         })
 
         filters.forEach((button) => {
@@ -193,66 +171,16 @@ layout: default
 </main>
 
 <style>
-  .category-archive-page { width: min(880px, calc(100% - 2rem)); padding-top: 3.2rem; --fc: var(--cc, var(--stamp)); }
-  .category-archive-kicker { margin: 0 0 1rem; font: 600 .72rem/1 var(--sans); letter-spacing: .2em; }
-  .category-archive-kicker a { color: var(--muted); text-decoration: none; }
-  .category-archive-kicker a:hover { text-decoration: underline; text-underline-offset: .25em; }
-  .category-archive-kicker span { margin-left: .45rem; color: var(--muted); }
-
-  /* 文件夹 */
-  .folder { position: relative; margin: 4.4rem 38px 0 0; }
-  .category-archive-page .folder-tab { position: absolute; left: 0; bottom: 100%; margin: 0; padding: .6rem 1.5rem .5rem; color: #fff; background: var(--fc); border-radius: 8px 8px 0 0; font: 600 1.35rem/1.2 var(--hand); letter-spacing: .02em; }
-  .folder-body { min-height: 18rem; padding: 1.4rem 1.6rem 1.8rem; background: color-mix(in srgb, var(--fc) 14%, #fbf7ef); border-top: 5px solid var(--fc); border-radius: 0 8px 8px 8px; box-shadow: 0 10px 18px -14px rgba(0, 0, 0, .4); }
-  .category-archive-subtitle { margin: 0; color: var(--body); font: 400 .95rem/1.7 var(--hand); }
-  .category-filter-status { display: flex; align-items: baseline; gap: .6rem; margin: 1rem 0 0; padding: .55rem .8rem; background: #fff; color: var(--body); font: 400 .85rem/1.5 var(--hand); }
-  .category-filter-status[hidden] { display: none; }
-  .category-filter-count { color: var(--muted); }
-  .category-filter-status button { margin-left: auto; padding: 0; border: 0; background: none; color: var(--fc); font: inherit; cursor: pointer; }
-  .category-filter-status button:hover { text-decoration: underline; }
-
-  .category-archive-year { display: flex; align-items: center; gap: .8rem; margin: 1.6rem 0 .9rem; color: var(--fc); font: 600 1rem/1 var(--hand); }
-  .category-archive-year::after { content: ""; flex: 1; border-top: 1.5px dashed color-mix(in srgb, var(--fc) 45%, transparent); }
-  .category-archive-posts { display: grid; gap: .9rem; margin: 0; padding: 0; list-style: none; }
-
-  /* 索引卡：第一条横线是红色的 */
-  .index-card { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 1.1rem; padding: .8rem; background: #fff linear-gradient(transparent 1.6rem, #e7a49a 1.6rem, #e7a49a calc(1.6rem + 1px), transparent 0); box-shadow: 0 1px 2px rgba(0, 0, 0, .1); }
-  .index-card.no-cover { grid-template-columns: minmax(0, 1fr); }
-  .index-card-ph { display: block; position: relative; z-index: 1; }
-  .index-card-ph img { display: block; width: 120px; height: 90px; object-fit: cover; }
-  .index-card-copy { display: grid; align-content: start; min-width: 0; }
-  .index-card time { color: var(--stamp); font: 700 .7rem/1.2 "Courier New", monospace; letter-spacing: .04em; }
-  a.index-card-title { margin: .55rem 0 .2rem; color: var(--ink); font: 600 1.05rem/1.45 var(--serif); text-decoration: none; }
-  a.index-card-title:hover { color: var(--pen); }
-  .index-card p { margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.7; }
-  .category-archive-posts li[hidden],
-  .category-archive-year-group[hidden] { display: none; }
-
-  /* 侧边索引：标签竖着写，贴在文件夹右边 */
-  .category-tag-sidebar { position: absolute; top: 2rem; left: 100%; }
-  .category-tag-list { display: grid; gap: 6px; }
-  .category-archive-tag { position: relative; padding: .7rem .38rem; color: var(--muted); background: #fff; border: 1px solid var(--line); border-left: 0; border-radius: 0 6px 6px 0; font: 400 .78rem/1.2 var(--hand); writing-mode: vertical-rl; cursor: pointer; }
-  .category-archive-tag sup { position: static; margin-top: .3rem; color: inherit; font: 400 .68rem/1 var(--sans); }
-  .category-archive-tag:hover { color: var(--ink); }
-  .category-archive-tag.is-active { color: #fff; background: var(--fc); border-color: var(--fc); }
-  .category-archive-tag.has-tooltip::after { content: attr(data-tooltip); position: absolute; top: 50%; left: calc(100% + .4rem); z-index: 10; padding: .22rem .4rem; border: 1px solid var(--line); border-radius: 3px; background: var(--card); color: var(--muted); font: 400 .62rem/1.2 var(--sans); white-space: nowrap; writing-mode: horizontal-tb; opacity: 0; pointer-events: none; transform: translateY(-50%); transition: opacity .12s ease; }
-  .category-archive-tag.has-tooltip:hover::after,
-  .category-archive-tag.has-tooltip:focus-visible::after { opacity: 1; }
-
-  @media (max-width: 760px) {
-    /* 手机上：文件夹标签在左，标签索引在右，排在同一行，下面是文件夹 */
-    .folder { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "tab tags" "body body"; align-items: end; column-gap: .6rem; margin: 1.2rem 0 0; }
-    .category-archive-page .folder-tab { position: static; grid-area: tab; font-size: 1.15rem; padding: .5rem 1.1rem .45rem; white-space: nowrap; }
-    .folder-body { grid-area: body; }
-    .folder-body { padding: 1.1rem 1rem 1.4rem; }
-    /* 手机上：标签变成文件夹上沿的一排小索引 */
-    .category-tag-sidebar { position: static; grid-area: tags; }
-    .category-tag-list { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
-    .category-tag-list::-webkit-scrollbar { display: none; }
-    .category-archive-tag { flex: 0 0 auto; white-space: nowrap; padding: .35rem .55rem; border: 1px solid var(--line); border-bottom: 0; border-radius: 6px 6px 0 0; writing-mode: horizontal-tb; }
-    .category-archive-tag sup { margin: 0 0 0 .25rem; }
-    .category-archive-tag.has-tooltip::after { display: none; }
-    .index-card { grid-template-columns: 84px minmax(0, 1fr); gap: .8rem; padding: .7rem; }
-    .index-card-ph img { width: 84px; height: 84px; }
-    .index-card p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  }
+  .category-archive-page .c-page-head h1 { letter-spacing: .08em; }
+  .category-tag-list { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .category-archive-tag { position: relative; padding: 0 0 2px; border: 0; border-bottom: 1px solid transparent; background: none; color: var(--ink); font: 400 13px/1.6 var(--serif); cursor: pointer; }
+  .category-archive-tag sup { position: static; margin-left: 4px; color: var(--muted); font: 400 10px/1 var(--mono); vertical-align: baseline; }
+  .category-archive-tag:hover { color: var(--accent); }
+  .category-archive-tag.is-active { color: var(--accent); border-bottom-color: var(--accent); }
+  .category-archive-tag.has-tooltip::after { content: attr(data-tooltip); position: absolute; left: 0; bottom: calc(100% + 4px); z-index: 10; padding: 2px 6px; border: 1px solid var(--rule); background: #fff; color: var(--muted); font: 400 10px/1.4 var(--mono); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .12s ease; }
+  .category-archive-tag.has-tooltip:hover::after { opacity: 1; }
+  .category-filter-status[hidden] { display: none !important; }
+  .category-filter-status dd { color: var(--accent); }
+  .category-filter-status button { margin-left: 12px; padding: 0; border: 0; background: none; color: var(--muted); font: 400 12px/1.4 var(--sans); cursor: pointer; }
+  .category-filter-status button:hover { color: var(--accent); }
 </style>

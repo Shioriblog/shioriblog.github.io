@@ -5,68 +5,79 @@ permalink: /friends/
 nav: friends
 ---
 
-<main class="friends-page" id="content">
-  <div class="nb-page-head"><h1>友链</h1><span class="en">FRIENDS</span></div>
-
-  <div class="friends-intro">
-    <p class="friends-intro-title">欢迎交换友情链接 🌿</p>
-    <p>如果你也在写博客，欢迎在下面留言告诉我。<br>
-    留下你的博客名字、网址，以及一句简单介绍就可以啦 ✉️</p>
+<main class="c-page friends-page" id="content">
+  <div class="c-page-head">
+    <div class="c-lab"><span class="c-vert is-mono">FRIENDS</span></div>
+    <div class="c-body">
+      <h1>友链</h1>
+      <p>欢迎交换友情链接 🌿<br>如果你也在写博客，欢迎在下面留言告诉我。<br>留下你的博客名字、网址，以及一句简单介绍就可以啦 ✉️</p>
+    </div>
   </div>
 
-  <section class="friends-blogroll nb-card nb-tape" aria-labelledby="blogroll-title">
-    <h2 id="blogroll-title">BLOGROLL</h2>
-    <ul class="friends-list">
-      <li><a target="_blank" rel="noopener" href="https://hippostank.org/"><img class="friend-favicon" src="https://www.google.com/s2/favicons?domain_url=https://hippostank.org&sz=32" alt="" loading="lazy">河马吐槽</a></li>
-      <li><a target="_blank" rel="noopener" href="https://thirdshire.com/"><img class="friend-favicon" src="https://www.google.com/s2/favicons?domain_url=https://thirdshire.com&sz=32" alt="" loading="lazy">第三夏尔 | Third Shire</a></li>
-      <li><a target="_blank" rel="noopener" href="https://tortie.me/"><img class="friend-favicon" src="https://www.google.com/s2/favicons?domain_url=https://tortie.me&sz=32" alt="" loading="lazy">A Purrception</a></li>
-      <li><a target="_blank" rel="noopener" href="https://imick.github.io/"><img class="friend-favicon" src="https://www.google.com/s2/favicons?domain_url=https://imick.github.io&sz=32" alt="" loading="lazy">Chiaroscuro</a></li>
-      <li><a target="_blank" rel="noopener" href="https://www.kylinbag.top/"><img class="friend-favicon" src="https://www.google.com/s2/favicons?domain_url=https://www.kylinbag.top&sz=32" alt="" loading="lazy">锁麟囊</a></li>
-      <li><a target="_blank" rel="noopener" href="https://www.after27.me/"><img class="friend-favicon" src="https://www.google.com/s2/favicons?domain_url=https://www.after27.me&sz=32" alt="" loading="lazy">After 27</a></li>
-      <li><a target="_blank" rel="noopener" href="https://blog.douchi.space/#gsc.tab=0"><img class="friend-favicon" src="https://www.google.com/s2/favicons?domain_url=https://blog.douchi.space&sz=32" alt="" loading="lazy">椒盐豆豉</a></li>
-      <li><a target="_blank" rel="noopener" href="https://pensieve.wangxindi.org/"><img class="friend-favicon" src="https://www.google.com/s2/favicons?domain_url=https://pensieve.wangxindi.org&sz=32" alt="" loading="lazy">邓布利多的冥想盆</a></li>
-      <li><a target="_blank" rel="noopener" href="https://fourxiajiao.github.io/"><img class="friend-favicon" src="https://www.google.com/s2/favicons?domain_url=https://fourxiajiao.github.io&sz=32" alt="" loading="lazy">一笼虾饺有四个</a></li>
-      <li><a target="_blank" rel="noopener" href="https://blog.himikouchuu.com/"><span class="friend-favicon friend-favicon-letter" aria-hidden="true">愚</span>愚人船</a></li>
-      <li><a target="_blank" rel="noopener" href="https://zhuzi.dev/"><img class="friend-favicon" src="https://www.google.com/s2/favicons?domain_url=https://zhuzi.dev&sz=32" alt="" loading="lazy">Blah Blah Booooom</a></li>
-      <li><a target="_blank" rel="noopener" href="https://blackcatmeiqiu.blogspot.com/"><img class="friend-favicon" src="https://www.google.com/s2/favicons?domain_url=https://blackcatmeiqiu.blogspot.com&sz=32" alt="" loading="lazy">两人森林|猫猫文学</a></li>
-      <li><a target="_blank" rel="noopener" href="https://www.joeyrambles.com/"><img class="friend-favicon" src="https://www.google.com/s2/favicons?domain_url=https://www.joeyrambles.com&sz=32" alt="" loading="lazy">小小日常</a></li>
-      <li><a target="_blank" rel="noopener" href="https://aliangx.blog/"><span class="friend-favicon friend-favicon-letter" aria-hidden="true">蛰</span>蛰洲</a></li>
-      <li><a target="_blank" rel="noopener" href="https://solanalifeblog.vercel.app/"><span class="friend-favicon friend-favicon-letter" aria-hidden="true">在</span>在世一日</a></li>
-      <li><a target="_blank" rel="noopener" href="https://www.gigigatgat.ca/"><img class="friend-favicon" src="https://www.google.com/s2/favicons?domain_url=https://www.gigigatgat.ca&sz=32" alt="" loading="lazy">嘰嘰乞乞</a></li>
-      <li><a target="_blank" rel="noopener" href="https://mokuyo.neocities.org/"><span class="friend-favicon friend-favicon-letter" aria-hidden="true">光</span>光明岛</a></li>
-      <li><a target="_blank" rel="noopener" href="https://foxat4.github.io/"><span class="friend-favicon friend-favicon-letter" aria-hidden="true">青</span>青群山丘</a></li>
-      <li><a target="_blank" rel="noopener" href="https://circleyellowthere.de/"><span class="friend-favicon friend-favicon-letter" aria-hidden="true">C</span>Circleyellowthere</a></li>
-      <li><a target="_blank" rel="noopener" href="https://www.yocson.com/"><img class="friend-favicon" src="https://www.google.com/s2/favicons?domain_url=https://www.yocson.com&sz=32" alt="" loading="lazy">散步中</a></li>
-      <li><a target="_blank" rel="noopener" href="https://ignativssss.com/"><img class="friend-favicon" src="https://www.google.com/s2/favicons?domain_url=https://ignativssss.com&sz=32" alt="" loading="lazy">豚骨拉面馆🍜</a></li>
-      <li><a target="_blank" rel="noopener" href="https://gardendenpa.cn/"><img class="friend-favicon" src="https://gardendenpa.cn/assets/images/avatar-shuzi.webp" alt="" loading="lazy">花园电波</a></li>
+  <section class="friends-links" aria-label="友链列表">
+    <div class="friends-count"><span class="k">LINKS</span><span class="n">22</span></div>
+    <ul>
+      <li><a target="_blank" rel="noopener" href="https://hippostank.org/"><span class="no">01</span><span class="nm">河马吐槽</span><span></span><span class="host">hippostank.org</span></a></li>
+      <li><a target="_blank" rel="noopener" href="https://thirdshire.com/"><span class="no">02</span><span class="nm">第三夏尔 | Third Shire</span><span></span><span class="host">thirdshire.com</span></a></li>
+      <li><a target="_blank" rel="noopener" href="https://tortie.me/"><span class="no">03</span><span class="nm">A Purrception</span><span></span><span class="host">tortie.me</span></a></li>
+      <li><a target="_blank" rel="noopener" href="https://imick.github.io/"><span class="no">04</span><span class="nm">Chiaroscuro</span><span></span><span class="host">imick.github.io</span></a></li>
+      <li><a target="_blank" rel="noopener" href="https://www.kylinbag.top/"><span class="no">05</span><span class="nm">锁麟囊</span><span></span><span class="host">kylinbag.top</span></a></li>
+      <li><a target="_blank" rel="noopener" href="https://www.after27.me/"><span class="no">06</span><span class="nm">After 27</span><span></span><span class="host">after27.me</span></a></li>
+      <li><a target="_blank" rel="noopener" href="https://blog.douchi.space/#gsc.tab=0"><span class="no">07</span><span class="nm">椒盐豆豉</span><span></span><span class="host">blog.douchi.space</span></a></li>
+      <li><a target="_blank" rel="noopener" href="https://pensieve.wangxindi.org/"><span class="no">08</span><span class="nm">邓布利多的冥想盆</span><span></span><span class="host">pensieve.wangxindi.org</span></a></li>
+      <li><a target="_blank" rel="noopener" href="https://fourxiajiao.github.io/"><span class="no">09</span><span class="nm">一笼虾饺有四个</span><span></span><span class="host">fourxiajiao.github.io</span></a></li>
+      <li><a target="_blank" rel="noopener" href="https://blog.himikouchuu.com/"><span class="no">10</span><span class="nm">愚人船</span><span></span><span class="host">blog.himikouchuu.com</span></a></li>
+      <li><a target="_blank" rel="noopener" href="https://zhuzi.dev/"><span class="no">11</span><span class="nm">Blah Blah Booooom</span><span></span><span class="host">zhuzi.dev</span></a></li>
+      <li><a target="_blank" rel="noopener" href="https://blackcatmeiqiu.blogspot.com/"><span class="no">12</span><span class="nm">两人森林|猫猫文学</span><span></span><span class="host">blackcatmeiqiu.blogspot.com</span></a></li>
+      <li><a target="_blank" rel="noopener" href="https://www.joeyrambles.com/"><span class="no">13</span><span class="nm">小小日常</span><span></span><span class="host">joeyrambles.com</span></a></li>
+      <li><a target="_blank" rel="noopener" href="https://aliangx.blog/"><span class="no">14</span><span class="nm">蛰洲</span><span></span><span class="host">aliangx.blog</span></a></li>
+      <li><a target="_blank" rel="noopener" href="https://solanalifeblog.vercel.app/"><span class="no">15</span><span class="nm">在世一日</span><span></span><span class="host">solanalifeblog.vercel.app</span></a></li>
+      <li><a target="_blank" rel="noopener" href="https://www.gigigatgat.ca/"><span class="no">16</span><span class="nm">嘰嘰乞乞</span><span></span><span class="host">gigigatgat.ca</span></a></li>
+      <li><a target="_blank" rel="noopener" href="https://mokuyo.neocities.org/"><span class="no">17</span><span class="nm">光明岛</span><span></span><span class="host">mokuyo.neocities.org</span></a></li>
+      <li><a target="_blank" rel="noopener" href="https://foxat4.github.io/"><span class="no">18</span><span class="nm">青群山丘</span><span></span><span class="host">foxat4.github.io</span></a></li>
+      <li><a target="_blank" rel="noopener" href="https://circleyellowthere.de/"><span class="no">19</span><span class="nm">Circleyellowthere</span><span></span><span class="host">circleyellowthere.de</span></a></li>
+      <li><a target="_blank" rel="noopener" href="https://www.yocson.com/"><span class="no">20</span><span class="nm">散步中</span><span></span><span class="host">yocson.com</span></a></li>
+      <li><a target="_blank" rel="noopener" href="https://ignativssss.com/"><span class="no">21</span><span class="nm">豚骨拉面馆🍜</span><span></span><span class="host">ignativssss.com</span></a></li>
+      <li><a target="_blank" rel="noopener" href="https://gardendenpa.cn/"><span class="no">22</span><span class="nm">花园电波</span><span></span><span class="host">gardendenpa.cn</span></a></li>
     </ul>
+  </section>
+
+  <section class="friends-mine c-row" aria-labelledby="friends-mine-title">
+    <h2 class="c-lab" id="friends-mine-title">THIS SITE</h2>
+    <div class="c-body">
+      <dl>
+        <div><dt>NAME</dt><dd>{{ site.title }}</dd></div>
+        <div><dt>URL</dt><dd class="u">{{ site.url }}/</dd></div>
+        <div><dt>DESC</dt><dd>{{ site.tagline }}</dd></div>
+      </dl>
+    </div>
   </section>
 
   {% include comments.html %}
 </main>
 
 <style>
-  .friends-page { width: min(880px, calc(100% - 2rem)); margin: 0 auto; padding: 3.2rem 0 5rem; }
-  .friends-intro { width: fit-content; max-width: 100%; margin: 0 0 3rem; padding: 1.1rem 1.4rem 1rem; background: var(--sticky); box-shadow: 0 2px 4px rgba(0, 0, 0, .08); transform: rotate(-1.2deg); }
-  .friends-intro-title { margin: 0 0 .3rem; color: var(--ink); font: 600 1.05rem/1.6 var(--hand); }
-  .friends-intro p:last-child { margin: 0; color: var(--ink); font: 400 .92rem/1.9 var(--hand); }
-  .friends-blogroll { padding: 1.4rem 1.6rem 1.2rem; }
-  .friends-blogroll h2,
-  .friends-page .comments h2 { margin: 0 0 .7rem; color: var(--muted); font: 600 .74rem/1 var(--sans); letter-spacing: .2em; }
-  .friends-list { margin: 0; padding: 0; list-style: none; columns: 2 16rem; column-gap: 2.4rem; }
-  .friends-list li { min-width: 0; margin: 0; break-inside: avoid; border-bottom: 1px solid var(--line); }
-  .friends-list a { display: flex; align-items: center; gap: .7rem; padding: .62rem 0; color: var(--ink); font-size: .98rem; text-decoration: none; overflow-wrap: anywhere; }
-  .friends-list a:hover { color: var(--pen); }
-  .friend-favicon { width: 20px; height: 20px; flex: 0 0 20px; border-radius: 50%; object-fit: contain; }
-  /* 抓不到图标、或图标在浅色底上看不见的站：用名字的第一个字 */
-  .friend-favicon-letter { display: inline-grid; place-items: center; background: var(--stamp); color: #fff; font-family: var(--serif); font-size: .68rem; line-height: 1; }
-  .friends-list li:nth-child(4n+2) .friend-favicon-letter { background: var(--c-renshu); }
-  .friends-list li:nth-child(4n+3) .friend-favicon-letter { background: var(--c-utakata); }
-  .friends-list li:nth-child(4n) .friend-favicon-letter { background: var(--c-kotoba); }
-  .friends-page .comments { margin-top: 3.4rem; padding-top: 2rem; }
-
-  @media (max-width: 640px) {
-    .friends-blogroll { padding: 1.2rem 1rem 1rem; }
-    .friends-list a { padding: .55rem 0; }
+  .friends-links { margin-top: 56px; padding-top: 4px; display: flex; flex-wrap: wrap; gap: 12px var(--gap); border-top: 1px solid var(--rule); }
+  .friends-count { flex: 0 0 var(--lab); display: flex; flex-direction: column; align-items: flex-end; gap: 2px; padding-top: 12px; }
+  .friends-count .k { color: var(--muted); font: 400 11px/1.4 var(--mono); letter-spacing: .2em; }
+  .friends-count .n { color: var(--accent); font: 400 22px/1.3 var(--mono); }
+  .friends-links ul { flex: 1 1 480px; min-width: 0; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+  .friends-links li { border-bottom: 1px solid var(--line); }
+  .friends-links a { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 2px 10px; padding: 12px 0; }
+  .friends-links .no { padding-top: 4px; color: var(--muted); font: 400 10px/1.4 var(--mono); }
+  .friends-links .nm { font-size: 15px; line-height: 1.6; }
+  .friends-links .host { overflow: hidden; color: var(--muted); font: 400 11px/1.4 var(--mono); text-overflow: ellipsis; white-space: nowrap; }
+  .friends-mine { margin-top: 72px; gap: 12px var(--gap); }
+  .friends-mine h2 { padding-top: 14px; font-weight: 400; }
+  .friends-mine .c-body { padding: 4px 20px; border: 1px solid var(--rule); }
+  .friends-mine dl { margin: 0; }
+  .friends-mine dl > div { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .friends-mine dl > div:last-child { border-bottom: 0; }
+  .friends-mine dt { padding-top: 3px; color: var(--muted); font: 400 10px/1.4 var(--mono); letter-spacing: .16em; }
+  .friends-mine dd { margin: 0; font-size: 14px; }
+  .friends-mine dd.u { font: 400 12px/1.8 var(--mono); }
+  @media (max-width: 720px) {
+    .friends-count { flex: 0 0 100%; flex-direction: row; align-items: baseline; gap: 10px; }
+    .friends-links ul { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

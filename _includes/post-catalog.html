@@ -1,0 +1,272 @@
+{% comment %}
+  文章页的排版小脚本（只改显示，不改文章本身）：
+  - 图：单独的一张图变成「左边 FIG. 01 + 图注，右边图」；日记、对话、游记每天那一块里，图注在图下面
+  - 开头：普通文章的 diary-lede 变成标题下面的小字；日记的 diary-lede 变成 LEDE 一行；题辞变成 EPIGRAPH 一行
+  - 日记：每天一块（左边 11.14 和「11月14日（土）」），标题下面一个小月历；两天之间没写的日子写成 · · · 11.15 — 11.16 · · ·
+  - 游记：每天一块（DAY 01 / 06.07），信息表里填上 TRIP（起止和天数）、ROUTE（每天在哪）
+  - 对话：每个日期一块；信息表里填 CAST；和标题一样的那句话下面画一条线
+  - 最后一段后面放一个小绿方块
+{% endcomment %}
+<script>
+  (() => {
+    const article = document.querySelector('.article-shell')
+    const content = document.querySelector('.article-content')
+    if (!article || !content) return
+    const type = (article.className.match(/post-type-(\w+)/) || [])[1] || 'essay'
+    const pre = document.getElementById('c-pre')
+    const WD_JA = ['日', '月', '火', '水', '木', '金', '土']
+    const MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC']
+    const postYear = Number({{ page.date | date: '%Y' | jsonify }})
+    const postMonth = Number({{ page.date | date: '%-m' | jsonify }})
+    const pageTitle = {{ page.title | jsonify }}
+    const pad = (n) => String(n).padStart(2, '0')
+    const el = (tag, className, text) => {
+      const node = document.createElement(tag)
+      if (className) node.className = className
+      if (text != null) node.textContent = text
+      return node
+    }
+    // 左边一个小标签、右边一块内容的一行
+    const row = (cls, label, body) => {
+      const r = el('div', `c-row ${cls}`)
+      r.append(el('div', 'c-lab', label), body)
+      body.classList.add('c-body')
+      return r
+    }
+
+    // ---------- 开头：lede 和题辞 ----------
+    const lede = content.querySelector(':scope > p.diary-lede')
+    const epigraph = content.querySelector(':scope > blockquote.diary-epigraph')
+    if (lede) {
+      const sub = document.getElementById('c-sub')
+      if (type === 'essay' && sub) {
+        sub.textContent = lede.textContent.trim()
+        sub.hidden = false
+      } else if (pre) {
+        const p = el('p', null, lede.textContent.trim())
+        pre.append(row('c-lede', 'LEDE', p))
+      }
+      lede.remove()
+    }
+    if (epigraph && pre) {
+      epigraph.classList.remove('diary-epigraph')
+      pre.append(row('c-epi', 'EPIGRAPH', epigraph))
+    }
+
+    // ---------- 图 ----------
+    const skip = '.photo-row, .wp-block-gallery, .wp-block-jetpack-tiled-gallery, .book-card, .book-card-list, .book-card-pair, .article-image-pair-grid, .conversation-log'
+    let figNo = 0
+    content.querySelectorAll('img').forEach((img) => {
+      if (img.closest(skip)) return
+      let holder = img.closest('figure')
+      if (!holder) {
+        const p = img.parentElement
+        const link = p && p.tagName === 'A' ? p : null
+        const box = link ? link.parentElement : p
+        if (!box || box.tagName !== 'P' || box.children.length !== 1 || box.textContent.trim()) return
+        holder = box
+      }
+      if (holder.querySelectorAll('img').length !== 1) return
+      figNo += 1
+      const caption = holder.querySelector('figcaption')
+      const text = caption ? caption.textContent.trim() : (img.getAttribute('alt') || '').trim()
+      const fig = el('figure', 'c-fig')
+      const cap = el('figcaption', 'c-fig-cap')
+      cap.append(el('b', null, `FIG. ${pad(figNo)}`))
+      if (text) cap.append(el('span', null, text))
+      const box = el('div', 'c-fig-img')
+      box.append(img.closest('a') && holder.contains(img.closest('a')) ? img.closest('a') : img)
+      fig.append(cap, box)
+      holder.replaceWith(fig)
+    })
+
+    // 从 start 开始，把后面的兄弟元素一直收进 body，直到遇到 stop(node) 为真
+    const collect = (start, body, stop) => {
+      let node = start.nextSibling
+      while (node && !(node.nodeType === 1 && stop(node))) {
+        const next = node.nextSibling
+        body.append(node)
+        node = next
+      }
+    }
+    const daySection = (heading, labelParts, stop) => {
+      const section = el('section', 'c-day')
+      const lab = el('h3', 'c-day-lab')
+      labelParts.forEach(([cls, text]) => lab.append(el('span', cls, text)))
+      const body = el('div', 'c-day-body')
+      heading.before(section)
+      collect(heading, body, stop)
+      section.append(lab, body)
+      heading.remove()
+      return { section, lab, body }
+    }
+    const gapLine = (from, count) => {
+      const dates = []
+      for (let k = 1; k <= count; k++) dates.push(new Date(from.getFullYear(), from.getMonth(), from.getDate() + k))
+      const f = (d) => `${pad(d.getMonth() + 1)}.${pad(d.getDate())}`
+      const text = dates.length === 1 ? f(dates[0]) : `${f(dates[0])} — ${f(dates[dates.length - 1])}`
+      const p = el('p', 'c-gap', `· · · ${text} · · ·`)
+      p.setAttribute('aria-label', `没有写的日子：${count} 天`)
+      return p
+    }
+
+    // ---------- 日记 ----------
+    if (type === 'diary') {
+      const heads = Array.from(content.querySelectorAll(':scope > h3.diary-entry-date'))
+      const parsed = []
+      heads.forEach((heading, index) => {
+        const text = heading.textContent.trim()
+        const m0 = text.match(/(\d{1,2})月(\d{1,2})日/)
+        let info = null
+        if (m0) {
+          const m = Number(m0[1]), d = Number(m0[2])
+          const year = m > postMonth ? postYear - 1 : postYear
+          info = { m, d, year }
+        }
+        const label = info ? [['n', `${pad(info.m)}.${pad(info.d)}`], ['s', text]] : [['n', text]]
+        const { section } = daySection(heading, label, (n) => n.matches('h3.diary-entry-date'))
+        section.id = info ? `day-${info.m}-${info.d}` : `day-${index + 1}`
+        if (info) parsed.push({ ...info, id: section.id, section })
+      })
+      // 两天之间没写的日子；最后一天离月底只差 1–3 天的话，月底前的也写上
+      parsed.forEach((day, i) => {
+        const prev = parsed[i - 1]
+        if (!prev) return
+        const from = new Date(prev.year, prev.m - 1, prev.d)
+        const gap = Math.round((new Date(day.year, day.m - 1, day.d) - from) / 86400000) - 1
+        if (gap >= 1 && gap <= 20) day.section.before(gapLine(from, gap))
+      })
+      const last = parsed[parsed.length - 1]
+      if (last) {
+        const monthEnd = new Date(last.year, last.m, 0).getDate()
+        const rest = monthEnd - last.d
+        if (rest >= 1 && rest <= 3) last.section.after(gapLine(new Date(last.year, last.m - 1, last.d), rest))
+      }
+      // 小月历：写了的日子是绿色圆点，点了跳过去
+      const holder = document.getElementById('c-cal')
+      if (holder && parsed.length >= 2) {
+        const { m, year } = parsed[0]
+        const inMonth = new Map(parsed.filter((d) => d.m === m).map((d) => [d.d, d.id]))
+        const firstDay = Math.min(...inMonth.keys())
+        const cal = el('div', 'c-cal')
+        cal.setAttribute('role', 'navigation')
+        cal.setAttribute('aria-label', `${year}年${m}月，这篇写到的日子`)
+        const top = el('div', 'c-cal-top')
+        top.append(el('span', null, MON[m - 1]), el('span', null, String(year)))
+        const grid = el('div', 'c-cal-grid')
+        WD_JA.forEach((w) => grid.append(el('span', 'wd', w)))
+        const lead = new Date(year, m - 1, 1).getDay()
+        for (let i = 0; i < lead; i++) grid.append(el('span'))
+        const total = new Date(year, m, 0).getDate()
+        for (let d = 1; d <= total; d++) {
+          if (inMonth.has(d)) {
+            const a = el('a', null, String(d))
+            a.href = `#${inMonth.get(d)}`
+            a.setAttribute('aria-label', `${m}月${d}日`)
+            a.addEventListener('click', () => {
+              const target = document.getElementById(inMonth.get(d))
+              if (!target) return
+              target.classList.remove('is-flash')
+              void target.offsetWidth
+              target.classList.add('is-flash')
+            })
+            grid.append(a)
+          } else {
+            grid.append(el('span', d > firstDay ? 'in' : null, String(d)))
+          }
+        }
+        cal.append(top, grid)
+        const first = parsed[0], lastDay = parsed[parsed.length - 1]
+        const note = el('p', 'c-cal-note', `本篇 ${parsed.length} 天 · ${pad(first.m)}.${pad(first.d)} — ${pad(lastDay.m)}.${pad(lastDay.d)}`)
+        holder.append(cal, note)
+        holder.hidden = false
+      }
+    }
+
+    // ---------- 游记 ----------
+    if (type === 'travel') {
+      const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december']
+      const parse = (text) => {
+        let r
+        if ((r = text.match(/^(\d{1,2})月(\d{1,2})日?\s*(?:@\s*)?(.*)$/))) return { m: +r[1], d: +r[2], rest: r[3] }
+        if ((r = text.match(/^(\d{1,2})\/(\d{1,2})\/\d{4}\s*(.*)$/))) return { m: +r[1], d: +r[2], rest: r[3] }
+        if ((r = text.match(/^([A-Za-z]+)\s+(\d{1,2}),?\s*\d{4}\s*(.*)$/)) && MONTHS.includes(r[1].toLowerCase())) return { m: MONTHS.indexOf(r[1].toLowerCase()) + 1, d: +r[2], rest: r[3] }
+        if ((r = text.match(/^(Day\s*\d+)\s*[-–]\s*(\d{1,2})\/(\d{1,2})\s*(.*)$/i))) return { m: +r[2], d: +r[3], rest: r[4] }
+        if ((r = text.match(/^(Day\s*\d+)\s+(\d{1,2})月(\d{1,2})日\s*(.*)$/i))) return { m: +r[2], d: +r[3], rest: r[4].replace(/^[-–@\s]+/, '') }
+        return null
+      }
+      const heads = Array.from(content.querySelectorAll(':scope > h3'))
+      const legs = []
+      heads.forEach((heading, i) => {
+        const text = heading.textContent.replace(/\s+/g, ' ').trim()
+        const info = parse(text)
+        const label = [['k', `DAY ${pad(i + 1)}`]]
+        if (info) label.push(['n', `${pad(info.m)}.${pad(info.d)}`])
+        const { body } = daySection(heading, label, (n) => n.tagName === 'H3' || (n.tagName === 'HR' && n.nextElementSibling && n.nextElementSibling.tagName === 'H3'))
+        body.prepend(el('p', 'c-day-title', text))
+        if (info) legs.push({ ...info, place: (info.rest || '').trim() })
+      })
+      content.querySelectorAll(':scope > hr').forEach((hr) => { if (hr.previousElementSibling && hr.previousElementSibling.classList.contains('c-day')) hr.remove() })
+      if (legs.length) {
+        const route = document.getElementById('c-route')
+        if (route) {
+          legs.forEach((leg) => route.append(el('b', null, `${pad(leg.m)}.${pad(leg.d)}`), el('span', null, leg.place || '—')))
+          document.getElementById('c-route-row').hidden = false
+        }
+        const ticket = {{ page.travel_date | default: page.date | date: '%Y' | jsonify }}
+        const year = Number(ticket) || postYear
+        const dates = legs.map((l) => new Date(year, l.m - 1, l.d))
+        const start = new Date(Math.min(...dates)), end = new Date(Math.max(...dates))
+        const days = Math.round((end - start) / 86400000) + 1
+        const trip = document.getElementById('c-trip')
+        if (trip && days < 60) {
+          const f = (d) => `${pad(d.getMonth() + 1)}.${pad(d.getDate())}`
+          trip.textContent = days > 1 ? `${f(start)} — ${f(end)} · ${days} DAYS` : `${f(start)} · 1 DAY`
+          document.getElementById('c-trip-row').hidden = false
+        }
+      }
+    }
+
+    // ---------- 对话 ----------
+    if (type === 'dialogue') {
+      const page = content.querySelector('.conversation-page')
+      if (page) {
+        const dates = Array.from(page.querySelectorAll(':scope > .conversation-date'))
+        dates.forEach((p, i) => {
+          const time = p.querySelector('time')
+          const iso = time && time.getAttribute('datetime')
+          const r = iso && iso.match(/^\d{4}-(\d{2})-(\d{2})/)
+          const { section } = daySection(p, [['n', r ? `${r[1]}.${r[2]}` : p.textContent.trim()]], (n) => n.classList.contains('conversation-date'))
+          if (i === 0) section.classList.add('is-first-dialogue')
+        })
+        // CAST：S 是我，另外一个字母是朋友
+        const letters = Array.from(new Set(Array.from(page.querySelectorAll('.conversation-speaker')).map((s) => s.textContent.trim()))).filter(Boolean)
+        const cast = document.getElementById('c-cast')
+        if (cast && letters.length) {
+          const others = letters.filter((l) => l !== 'S')
+          ;['S', ...others].filter((l) => letters.includes(l)).forEach((l) => {
+            const item = el('span')
+            item.append(el('span', `c-badge${l === 'S' ? ' is-self' : ''}`, l), document.createTextNode(l === 'S' ? '我' : (others.length === 1 ? '朋友' : '')))
+            cast.append(item)
+          })
+          document.getElementById('c-cast-row').hidden = false
+        }
+        // 标题那句话：下面画线，写上 ↑ TITLE
+        const norm = (t) => t.replace(/[\s。！？!?，,…\.]+$/g, '').replace(/\s+/g, '')
+        const target = norm(pageTitle)
+        Array.from(page.querySelectorAll('.conversation-line')).some((line) => {
+          if (norm(line.textContent) !== target) return false
+          const mark = el('mark')
+          while (line.firstChild) mark.append(line.firstChild)
+          line.append(mark, el('span', 'c-title-mark', '↑ TITLE'))
+          return true
+        })
+      }
+    }
+
+    // ---------- 结尾的小绿方块 ----------
+    const paras = Array.from(content.querySelectorAll('p')).filter((p) => !p.closest('blockquote, figure, .c-gap, .book-card, .conversation-log') && p.textContent.trim())
+    const lastP = paras[paras.length - 1]
+    if (lastP) lastP.append(el('span', 'c-end'))
+  })()
+</script>

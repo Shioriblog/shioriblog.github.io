@@ -95,7 +95,7 @@ travel_route: [台北, 台南, 台北]  # （可选）路线，显示在车票�
 | 功能 | 服务 | 设置在哪里 |
 | --- | --- | --- |
 | 留言 | Twikoo，后端在 Netlify | `_config.yml` 的 `twikoo_env_id` |
-| 邮件订阅 | Brevo | `_includes/subscription.html` 和 `about.md` 里的表单 |
+| 邮件订阅 | Brevo | `_includes/footer.html`（文章页）、`index.html`、`about.md` 里的表单 |
 | 访问统计 | Cloudflare Web Analytics | `_config.yml` 的 `cloudflare_beacon_token` |
 | 点赞、阅读统计页 | 自己的 Cloudflare Worker（`shiori-stats`） | `cloudflare-worker/`，网址在 `_config.yml` 的 `dashboard_api_url` |
 | ZINE 下载数 | GitHub Releases 的下载计数 | `_data/zines.yml` 的 `release_asset_id` |

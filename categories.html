@@ -5,37 +5,35 @@ permalink: /categories/
 nav: categories
 description: 按分类与主题翻看独居日记里的文章。
 ---
-<main class="simple-page category-index-page" id="content">
-  <div class="nb-page-head">
-    <h1>分类</h1><span class="en">INDEX</span>
-    <p>按主题翻看文章。</p>
+<main class="c-page category-index-page" id="content">
+  <div class="c-page-head">
+    <div class="c-lab"><span class="c-vert is-mono">INDEX</span></div>
+    <div class="c-body">
+      <h1>分类</h1>
+      <p>按主题翻看文章。</p>
+    </div>
   </div>
 
-  {% comment %} 名称|副标题|链接|显示几篇|颜色。两列，每行两个分类。 {% endcomment %}
-  {% assign category_index = "日記の本番|月总结|/categories/honban/|5|honban;日記の練習|日常随笔|/categories/daily/|5|renshu;うたかたの日々|岁月的泡沫|/categories/utakata/|5|utakata;言葉と歩く日記|旅行随笔|/categories/words/|5|kotoba" | split: ";" %}
-
-  <div class="category-index-grid">
+  {% comment %} 名称|副标题|链接。每个分类：左边篇数大数字，右边名字、最近三篇、全部 N 篇 → {% endcomment %}
+  {% assign category_index = "日記の本番|月总结|/categories/honban/;日記の練習|日常随笔|/categories/daily/;うたかたの日々|岁月的泡沫|/categories/utakata/;言葉と歩く日記|旅行随笔|/categories/words/" | split: ";" %}
+  <div class="cat-list">
     {% for row in category_index %}
       {% assign parts = row | split: "|" %}
       {% assign category_name = parts[0] %}
       {% assign category_posts = site.categories[category_name] %}
-      {% assign show = parts[3] | plus: 0 %}
-      <section class="category-divider nb-card cat-{{ parts[4] }}" style="--i: {{ forloop.index0 }}" aria-labelledby="category-index-{{ forloop.index }}">
-        <span class="category-divider-tab" aria-hidden="true" lang="ja">{{ parts[0] }}</span>
-        <a class="category-divider-head" href="{{ parts[2] | relative_url }}">
-          <strong id="category-index-{{ forloop.index }}" lang="ja">{{ parts[0] }}</strong>
-          <span>{{ category_posts | size }}</span>
-        </a>
-        <p class="category-divider-sub">{{ parts[1] }}</p>
-        <ul>
-          {% for post in category_posts limit: show %}
-            <li>
-              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m.%d' }}</time>
-              <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-            </li>
-          {% endfor %}
-        </ul>
-        <a class="nb-go" href="{{ parts[2] | relative_url }}">全部 {{ category_posts | size }} 篇 →</a>
+      {% assign n = category_posts | size %}
+      {% capture nn %}{% if n < 10 %}0{% endif %}{{ n }}{% endcapture %}
+      <section class="cat-item" aria-labelledby="category-index-{{ forloop.index }}">
+        <div class="cat-count"><span class="n">{{ nn }}</span><span class="k">POSTS</span></div>
+        <div class="cat-body">
+          <div class="cat-name"><h2 id="category-index-{{ forloop.index }}" lang="ja"><a href="{{ parts[2] | relative_url }}">{{ parts[0] }}</a></h2><span>{{ parts[1] }}</span></div>
+          <ul>
+            {% for post in category_posts limit: 3 %}
+              <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%y.%m.%d' }}</time><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+            {% endfor %}
+          </ul>
+          <a class="c-go" href="{{ parts[2] | relative_url }}">全部 {{ nn }} 篇 →</a>
+        </div>
       </section>
     {% endfor %}
   </div>
@@ -70,32 +68,24 @@ description: 按分类与主题翻看独居日记里的文章。
 </main>
 
 <style>
-  .category-index-page { width: min(880px, calc(100% - 2rem)); padding-top: 3.2rem; }
-  .category-index-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 2rem; padding-top: 1.4rem; }
-  .category-divider { position: relative; padding: 1.5rem 1.4rem 1.2rem; }
-  .category-divider-tab {
-    position: absolute;
-    top: -1.6rem;
-    left: calc(var(--i) * 3.2rem + .8rem);
-    padding: .38rem .9rem .5rem;
-    color: var(--card);
-    background: var(--cc);
-    border-radius: 6px 6px 0 0;
-    font: 600 .9rem/1 var(--hand);
-  }
-  .category-divider-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; color: var(--ink); text-decoration: none; }
-  .category-divider-head strong { font-size: 1.3rem; font-weight: 600; line-height: 1.4; }
-  .category-divider-head span { color: var(--cc); font: 600 1.6rem/1 var(--hand); }
-  .category-divider-head:hover strong { color: var(--pen); }
-  .category-divider-sub { margin: .1rem 0 1rem; color: var(--muted); font: 400 .88rem/1.6 var(--hand); }
-  .category-divider ul { margin: 0 0 1rem; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-  .category-divider li { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); gap: .6rem; padding: .55rem 0; border-bottom: 1px dashed var(--line); }
-  .category-divider time { color: var(--muted); font: 400 .8rem/1.7 var(--hand); }
-  .category-divider li a { color: var(--ink); font-size: .95rem; line-height: 1.7; text-decoration: none; }
-  .category-divider li a:hover { color: var(--pen); }
-
+  .cat-list { margin-top: 64px; border-top: 1px solid var(--rule); }
+  .cat-item { display: flex; flex-wrap: wrap; gap: 12px var(--gap); padding: 36px 0; border-bottom: 1px solid var(--line); }
+  .cat-count { flex: 0 0 var(--lab); display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+  .cat-count .n { color: var(--accent); font: 300 44px/1 var(--mono); }
+  .cat-count .k { color: var(--muted); font: 400 10px/1.4 var(--mono); letter-spacing: .2em; }
+  .cat-body { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+  .cat-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+  .cat-name h2 { margin: 0; font: 500 24px/1.4 var(--jp); letter-spacing: .08em; }
+  .cat-name span { color: var(--muted); font-size: 13px; letter-spacing: .1em; }
+  .cat-body ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .cat-body li { display: flex; gap: 16px; align-items: baseline; }
+  .cat-body time { flex: 0 0 72px; color: var(--muted); font: 400 11px/1.4 var(--mono); }
+  .cat-body li a { font-size: 15px; line-height: 1.6; }
+  .cat-body .c-go { align-self: flex-start; }
   @media (max-width: 720px) {
-    .category-index-grid { grid-template-columns: minmax(0, 1fr); }
-    .category-divider-tab { left: .8rem; }
+    .cat-item { padding: 28px 0; }
+    .cat-count { flex: 0 0 100%; flex-direction: row; align-items: baseline; gap: 10px; }
+    .cat-count .n { font-size: 36px; }
+    .cat-body time { flex-basis: 64px; }
   }
 </style>

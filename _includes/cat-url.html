@@ -1,0 +1,2 @@
+{%- comment -%} 分类名 → 分类页的网址。用法：capture 一个变量，里面 include cat-url.html，参数 cat 是分类名 {%- endcomment -%}
+{%- case include.cat -%}{%- when '日記の本番' -%}/categories/honban/{%- when '日記の練習' -%}/categories/daily/{%- when 'うたかたの日々' -%}/categories/utakata/{%- when '言葉と歩く日記' -%}/categories/words/{%- when '食べたり、歩いたり' -%}/travel/{%- when 'zine' -%}/zines/{%- else -%}/categories/{%- endcase -%}
