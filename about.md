@@ -32,12 +32,18 @@ subscription: false
   </section>
 
   <div class="about-trio">
-    <section class="nb-card" aria-labelledby="about-survey-label">
-      <p class="nb-kicker" id="about-survey-label">READER SURVEY</p>
-      <p>如果你偶尔会来这里读东西，我很好奇你是怎么来到这里、喜欢看什么。愿意的话，可以花几分钟填写一份小问卷。</p>
-      <a class="nb-go" href="https://docs.google.com/forms/d/e/1FAIpQLSfvrh7kUD01h4HPE1ecbRLPFcDISm2tCY-r0zif0h6fe-2COA/viewform" target="_blank" rel="noopener">填写问卷 ↗</a>
+    <section class="about-flyer" aria-labelledby="about-survey-label">
+      {% comment %} 问卷：用图钉钉在公告栏上的小传单，下面一排可以撕的小纸条（有一条已经被撕走了） {% endcomment %}
+      <span class="nb-pin" aria-hidden="true"></span>
+      <div class="about-flyer-body">
+        <p class="nb-kicker" id="about-survey-label">READER SURVEY</p>
+        <p>如果你偶尔会来这里读东西，我很好奇你是怎么来到这里、喜欢看什么。愿意的话，可以花几分钟填写一份小问卷。</p>
+      </div>
+      <div class="about-flyer-tabs"><a href="https://docs.google.com/forms/d/e/1FAIpQLSfvrh7kUD01h4HPE1ecbRLPFcDISm2tCY-r0zif0h6fe-2COA/viewform" target="_blank" rel="noopener">填写问卷 ↗</a><a class="is-torn" tabindex="-1" aria-hidden="true" href="https://docs.google.com/forms/d/e/1FAIpQLSfvrh7kUD01h4HPE1ecbRLPFcDISm2tCY-r0zif0h6fe-2COA/viewform" target="_blank" rel="noopener">填写问卷 ↗</a><a tabindex="-1" aria-hidden="true" href="https://docs.google.com/forms/d/e/1FAIpQLSfvrh7kUD01h4HPE1ecbRLPFcDISm2tCY-r0zif0h6fe-2COA/viewform" target="_blank" rel="noopener">填写问卷 ↗</a><a tabindex="-1" aria-hidden="true" href="https://docs.google.com/forms/d/e/1FAIpQLSfvrh7kUD01h4HPE1ecbRLPFcDISm2tCY-r0zif0h6fe-2COA/viewform" target="_blank" rel="noopener">填写问卷 ↗</a><a tabindex="-1" aria-hidden="true" href="https://docs.google.com/forms/d/e/1FAIpQLSfvrh7kUD01h4HPE1ecbRLPFcDISm2tCY-r0zif0h6fe-2COA/viewform" target="_blank" rel="noopener">填写问卷 ↗</a></div>
     </section>
-    <section class="nb-card about-subscribe" aria-labelledby="about-subscribe-label">
+    <section class="about-subscribe" aria-labelledby="about-subscribe-label">
+      {% comment %} 订阅：航空信封（和首页侧栏一样） {% endcomment %}
+      <span class="env-flap" aria-hidden="true"></span><span class="env-seal" aria-hidden="true">栞</span><span class="env-postage" aria-hidden="true">独居<br>日记</span>
       <p class="nb-kicker" id="about-subscribe-label">SUBSCRIBE</p>
       <p>通过 Email 订阅更新，或使用 <a href="{{ '/newsletter.xml' | relative_url }}">RSS</a>。</p>
     <div id="about-subscribe-success" class="about-subscribe-status" role="status" hidden>
@@ -55,9 +61,12 @@ subscription: false
     <iframe id="about-brevo-subscribe-target" name="about-brevo-subscribe-target" title="订阅提交结果" hidden></iframe>
       <p class="about-small">仅用于博客更新通知 · <a href="{{ '/privacy/' | relative_url }}">Privacy</a></p>
     </section>
-    <section class="nb-card" aria-labelledby="about-kofi-label">
+    <section class="about-coffee" aria-labelledby="about-kofi-label">
+      {% comment %} 支持：一张咖啡集点卡，已经盖了三个「栞」章 {% endcomment %}
       <p class="nb-kicker" id="about-kofi-label">SUPPORT</p>
+      <p class="about-coffee-title">COFFEE CARD</p>
       <p>如果喜欢这里的文字，可以请我喝一杯咖啡。</p>
+      <div class="about-coffee-dots" aria-hidden="true"><i class="on">栞</i><i class="on">栞</i><i class="on">栞</i><i></i><i></i><i></i><i></i><i></i><i></i><i class="cup">☕</i></div>
       <a class="nb-go about-kofi" href="https://ko-fi.com/shioriblog" target="_blank" rel="noopener"><img src="{{ '/assets/images/kofi-logo.png' | relative_url }}" alt="" aria-hidden="true">Buy me a coffee ↗</a>
     </section>
   </div>
@@ -121,6 +130,38 @@ subscription: false
   .about-subscribe-status { padding: .5rem .7rem; color: var(--body); background: var(--soft); font: 400 .88rem/1.6 var(--hand); }
   .about-small { color: var(--muted) !important; font: 400 .78rem/1.6 var(--hand) !important; }
   .about-small a { color: var(--muted) !important; }
+
+  /* 问卷：公告栏上的小传单 */
+  .about-flyer { position: relative; align-self: start; display: grid !important; gap: 0 !important; padding: 0 !important; background: var(--card); box-shadow: 0 1px 2px rgba(0, 0, 0, .12), 0 12px 20px -14px rgba(0, 0, 0, .25); transform: rotate(-.6deg); }
+  .about-flyer-body { display: grid; gap: .8rem; padding: 1.5rem 1.3rem 1.1rem; }
+  .about-flyer-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1.5px dashed #bdbdb3; }
+  .about-flyer-tabs a { display: grid; place-items: center; height: 96px; padding: .5rem 0; border-left: 1.5px dashed #bdbdb3; color: var(--pen); font: 400 .74rem/1.3 var(--hand); text-decoration: none; writing-mode: vertical-rl; }
+  .about-flyer-tabs a:first-child { border-left: 0; }
+  .about-flyer-tabs a:hover { color: var(--stamp); background: var(--soft); }
+  .about-flyer-tabs a.is-torn { visibility: hidden; }
+
+  /* 订阅：航空信封 */
+  .about-subscribe {
+    position: relative;
+    padding: 5rem 1.2rem 1.3rem !important;
+    border: 6px solid transparent;
+    background:
+      linear-gradient(#fdfaf3, #fdfaf3) padding-box,
+      repeating-linear-gradient(135deg, var(--stamp) 0 10px, transparent 10px 20px, var(--pen) 20px 30px, transparent 30px 40px) border-box;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .12), 0 12px 20px -14px rgba(0, 0, 0, .25);
+  }
+  .about-subscribe > * { position: relative; z-index: 2; }
+  .about-subscribe .env-flap { position: absolute; top: 0; left: 0; right: 0; z-index: 1; height: 3.6rem; background: #f3ecdc; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+  .about-subscribe .env-seal { position: absolute; top: 2.7rem; left: 50%; z-index: 3; display: grid; place-items: center; width: 30px; height: 30px; translate: -50% 0; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #d0705c, #a8402d 70%); box-shadow: 0 1px 2px rgba(0, 0, 0, .25); color: #fbe9e2; font: 600 .8rem/1 "Noto Serif SC", serif; }
+  .about-subscribe .env-postage { position: absolute; top: .9rem; right: .9rem; z-index: 3; display: grid; place-items: center; width: 38px; height: 46px; border: 2px dotted #cdbfa6; background: #fff; color: var(--stamp); font: 600 .62rem/1.1 var(--hand); text-align: center; transform: rotate(4deg); }
+
+  /* 支持：咖啡集点卡 */
+  .about-coffee { padding: 1.4rem 1.3rem 1.3rem; background: #f6efe2; border-radius: 6px; box-shadow: 0 1px 2px rgba(0, 0, 0, .12), 0 12px 20px -14px rgba(0, 0, 0, .25); transform: rotate(1.2deg); }
+  .about-coffee .about-coffee-title { color: var(--ink) !important; font: 600 1rem/1.3 var(--hand) !important; }
+  .about-coffee-dots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .45rem; }
+  .about-coffee-dots i { display: grid; place-items: center; aspect-ratio: 1; border: 1.5px dashed #c9b89a; border-radius: 50%; color: var(--stamp); font: normal 600 .7rem/1 var(--hand); }
+  .about-coffee-dots i.on { border: 2px solid var(--stamp); transform: rotate(-12deg); filter: url(#ink); }
+  .about-coffee-dots i.cup { font-size: .9rem; }
   .about-kofi { display: inline-flex; align-items: center; gap: .45rem; justify-self: start; }
   .about-kofi img { width: 22px; height: auto; }
 
