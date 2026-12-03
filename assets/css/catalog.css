@@ -142,9 +142,12 @@ a:hover { color: var(--accent); }
 .home-index a { display: flex; justify-content: space-between; align-items: baseline; font: 400 13px/1.6 var(--sans); }
 .home-index a span { font-family: var(--jp); }
 .home-index small { color: var(--muted); font: 400 12px/1 var(--mono); }
-.home-hello { gap: 8px !important; color: var(--body); font: 400 12px/1.8 var(--sans); }
-.home-hello p { margin: 0; }
-.home-hello a { color: var(--accent); font-size: 12px; }
+.home-comments ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+.home-comments li { border-bottom: 1px solid var(--line); }
+.home-comments a { display: flex; flex-direction: column; gap: 2px; padding: 10px 0; }
+.home-comments .side-comment-text { color: var(--ink); font: 400 13px/1.7 var(--serif); overflow-wrap: anywhere; }
+.home-comments .side-comment-meta { color: var(--muted); font: 400 11px/1.6 var(--sans); }
+.home-comments a:hover .side-comment-text { color: var(--accent); }
 
 .home-main { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 56px; width: auto; margin: 0; padding: 0; }
 .home-latest { display: flex; flex-direction: column; gap: 18px; }
@@ -470,7 +473,7 @@ nav a { padding-bottom: 0; }
   .home-nav a[aria-current="page"]::after { display: none; }
   .home-main { order: 3; }
   .home-index { order: 4; }
-  .home-hello { order: 5; }
+  .home-comments { order: 5; }
 }
 
 /* 普通文章：第一段的第一个字放大，占两行，绿色 */
@@ -490,3 +493,4 @@ nav a { padding-bottom: 0; }
 
 .c-day .c-fig > div.c-fig-cap { display: none; }
 @media (max-width: 720px) { .c-fig > div.c-fig-cap { display: none; } }
+.home-side section[hidden] { display: none; }

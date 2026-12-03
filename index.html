@@ -2,7 +2,7 @@
 layout: default
 title: 独居日记
 nav: home
-# 首页：左边栏（竖排网站名、导航、分类、HELLO），右边最新一篇 + 文章表 + ZINE 和订阅
+# 首页：左边栏（竖排网站名、导航、分类、近期留言），右边最新一篇 + 文章表 + ZINE 和订阅
 subscription: false
 ---
 {% comment %} 最新一本已经发布的 zine（pdf 不为空） {% endcomment %}
@@ -33,10 +33,9 @@ subscription: false
       {% endfor %}
     </section>
 
-    <section class="home-hello" aria-labelledby="home-hello-title">
-      <h2 id="home-hello-title">HELLO</h2>
-      <p>我是 Shiori 栞。<br>坐标北美，平成废物<br>一般读者，又宅又腐<br>好好吃饭，随时摆烂</p>
-      <a href="{{ '/about/' | relative_url }}">关于我 →</a>
+    <section class="home-comments" id="side-comments" aria-labelledby="home-comments-title" hidden>
+      <h2 id="home-comments-title">RECENT COMMENTS</h2>
+      <ul></ul>
     </section>
   </aside>
 
@@ -123,4 +122,78 @@ subscription: false
     {% include footer.html %}
   </main>
 </div>
+{% comment %} 近期留言：文章网址 → 标题，用来在留言下面写出是哪篇文章 {% endcomment %}
+<script type="application/json" id="side-comment-titles">{
+{%- for post in site.posts -%}{{ post.url | jsonify }}: {{ post.title | jsonify }},{%- endfor -%}
+"/about/": "关于", "/friends/": "友链", "/zines/": "ZINE", "/travel/": "旅行"
+}</script>
+<script>
+  (() => {
+    // 左栏近期留言（Twikoo）。博主自己的回复、友链页的留言（交换友链的申请）不显示。
+    const envId = {{ site.twikoo_env_id | jsonify }}
+    const box = document.getElementById('side-comments')
+    if (!envId || !box) return
+    const ownerNames = ['shiori', 'shiori栞', 'shiori 栞']
+    const skipPages = ['/friends/']
+    let titles = {}
+    try {
+      const raw = JSON.parse(document.getElementById('side-comment-titles').textContent)
+      Object.keys(raw).forEach((url) => { titles[decodeURI(url)] = raw[url] })
+    } catch (error) {}
+
+    const load = () => new Promise((resolve, reject) => {
+      if (window.twikoo && typeof window.twikoo.getRecentComments === 'function') return resolve()
+      const script = document.createElement('script')
+      script.src = 'https://cdn.jsdelivr.net/npm/twikoo@1.7.22/dist/twikoo.min.js'
+      script.onload = resolve
+      script.onerror = reject
+      document.head.appendChild(script)
+    })
+
+    const show = async () => {
+      try {
+        await load()
+        const items = await window.twikoo.getRecentComments({ envId, pageSize: 30, includeReply: true })
+        const list = box.querySelector('ul')
+        const pagePath = (item) => { try { return decodeURI(item.url || '/') } catch (error) { return item.url || '/' } }
+        const picked = items
+          .filter((item) => !ownerNames.includes(String(item.nick || '').trim().toLowerCase()))
+          .filter((item) => !skipPages.includes(pagePath(item)))
+          .slice(0, 5)
+        if (!picked.length) return
+        picked.forEach((item) => {
+          const li = document.createElement('li')
+          const a = document.createElement('a')
+          let path = item.url || '/'
+          try { path = decodeURI(path) } catch (error) {}
+          a.href = encodeURI(path) + (item.id ? '#' + item.id : '')
+          const text = document.createElement('span')
+          text.className = 'side-comment-text'
+          const plain = String(item.commentText || '').replace(/\s+/g, ' ').trim()
+          text.textContent = plain.length > 46 ? plain.slice(0, 46) + '…' : plain
+          const meta = document.createElement('span')
+          meta.className = 'side-comment-meta'
+          meta.textContent = (item.nick || '匿名') + (titles[path] ? ' · ' + titles[path] : '')
+          a.append(text, meta)
+          li.append(a)
+          list.append(li)
+        })
+        box.hidden = false
+      } catch (error) {}
+    }
+
+    // 左栏快滚到眼前时再加载，不拖慢首页
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect()
+          show()
+        }
+      }, { rootMargin: '600px 0px' })
+      observer.observe(document.querySelector('.home-index') || box)
+    } else {
+      show()
+    }
+  })()
+</script>
 {% include subscribe-script.html form="side-subscribe-form" frame="side-subscribe-target" success="side-subscribe-success" button="side-subscribe-button" label="订阅" %}
