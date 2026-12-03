@@ -40,14 +40,29 @@ subscription: false
   </aside>
 
   <main class="home-main" id="content" aria-label="文章列表">
-    {% comment %} 旅行（食べたり、歩いたり）的文章在旅行页，首页不放 {% endcomment %}
-    {% assign shown = 0 %}
+    {% comment %}
+      旅行（食べたり、歩いたり）的文章在旅行页，首页不放。
+      第 1 页：最新一篇（大图）+ 下面 10 篇；之后每页 10 篇。
+      jekyll-paginate 只能按固定篇数分页，所以这里不用 paginator.posts，而是自己从全部文章里数：
+      k 是去掉旅行文章以后的序号（0 是最新一篇）。分页生成的页数（_config.yml 的 paginate: 10）总是够用，多出来的最后几页会显示「没有更早的文章了」。
+    {% endcomment %}
+    {% assign per_page = 10 %}
+    {% assign home_total = 0 %}
+    {% for post in site.posts %}{% unless post.categories contains '食べたり、歩いたり' %}{% assign home_total = home_total | plus: 1 %}{% endunless %}{% endfor %}
+    {% assign rest = home_total | minus: 1 | plus: per_page | minus: 1 %}
+    {% assign last_page = rest | divided_by: per_page %}
+    {% if last_page < 1 %}{% assign last_page = 1 %}{% endif %}
+    {% assign page_no = paginator.page | default: 1 %}
+    {% assign start = page_no | minus: 1 | times: per_page | plus: 1 %}
+    {% assign stop = start | plus: per_page %}
+    {% assign k = 0 %}
     {% assign table_open = false %}
-    {% for post in paginator.posts %}
+    {% for post in site.posts %}
       {% if post.categories contains '食べたり、歩いたり' %}{% continue %}{% endif %}
+      {% if k >= stop %}{% break %}{% endif %}
       {% assign first_category = post.categories | first %}
       {% assign wd = post.date | date: '%w' | plus: 0 %}
-      {% if shown == 0 and paginator.page == 1 %}
+      {% if k == 0 and page_no == 1 %}
         {% comment %} 小图：cover: 路径 → 用这张；cover: false → 不显示；没写 → 正文第一张图 {% endcomment %}
         {% assign cover = '' %}
         {% if post.cover == false %}
@@ -72,7 +87,7 @@ subscription: false
             <a class="more" href="{{ post.url | relative_url }}" aria-label="阅读全文：{{ post.title | escape }}">读下去 →</a>
           </div>
         </article>
-      {% else %}
+      {% elsif k >= start %}
         {% unless table_open %}
           <section aria-labelledby="home-recent">
             <div class="c-table-head"><h2 id="home-recent" style="margin:0;font:inherit">DATE</h2><span>TITLE</span><span>INDEX</span></div>
@@ -80,19 +95,20 @@ subscription: false
         {% endunless %}
         <a class="c-table-row" href="{{ post.url | relative_url }}"><span class="d">{{ post.date | date: '%Y.%m.%d' }} {{ wd_names[wd] }}</span><span class="t">{{ post.title }}</span><span class="c" lang="ja">{{ first_category }}</span></a>
       {% endif %}
-      {% assign shown = shown | plus: 1 %}
+      {% assign k = k | plus: 1 %}
     {% endfor %}
     {% if table_open %}
-      {% assign p_now = paginator.page | prepend: '0' | slice: -2, 2 %}
-      {% assign p_all = paginator.total_pages | prepend: '0' | slice: -2, 2 %}
+      {% assign p_now = page_no | prepend: '0' | slice: -2, 2 %}
+      {% assign p_all = last_page | prepend: '0' | slice: -2, 2 %}
+      {% assign prev_no = page_no | minus: 1 %}
+      {% assign next_no = page_no | plus: 1 %}
       <nav class="c-pager" aria-label="文章分页">
         <span>PAGE {{ p_now }} / {{ p_all }}</span>
-        <span>{% if paginator.previous_page %}<a href="{{ paginator.previous_page_path | relative_url }}">← 更新</a>{% endif %}{% if paginator.next_page %}<a href="{{ paginator.next_page_path | relative_url }}">更早 →</a>{% endif %}</span>
+        <span>{% if page_no > 1 %}<a href="{% if prev_no == 1 %}{{ '/' | relative_url }}{% else %}{{ '/page/' | append: prev_no | append: '/' | relative_url }}{% endif %}">← 更新</a>{% endif %}{% if page_no < last_page %}<a href="{{ '/page/' | append: next_no | append: '/' | relative_url }}">更早 →</a>{% endif %}</span>
       </nav>
       </section>
-    {% endif %}
-    {% if shown == 0 %}
-      <p class="c-pager">这一页的文章都在 <a href="{{ '/travel/' | relative_url }}">旅行</a> 里。</p>
+    {% else %}
+      {% if page_no > 1 %}<p class="c-pager"><span>没有更早的文章了。</span><a href="{{ '/' | relative_url }}">回到首页 →</a></p>{% endif %}
     {% endif %}
 
     <section class="home-bottom" aria-label="ZINE 和订阅">
