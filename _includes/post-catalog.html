@@ -1,6 +1,6 @@
 {% comment %}
   文章页的排版小脚本（只改显示，不改文章本身）：
-  - 图：单独的一张图放在正文那一栏，文章里写了图注（figcaption）的话，图注放在左边；不加编号；日记、对话、游记每天那一块里，图注在图下面
+  - 图：连着出现的两张以上合成相册（三张一排、方形）；单独的一张图放在正文那一栏，文章里写了图注（figcaption）的话，图注放在左边；不加编号；日记、对话、游记每天那一块里，图注在图下面
   - 开头：普通文章的 diary-lede 变成标题下面的小字；日记的 diary-lede 变成 LEDE 一行；题辞变成 EPIGRAPH 一行
   - 日记：每天一块（左边 11.14 和「11月14日（土）」），标题下面一个小月历；两天之间没写的日子写成 · · · 11.15 — 11.16 · · ·
   - 游记：每天一块（DAY 01 / 06.07），信息表里填上 TRIP（起止和天数）、ROUTE（每天在哪）
@@ -53,8 +53,8 @@
       pre.append(row('c-epi', 'EPIGRAPH', epigraph))
     }
 
-    // ---------- 游记：连着的几张图（photo-row、WordPress 相册、单张图）合成一组相册，三张一排、方形 ----------
-    if (type === 'travel') {
+    // ---------- 连着的几张图（photo-row、WordPress 相册、单张图）合成一组相册，三张一排、方形（所有文章都这样） ----------
+    {
       const imgOnly = (node) => {
         if (node.nodeType !== 1) return false
         if (node.matches('.photo-row, .wp-block-gallery, .wp-block-jetpack-tiled-gallery')) return node.querySelector('img')
