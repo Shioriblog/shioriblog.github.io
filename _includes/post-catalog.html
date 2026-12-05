@@ -249,7 +249,11 @@
         let r
         if ((r = text.match(/^(\d{1,2})月(\d{1,2})日?\s*(?:@\s*)?(.*)$/))) return { m: +r[1], d: +r[2], rest: r[3] }
         if ((r = text.match(/^(\d{1,2})\/(\d{1,2})\/\d{4}\s*(.*)$/))) return { m: +r[1], d: +r[2], rest: r[3] }
-        if ((r = text.match(/^([A-Za-z]+)\s+(\d{1,2}),?\s*\d{4}\s*(.*)$/)) && MONTHS.includes(r[1].toLowerCase())) return { m: MONTHS.indexOf(r[1].toLowerCase()) + 1, d: +r[2], rest: r[3] }
+        // 英文月份：全称或缩写都行（February 2, 2026 / Feb. 2, 2026）
+        if ((r = text.match(/^([A-Za-z]{3,})\.?\s+(\d{1,2}),?\s*\d{4}\s*(.*)$/))) {
+          const mi = MONTHS.findIndex((name) => name.startsWith(r[1].toLowerCase()))
+          if (mi >= 0) return { m: mi + 1, d: +r[2], rest: r[3] }
+        }
         if ((r = text.match(/^(Day\s*\d+)\s*[-–]\s*(\d{1,2})\/(\d{1,2})\s*(.*)$/i))) return { m: +r[2], d: +r[3], rest: r[4] }
         if ((r = text.match(/^(Day\s*\d+)\s+(\d{1,2})月(\d{1,2})日\s*(.*)$/i))) return { m: +r[2], d: +r[3], rest: r[4].replace(/^[-–@\s]+/, '') }
         return null
@@ -268,7 +272,7 @@
       content.querySelectorAll(':scope > hr').forEach((hr) => { if (hr.previousElementSibling && hr.previousElementSibling.classList.contains('c-day')) hr.remove() })
       if (legs.length) {
         const route = document.getElementById('c-route')
-        if (route) {
+        if (route && legs.some((leg) => leg.place)) {
           legs.forEach((leg) => route.append(el('b', null, `${pad(leg.m)}.${pad(leg.d)}`), el('span', null, leg.place || '—')))
           document.getElementById('c-route-row').hidden = false
         }
