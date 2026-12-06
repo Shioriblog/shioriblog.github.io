@@ -1,0 +1,37 @@
+{%- comment -%} 主页卡片和分类页共用：算出 cover_src（4:5 小图，没有图就是空）和 excerpt（摘要）。用法：include s-card-data.html post=post {%- endcomment -%}
+      {%- comment -%} 小图：cover: 路径 → 用这张；cover: false → 不放图；没写 → 正文第一张图。有 4:5 小图（assets/images/covers45/）就用小图 {%- endcomment -%}
+      {%- assign cover = '' -%}
+      {%- if include.post.cover == false -%}
+      {%- elsif include.post.cover -%}{%- assign cover = include.post.cover -%}
+      {%- else -%}
+        {%- assign img_parts = include.post.content | split: '<img ' -%}
+        {%- if img_parts.size > 1 -%}{%- assign src_parts = img_parts[1] | split: 'src="' -%}{%- if src_parts.size > 1 %}{% assign cover = src_parts[1] | split: '"' | first %}{% endif -%}{%- endif -%}
+      {%- endif -%}
+      {%- assign cover_src = cover -%}
+      {%- if cover contains '/assets/images/posts/' -%}
+        {%- assign thumb = cover | replace: '/assets/images/posts/', '/assets/images/covers45/' -%}
+        {%- assign thumb_file = site.static_files | where: 'path', thumb | first -%}
+        {%- if thumb_file %}{% assign cover_src = thumb %}{% endif -%}
+      {%- endif -%}
+      {%- comment -%} 摘要：front matter 写了 excerpt_text 就用它 → 开头的 diary-lede（太短的像「11月总结」不算）→ 正文第一段（太长就取第一句） {%- endcomment -%}
+      {%- assign excerpt = '' -%}
+      {%- if include.post.excerpt_text -%}{%- assign excerpt = include.post.excerpt_text -%}
+      {%- else -%}
+        {%- if include.post.content contains 'class="diary-lede"' -%}
+          {%- assign lede = include.post.content | split: 'class="diary-lede">' | last | split: '</p>' | first | strip_html | strip -%}
+          {%- if lede.size >= 8 %}{% assign excerpt = lede %}{% endif -%}
+        {%- endif -%}
+      {%- endif -%}
+      {%- if excerpt == '' -%}
+        {%- assign body = include.post.content | strip -%}
+        {%- if body contains 'class="diary-lede"' %}{% assign body = body | split: 'class="diary-lede">' | last | split: '</p>' | shift | join: '</p>' | strip %}{% endif -%}
+        {%- assign head8 = body | slice: 0, 11 -%}
+        {%- if head8 == '<blockquote' %}{% assign body = body | split: '</blockquote>' | shift | join: '</blockquote>' %}{% endif -%}
+        {%- assign p_parts = body | split: '<p' -%}
+        {%- for part in p_parts offset: 1 -%}
+          {%- assign ptext = part | split: '</p>' | first | split: '>' | shift | join: '>' | strip_html | strip -%}
+          {%- if ptext != '' %}{% assign excerpt = ptext %}{% break %}{% endif -%}
+        {%- endfor -%}
+        {%- if excerpt.size > 50 and excerpt contains '。' %}{% assign excerpt = excerpt | split: '。' | first | append: '。' %}{% endif -%}
+        {%- if excerpt.size > 60 %}{% assign excerpt = excerpt | truncate: 60, '…' %}{% endif -%}
+      {%- endif -%}

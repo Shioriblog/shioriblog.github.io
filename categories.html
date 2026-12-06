@@ -5,38 +5,65 @@ permalink: /categories/
 nav: categories
 description: 按分类与主题翻看独居日记里的文章。
 ---
-<main class="c-page category-index-page" id="content">
-  <div class="c-page-head">
-    <div class="c-lab"><span class="c-vert is-mono">INDEX</span></div>
-    <div class="c-body">
-      <h1>分类</h1>
-      <p>按主题翻看文章。</p>
-    </div>
-  </div>
+<main class="s-main ct-page" id="content">
+  <header class="s-art-head">
+    <p class="s-kicker is-mono">INDEX</p>
+    <h1 class="tv-title">分类</h1>
+    <p class="tv-intro">按主题翻看文章。旅行的流水账在 <a href="{{ '/travel/' | relative_url }}">旅行 →</a>，小册子在 <a href="{{ '/zines/' | relative_url }}">ZINE →</a></p>
+  </header>
 
-  {% comment %} 名称|副标题|链接。每个分类：左边篇数大数字，右边名字、最近三篇、全部 N 篇 → {% endcomment %}
+  {% comment %}
+    四个分类，每个一块：上面名字、副标题、篇数；左边最新一篇（窄长的照片 + 标题 + 摘要），右边再往前的五篇，最后「全部 N 篇 →」。
+    照片和摘要的取法和主页卡片一样（_includes/s-card-data.html）。名称|副标题|链接
+  {% endcomment %}
+  {% assign wd_names = '日,月,火,水,木,金,土' | split: ',' %}
   {% assign category_index = "日記の本番|月总结|/categories/honban/;日記の練習|日常随笔|/categories/daily/;うたかたの日々|日记·对话|/categories/utakata/;言葉と歩く日記|旅行随笔|/categories/words/" | split: ";" %}
-  <div class="cat-list">
-    {% for row in category_index %}
-      {% assign parts = row | split: "|" %}
-      {% assign category_name = parts[0] %}
-      {% assign category_posts = site.categories[category_name] %}
-      {% assign n = category_posts | size %}
-      {% capture nn %}{% if n < 10 %}0{% endif %}{{ n }}{% endcapture %}
-      <section class="cat-item" aria-labelledby="category-index-{{ forloop.index }}">
-        <div class="cat-count"><span class="n">{{ nn }}</span><span class="k">POSTS</span></div>
-        <div class="cat-body">
-          <div class="cat-name"><h2 id="category-index-{{ forloop.index }}" lang="ja"><a href="{{ parts[2] | relative_url }}">{{ parts[0] }}</a></h2><span>{{ parts[1] }}</span></div>
+  {% for row in category_index %}
+    {% assign parts = row | split: "|" %}
+    {% assign category_name = parts[0] %}
+    {% assign category_posts = site.categories[category_name] %}
+    {% assign n = category_posts | size %}
+    {% capture nn %}{% if n < 10 %}0{% endif %}{{ n }}{% endcapture %}
+    {% assign latest = category_posts | first %}
+    <section class="ct-sec" aria-labelledby="ct-{{ forloop.index }}">
+      <header class="ct-head">
+        <span class="no">{{ forloop.index | prepend: '0' }}</span>
+        <h2 id="ct-{{ forloop.index }}" lang="ja"><a href="{{ parts[2] | relative_url }}">{{ parts[0] }}</a></h2>
+        <span class="sub">{{ parts[1] }}</span>
+        <span class="rule" aria-hidden="true"></span>
+        <span class="n">{{ nn }} POSTS</span>
+      </header>
+      {% if latest %}
+      <div class="ct-body">
+        {% include s-card-data.html post=latest %}
+        {% assign wd = latest.date | date: '%w' | plus: 0 %}
+        {% assign tag_label = '' %}{% for tg in latest.tags %}{% unless tg == 'featured' %}{% assign tag_label = tg %}{% break %}{% endunless %}{% endfor %}
+        <article class="ct-latest s-card">
+          {% if cover_src != '' %}
+          <a class="ph" href="{{ latest.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ cover_src | relative_url }}" alt="" loading="lazy" decoding="async"></a>
+          {% else %}
+          <a class="ph is-text" href="{{ latest.url | relative_url }}" tabindex="-1" aria-hidden="true"><span class="vt">{{ latest.title }}</span>{% if tag_label != '' %}<span class="tg" lang="ja">{{ tag_label }}</span>{% endif %}<span class="ln"></span></a>
+          {% endif %}
+          <div class="ct-latest-body">
+            <p class="s-card-top"><span class="k">LATEST</span><span class="rule" aria-hidden="true"></span><time class="s-date" datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: '%Y.%m.%d' }}</time><span class="s-wd{% if wd == 0 or wd == 6 %} is-weekend{% endif %}" lang="ja">{{ wd_names[wd] }}</span></p>
+            <a class="t" href="{{ latest.url | relative_url }}">{{ latest.title }}</a>
+            {% if excerpt != '' %}<p class="ex">{{ excerpt | escape }}</p>{% endif %}
+            <a class="go" href="{{ latest.url | relative_url }}" tabindex="-1">读下去 →</a>
+          </div>
+        </article>
+        <div class="ct-list">
           <ul>
-            {% for post in category_posts limit: 3 %}
-              <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%y.%m.%d' }}</time><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+            {% for post in category_posts offset: 1 limit: 5 %}
+              {% assign pwd = post.date | date: '%w' | plus: 0 %}
+              <li><a href="{{ post.url | relative_url }}"><time class="s-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time><span class="s-wd{% if pwd == 0 or pwd == 6 %} is-weekend{% endif %}" lang="ja">{{ wd_names[pwd] }}</span><span class="tt">{{ post.title }}</span></a></li>
             {% endfor %}
           </ul>
-          <a class="c-go" href="{{ parts[2] | relative_url }}">全部 {{ nn }} 篇 →</a>
+          <a class="ct-all" href="{{ parts[2] | relative_url }}">全部 {{ nn }} 篇 →</a>
         </div>
-      </section>
-    {% endfor %}
-  </div>
+      </div>
+      {% endif %}
+    </section>
+  {% endfor %}
 
   <script>
     (() => {
@@ -66,26 +93,3 @@ description: 按分类与主题翻看独居日记里的文章。
     })()
   </script>
 </main>
-
-<style>
-  .cat-list { margin-top: 64px; border-top: 1px solid var(--rule); }
-  .cat-item { display: flex; flex-wrap: wrap; gap: 12px var(--gap); padding: 36px 0; border-bottom: 1px solid var(--line); }
-  .cat-count { flex: 0 0 var(--lab); display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
-  .cat-count .n { color: var(--accent); font: 300 44px/1 var(--mono); }
-  .cat-count .k { color: var(--muted); font: 400 10px/1.4 var(--mono); letter-spacing: .2em; }
-  .cat-body { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
-  .cat-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
-  .cat-name h2 { margin: 0; font: 500 24px/1.4 var(--jp); letter-spacing: .08em; }
-  .cat-name span { color: var(--muted); font-size: 13px; letter-spacing: .1em; }
-  .cat-body ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
-  .cat-body li { display: flex; gap: 16px; align-items: baseline; }
-  .cat-body time { flex: 0 0 72px; color: var(--muted); font: 400 11px/1.4 var(--mono); }
-  .cat-body li a { font-size: 15px; line-height: 1.6; }
-  .cat-body .c-go { align-self: flex-start; }
-  @media (max-width: 720px) {
-    .cat-item { padding: 28px 0; }
-    .cat-count { flex: 0 0 100%; flex-direction: row; align-items: baseline; gap: 10px; }
-    .cat-count .n { font-size: 36px; }
-    .cat-body time { flex-basis: 64px; }
-  }
-</style>

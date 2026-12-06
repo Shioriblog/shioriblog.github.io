@@ -330,3 +330,41 @@ a.tv-card:hover .nm { text-decoration: underline; text-underline-offset: 4px; te
   .tv-grid { grid-template-columns: 1fr; gap: 32px; }
   .tv-stamp { width: 66px; height: 66px; }
 }
+
+/* ---------- 分类页：四块，左边最新一篇（窄长照片），右边再往前五篇 ---------- */
+.ct-page { max-width: 800px; }
+.s-kicker.is-mono { font-family: var(--s-mono); font-size: 11px; letter-spacing: .2em; }
+.ct-sec { margin-top: 80px; }
+.ct-head { display: flex; align-items: baseline; gap: 16px; padding-top: 12px; border-top: 1px solid #222; }
+.ct-head .no { font-family: var(--s-mono); font-size: 11px; letter-spacing: .1em; color: #666; }
+.ct-head h2 { margin: 0; font-family: var(--s-jp); font-size: 24px; font-weight: 500; letter-spacing: .1em; line-height: 1.4; }
+.ct-head .sub { font-size: 13px; letter-spacing: .14em; color: #666; white-space: nowrap; }
+.ct-head .rule { flex: 1; min-width: 20px; height: 1px; background: var(--s-line2); align-self: center; }
+.ct-head .n { font-family: var(--s-mono); font-size: 11px; letter-spacing: .16em; color: #444; white-space: nowrap; }
+.ct-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; margin-top: 32px; align-items: start; }
+.ct-latest { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; align-items: start; }
+.ct-latest .ph { margin-left: 0; }
+.ct-latest .ph img, .ct-latest .ph.is-text { aspect-ratio: 2 / 3; }
+.ct-latest .ph.is-text .vt { font-size: 14px; top: 14px; right: 14px; }
+.ct-latest-body { display: flex; flex-direction: column; min-width: 0; }
+.ct-latest .s-card-top .k { font-family: var(--s-mono); font-size: 10px; letter-spacing: .2em; color: var(--s-red); }
+.ct-latest .s-card-top .s-date { font-size: 12px; }
+body.s-page .ct-latest .t { display: block; margin-top: 2px; font-size: 17px; font-weight: 500; line-height: 1.6; color: var(--s-title); }
+.ct-latest .ex { margin: 10px 0 0; font-size: 12.5px; line-height: 1.9; color: var(--s-mute2); text-align: justify; }
+body.s-page .ct-latest .go { margin-top: 14px; font-family: var(--s-mono); font-size: 10px; letter-spacing: .14em; color: #555; }
+.ct-list ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--s-line); }
+.ct-list li { border-bottom: 1px solid var(--s-line); }
+body.s-page .ct-list li a { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 10px; padding: 12px 0; }
+.ct-list .s-date { font-size: 12px; color: #555; }
+.ct-list .s-wd { width: 16px; height: 16px; font-size: 9px; }
+.ct-list .tt { min-width: 0; font-size: 14px; line-height: 1.6; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.s-page .ct-list li a:hover .tt { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+body.s-page .ct-all { display: inline-block; margin-top: 16px; font-family: var(--s-sans); font-size: 12px; letter-spacing: .2em; }
+@media (max-width: 720px) {
+  .ct-sec { margin-top: 56px; }
+  .ct-head { flex-wrap: wrap; gap: 6px 12px; }
+  .ct-head .rule { display: none; }
+  .ct-head .n { margin-left: auto; }
+  .ct-body { grid-template-columns: 1fr; gap: 28px; }
+  .ct-latest { grid-template-columns: 120px minmax(0, 1fr); }
+}

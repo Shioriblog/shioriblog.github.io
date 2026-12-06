@@ -26,42 +26,7 @@ nav: home
       {%- assign shown = shown | plus: 1 -%}
       {%- assign wd = post.date | date: '%w' | plus: 0 -%}
       {%- assign first_category = post.categories | first -%}
-      {%- comment -%} 小图：cover: 路径 → 用这张；cover: false → 不放图；没写 → 正文第一张图。有 4:5 小图（assets/images/covers45/）就用小图 {%- endcomment -%}
-      {%- assign cover = '' -%}
-      {%- if post.cover == false -%}
-      {%- elsif post.cover -%}{%- assign cover = post.cover -%}
-      {%- else -%}
-        {%- assign img_parts = post.content | split: '<img ' -%}
-        {%- if img_parts.size > 1 -%}{%- assign src_parts = img_parts[1] | split: 'src="' -%}{%- if src_parts.size > 1 %}{% assign cover = src_parts[1] | split: '"' | first %}{% endif -%}{%- endif -%}
-      {%- endif -%}
-      {%- assign cover_src = cover -%}
-      {%- if cover contains '/assets/images/posts/' -%}
-        {%- assign thumb = cover | replace: '/assets/images/posts/', '/assets/images/covers45/' -%}
-        {%- assign thumb_file = site.static_files | where: 'path', thumb | first -%}
-        {%- if thumb_file %}{% assign cover_src = thumb %}{% endif -%}
-      {%- endif -%}
-      {%- comment -%} 摘要：front matter 写了 excerpt_text 就用它 → 开头的 diary-lede（太短的像「11月总结」不算）→ 正文第一段（太长就取第一句） {%- endcomment -%}
-      {%- assign excerpt = '' -%}
-      {%- if post.excerpt_text -%}{%- assign excerpt = post.excerpt_text -%}
-      {%- else -%}
-        {%- if post.content contains 'class="diary-lede"' -%}
-          {%- assign lede = post.content | split: 'class="diary-lede">' | last | split: '</p>' | first | strip_html | strip -%}
-          {%- if lede.size >= 8 %}{% assign excerpt = lede %}{% endif -%}
-        {%- endif -%}
-      {%- endif -%}
-      {%- if excerpt == '' -%}
-        {%- assign body = post.content | strip -%}
-        {%- if body contains 'class="diary-lede"' %}{% assign body = body | split: 'class="diary-lede">' | last | split: '</p>' | shift | join: '</p>' | strip %}{% endif -%}
-        {%- assign head8 = body | slice: 0, 11 -%}
-        {%- if head8 == '<blockquote' %}{% assign body = body | split: '</blockquote>' | shift | join: '</blockquote>' %}{% endif -%}
-        {%- assign p_parts = body | split: '<p' -%}
-        {%- for part in p_parts offset: 1 -%}
-          {%- assign ptext = part | split: '</p>' | first | split: '>' | shift | join: '>' | strip_html | strip -%}
-          {%- if ptext != '' %}{% assign excerpt = ptext %}{% break %}{% endif -%}
-        {%- endfor -%}
-        {%- if excerpt.size > 50 and excerpt contains '。' %}{% assign excerpt = excerpt | split: '。' | first | append: '。' %}{% endif -%}
-        {%- if excerpt.size > 60 %}{% assign excerpt = excerpt | truncate: 60, '…' %}{% endif -%}
-      {%- endif -%}
+      {%- include s-card-data.html post=post -%}
       {%- capture minutes %}{% include s-minutes.html content=post.content %}{% endcapture -%}
       {%- assign tag_label = '' -%}{%- for tg in post.tags -%}{%- unless tg == 'featured' %}{% assign tag_label = tg %}{% break %}{% endunless -%}{%- endfor -%}
     <article class="s-card">
