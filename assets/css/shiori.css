@@ -408,7 +408,7 @@ body.s-page .ar-entry:hover .t { text-decoration: underline; text-underline-offs
 .tj-route[hidden] { display: none; }
 .tj-track { position: relative; display: flex; overflow-x: auto; scrollbar-width: none; padding: 12px 0 10px; }
 .tj-track::-webkit-scrollbar { display: none; }
-.tj-stop { position: relative; flex: 1 0 84px; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 84px; }
+.tj-stop { position: relative; flex: 1 0 108px; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 108px; padding: 0 4px; box-sizing: border-box; }
 .tj-stop::before { content: ""; position: absolute; top: 25px; left: 0; right: 0; height: 1px; background: #222; }
 .tj-stop:first-child::before { left: 50%; }
 .tj-stop:last-child::before { right: 50%; }
@@ -437,14 +437,14 @@ body.s-page .tj-stop:hover b { color: var(--s-red); }
 .tj-body { margin-top: 26px; text-align: justify; }
 .tj-body h4, .tj-body h5, .tj-intro h4 { margin: 2em 0 .8em; font-size: 16px; font-weight: 500; letter-spacing: .1em; color: var(--s-title); }
 .tj-body h4::before, .tj-body h5::before { content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 10px 3px 0; border-radius: 50%; background: var(--s-red); }
-.tj-ph { display: grid; gap: 8px; margin: 1.8em 0; }
+.tj-ph { display: grid; gap: 8px; margin: 1.8em 0; align-items: start; }
 .tj-ph figure { margin: 0; min-width: 0; }
-.tj-ph img { display: block; width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
+.tj-ph img { display: block; width: 100%; height: auto; object-fit: cover; cursor: zoom-in; }
 .tj-ph.is-one img { height: auto; max-height: 760px; object-fit: contain; width: auto; max-width: 100%; }
 .tj-ph.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.tj-ph.is-two figure { aspect-ratio: 4 / 5; }
+.tj-ph.is-two img { aspect-ratio: 4 / 5; }
 .tj-ph.is-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.tj-ph.is-four figure, .tj-ph.is-many figure { aspect-ratio: 1 / 1; }
+.tj-ph.is-four img, .tj-ph.is-many img { aspect-ratio: 1 / 1; }
 .tj-ph.is-many { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .tj-cap { margin: -1.2em 0 1.8em !important; font-size: 12px !important; line-height: 1.7 !important; letter-spacing: .06em; color: #888; }
 .tj-end { position: absolute; left: 12px; bottom: 0; width: 9px; height: 9px; box-sizing: border-box; border-radius: 50%; border: 1px solid #222; background: #fff; }

@@ -199,8 +199,11 @@
       const out = []
       nodes.forEach((n) => {
         if (imgOnly(n)) {
+          // 相册、photo-row 自己是一组；只有一张一张单独放的图（Markdown 的图）连着的才合成一组
+          const box = n.matches('.photo-row, .wp-block-gallery, .wp-block-jetpack-tiled-gallery, .gallery')
           const last = out[out.length - 1]
-          if (last && last.kind === 'photos') last.nodes.push(n)
+          if (!box && last && last.kind === 'photos' && !last.box) last.nodes.push(n)
+          else if (box) out.push({ kind: 'photos', nodes: [n], box: true })
           else out.push({ kind: 'photos', nodes: [n] })
         } else out.push({ kind: 'text', node: n })
       })
@@ -274,7 +277,7 @@
       bar.hidden = false
       let cur = -1
       const mark = () => {
-        const y = bar.getBoundingClientRect().bottom + 24
+        const y = bar.getBoundingClientRect().bottom + 140
         let k = 0
         sections.forEach(({ sec }, i) => { if (sec.getBoundingClientRect().top <= y) k = i })
         if (k === cur) return
