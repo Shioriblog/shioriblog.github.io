@@ -271,11 +271,15 @@
           const to = rest.match(/^[-–—~]?\s*(\d{1,2})月(\d{1,2})日?\s*/)
           if (to) { label.push(['r', `— ${pad(+to[1])}.${pad(+to[2])}`]); rest = rest.slice(to[0].length) }
           rest = rest.replace(/^[-–@\s]+/, '').trim()
+          // 「京都 ~抹茶啤酒~」：地方写在左边，~ ~ 里的小标题留在正文
+          const sub = rest.match(/^(.*?)\s*[~～]\s*(.+?)\s*[~～]$/)
+          if (sub) { info.sub = sub[2]; rest = sub[1].trim() }
           info.rest = rest
           if (rest) label.push(['p', rest])
         }
         const { body } = daySection(heading, label, (n) => n.tagName === 'H3' || n.tagName === 'H2' || (n.tagName === 'HR' && n.nextElementSibling && n.nextElementSibling.tagName === 'H3'))
         if (!info) body.prepend(el('p', 'c-day-title', text))
+        else if (info.sub) body.prepend(el('p', 'c-day-title', info.sub))
         if (info) legs.push({ ...info, place: info.rest })
       })
       content.querySelectorAll(':scope > hr').forEach((hr) => { if (hr.previousElementSibling && hr.previousElementSibling.classList.contains('c-day')) hr.remove() })
