@@ -58,12 +58,12 @@
       <div class="s-wrap{% if page.nav == 'home' %} is-home{% endif %}">
         {% unless page.nav == 'home' %}{% include s-head.html %}{% endunless %}
         {{ content }}
-        {% include s-foot.html %}
+        {% if page.nav == 'home' %}{% include s-foot.html home=true %}{% else %}{% include s-foot.html %}{% endif %}
       </div>
     {% else %}
       <div class="s-wrap s-wrap-top">{% include s-head.html %}</div>
       {{ content }}
-      <div class="s-wrap s-wrap-bot">{% include s-foot.html %}</div>
+      <div class="s-wrap s-wrap-bot">{% if page.nav == 'home' %}{% include s-foot.html home=true %}{% else %}{% include s-foot.html %}{% endif %}</div>
     {% endif %}
 
     <button class="back-to-top" id="back-to-top" type="button" aria-label="返回页面顶部" title="返回顶部">
