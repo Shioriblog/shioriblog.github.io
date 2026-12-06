@@ -8,7 +8,7 @@ url: https://shioriblog.org
 baseurl: ""
 
 permalink: /:year/:month/:day/:title/
-paginate: 10
+paginate: 6
 paginate_path: /page/:num/
 
 plugins:

@@ -1,0 +1,4 @@
+{%- comment -%} 阅读时间（分钟）：去掉空格和标点后的字数 ÷ 400。主页卡片和文章页共用，用法：include s-minutes.html content=post.content {%- endcomment -%}
+{%- assign s_plain = include.content | strip_html | strip_newlines | remove: ' ' | remove: '　' | remove: '，' | remove: '。' | remove: '、' | remove: '！' | remove: '？' | remove: '：' | remove: '；' | remove: '「' | remove: '」' | remove: '『' | remove: '』' | remove: '（' | remove: '）' | remove: '“' | remove: '”' | remove: '…' | remove: '—' | remove: '《' | remove: '》' | remove: '·' | remove: ',' | remove: '.' | remove: '!' | remove: '?' | remove: ':' | remove: '(' | remove: ')' -%}
+{%- assign s_min = s_plain.size | divided_by: 400.0 | ceil -%}{%- if s_min < 1 %}{% assign s_min = 1 %}{% endif -%}
+{{- s_min -}}

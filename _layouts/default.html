@@ -8,13 +8,15 @@
     {% if robots_meta %}<meta name="robots" content="{{ robots_meta }}">{% endif %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500&family=Noto+Serif+JP:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=IBM+Plex+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600&family=Noto+Serif+JP:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=IBM+Plex+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="{{ '/assets/images/shiori-icon.png' | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
     <link rel="stylesheet" href="{{ '/assets/css/fonts.css' | relative_url }}?v={{ site.time | date: '%s' }}">
     {% if page.layout == 'post' %}<link rel="stylesheet" href="{{ '/assets/css/likes.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% endif %}
     {% comment %} 目录风格（2026.12 改版）：放在最后，盖过上面几个样式表 {% endcomment %}
     <link rel="stylesheet" href="{{ '/assets/css/catalog.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+    {% comment %} 2026.12 新版：页头、页脚、主页、文章页。放在最后 {% endcomment %}
+    <link rel="stylesheet" href="{{ '/assets/css/shiori.css' | relative_url }}?v={{ site.time | date: '%s' }}">
     <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/newsletter.xml' | relative_url }}">
     {% seo %}
 
@@ -47,14 +49,22 @@
       } catch (_) {}
     </script>
   </head>
-  {% assign body_classes = '' %}
+  {% assign body_classes = 's-page' %}
   {% if page.nav == 'home' %}{% assign body_classes = body_classes | append: ' home-page' %}{% endif %}
   {% if page.layout == 'post' %}{% assign body_classes = body_classes | append: ' post-page' %}{% endif %}
   <body{% unless body_classes == '' %} class="{{ body_classes | strip }}"{% endunless %}>
-    {% comment %} 首页自己有左边栏（网站名、导航）和页脚，这里不再放 {% endcomment %}
-    {% unless page.nav == 'home' %}{% include header.html %}{% endunless %}
-    {{ content }}
-    {% unless page.nav == 'home' %}{% include footer.html %}{% endunless %}
+    {% comment %} 主页和文章页：整页都在 s-wrap 里（主页自己放大刊名）；其他页面：页头、正文、页脚分开放，正文保持原来的版式 {% endcomment %}
+    {% if page.nav == 'home' or page.layout == 'post' %}
+      <div class="s-wrap{% if page.nav == 'home' %} is-home{% endif %}">
+        {% unless page.nav == 'home' %}{% include s-head.html %}{% endunless %}
+        {{ content }}
+        {% include s-foot.html %}
+      </div>
+    {% else %}
+      <div class="s-wrap s-wrap-top">{% include s-head.html %}</div>
+      {{ content }}
+      <div class="s-wrap s-wrap-bot">{% include s-foot.html %}</div>
+    {% endif %}
 
     <button class="back-to-top" id="back-to-top" type="button" aria-label="返回页面顶部" title="返回顶部">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -84,7 +94,7 @@
     {% if page.layout == 'post' %}
       <script>
         (() => {
-          const content = document.querySelector('.article-content')
+          const content = document.querySelector('.article-content, .s-prose')
           if (!content) return
 
           const kana = /[\u3040-\u30ff]/g

@@ -1,0 +1,240 @@
+{% comment %} 旧版（2026.12 目录风格）文章页。新版上线后游记还用这一版，之后再改。 {% endcomment %}
+{% comment %}
+  文章页四种样子（2026.12 目录风格）：
+  - 游记：分类 食べたり、歩いたり → 信息表里多 TRIP（日期和天数）、ROUTE（每天在哪）
+  - 对话：正文里有 conversation-page → 每个日期一块，S / A 两个小方块，标题那句话下面画线
+  - 日记：正文里有 diary-entry-date → 标题下面一个小月历，每天一块，没写的日子写成 · · · 11.15 — 11.16 · · ·
+  - 普通文章：开头的 diary-lede 变成标题下面的小字，题辞变成 EPIGRAPH 一行
+  左边 120px 是小标签（DATE、FIG. 01、日期），右边是正文。正文本身不改，只在浏览器里重新排（_includes/post-catalog.html）。
+{% endcomment %}
+{% if page.categories contains '食べたり、歩いたり' %}{% assign post_type = 'travel' %}{% elsif content contains 'class="conversation-page"' %}{% assign post_type = 'dialogue' %}{% elsif content contains 'class="diary-entry-date"' %}{% assign post_type = 'diary' %}{% else %}{% assign post_type = 'essay' %}{% endif %}
+{% assign primary_category = page.categories | first %}
+{% capture cat_url %}{% include cat-url.html cat=primary_category %}{% endcapture %}{% assign cat_url = cat_url | strip %}
+<main class="c-article article-shell post-type-{{ post_type }}" id="content">
+  <article>
+    <header class="c-head">
+      <div class="c-lab">{% if primary_category %}<a class="c-vert" href="{{ cat_url | relative_url }}" lang="ja">{% if primary_category == 'zine' %}ZINE{% else %}{{ primary_category }}{% endif %}</a>{% endif %}</div>
+      <div class="c-body">
+        <h1>{% if post_type == 'dialogue' %}「{{ page.title }}」{% else %}{{ page.title }}{% endif %}</h1>
+        {% if post_type == 'travel' and page.travel_place %}
+          <p class="sub"><span>{{ page.travel_place }}</span>{% if page.travel_city %}<span class="en">{{ page.travel_city }}</span>{% endif %}</p>
+        {% else %}
+          <p class="sub" id="c-sub" hidden></p>
+        {% endif %}
+        {% if post_type == 'diary' %}
+          {% comment %} 上半月 / 下半月日记：标题里的（上）（下）互换，找到另一篇就在月历旁边放链接 {% endcomment %}
+          {% assign pair = nil %}{% assign pair_label = '' %}
+          {% if page.title contains '（下）' %}
+            {% assign pair_title = page.title | replace: '（下）', '（上）' %}{% assign pair = site.posts | where: 'title', pair_title | first %}{% assign pair_label = '← 上半月' %}
+          {% elsif page.title contains '（上）' %}
+            {% assign pair_title = page.title | replace: '（上）', '（下）' %}{% assign pair = site.posts | where: 'title', pair_title | first %}{% assign pair_label = '下半月 →' %}
+          {% endif %}
+          <div class="c-cal-wrap" id="c-cal"{% if pair %} data-pair-url="{{ pair.url | relative_url }}" data-pair-label="{{ pair_label }}"{% endif %} hidden></div>
+        {% endif %}
+      </div>
+    </header>
+
+    <dl class="c-meta">
+      {% assign wd_names = '日,月,火,水,木,金,土' | split: ',' %}{% assign wd = page.date | date: '%w' | plus: 0 %}
+      <div><dt>DATE</dt><dd class="is-mono"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }} <span lang="ja">{{ wd_names[wd] }}</span></time></dd></div>
+      {% if post_type == 'travel' %}
+        {% assign trip_date = page.travel_date | default: page.date %}
+        <div id="c-trip-row" hidden><dt>TRIP</dt><dd class="is-mono" id="c-trip">{{ trip_date | date: '%m.%d' }}</dd></div>
+        <div id="c-route-row" hidden><dt>ROUTE</dt><dd class="c-route" id="c-route"></dd></div>
+      {% endif %}
+      {% assign has_visible_tags = false %}
+      {% for tag in page.tags %}{% unless tag == 'featured' %}{% assign has_visible_tags = true %}{% endunless %}{% endfor %}
+      {% if has_visible_tags %}
+        <div><dt>TAG</dt><dd>{% for tag in page.tags %}{% unless tag == 'featured' %}<a href="{{ cat_url | relative_url }}?tag={{ tag | url_encode }}" lang="ja">{{ tag }}</a>{% endunless %}{% endfor %}</dd></div>
+      {% endif %}
+      {% if post_type == 'dialogue' %}<div id="c-cast-row" hidden><dt>CAST</dt><dd class="c-cast" id="c-cast"></dd></div>{% endif %}
+      <div><dt>LENGTH</dt><dd class="is-mono" id="article-reading-text">—</dd></div>
+    </dl>
+    <div id="c-pre"></div>
+
+    {% comment %}
+      引文的写法约定（在 Markdown 里照常写即可）：
+      > 原文
+      > <br>_（译文）_        → 译文：浅灰、不斜体、单独一行
+      > <br>—— 出处           → 出处：灰色小字
+    {% endcomment %}
+    {% assign article_html = content | replace: '<img ', '<img loading="lazy" decoding="async" ' | replace: '<br /><em>（', '<em class="quote-translation">（' | replace: '<br /><em>(', '<em class="quote-translation">(' | replace: '<br />—— ', '</p><p class="quote-source">—— ' | replace: '<p>—— ', '<p class="quote-source">—— ' | replace: '<span class="conversation-speaker">S</span>', '<span class="conversation-speaker is-self">S</span>' %}
+    <div class="article-content">{{ article_html }}</div>
+
+    <div class="c-endmatter" aria-label="文章相关信息">
+      {% if page.categories contains '食べたり、歩いたり' %}
+        {% assign lyket_id = page.date | date: 'post-%Y%m%d%H%M%S' %}
+      {% elsif page.wordpress_id %}
+        {% assign lyket_id = 'post-' | append: page.wordpress_id %}
+      {% else %}
+        {% assign lyket_id = page.date | date: 'post-%Y%m%d%H%M%S' %}
+      {% endif %}
+      <div class="c-row">
+        <div class="c-lab" aria-hidden="true"></div>
+        <div class="c-body">
+          <div class="article-like" aria-label="喜欢这篇文章">
+            <div
+              data-lyket-type="like"
+              data-lyket-namespace="shioriblog-posts"
+              data-lyket-id="{{ lyket_id }}"
+              data-lyket-template="twitter"
+              data-lyket-color-primary="#55634A"
+              data-lyket-color-text="#666666"
+              data-lyket-color-icon="#55634A"
+              data-lyket-color-highlight="#dfe3d9"
+              data-lyket-font-family="'Noto Sans SC', system-ui, sans-serif"
+            ></div>
+          </div>
+          <p class="article-copyright">© Shiori 栞 · All rights reserved · 给这个博客一点反馈 → <a href="https://docs.google.com/forms/d/e/1FAIpQLSfvrh7kUD01h4HPE1ecbRLPFcDISm2tCY-r0zif0h6fe-2COA/viewform" target="_blank" rel="noopener noreferrer">填写问卷</a></p>
+        </div>
+      </div>
+    </div>
+
+    <nav class="c-prevnext" aria-label="上一篇和下一篇">
+      {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><span class="k">← PREV · {{ page.previous.date | date: '%Y.%m.%d' }}</span><span class="t">{{ page.previous.title }}</span></a>{% else %}<div><span class="k">← PREV</span><span class="none">已是最早一篇</span></div>{% endif %}
+      {% if page.next %}<a href="{{ page.next.url | relative_url }}"><span class="k">NEXT · {{ page.next.date | date: '%Y.%m.%d' }} →</span><span class="t">{{ page.next.title }}</span></a>{% else %}<div><span class="k">NEXT →</span><span class="none">已是最新一篇</span></div>{% endif %}
+    </nav>
+  </article>
+
+  {% include comments.html %}
+
+  <div class="image-lightbox" id="image-lightbox" role="dialog" aria-modal="true" aria-label="查看原图" hidden>
+    <button class="image-lightbox-close" id="image-lightbox-close" type="button" aria-label="关闭原图">×</button>
+    <img id="image-lightbox-image" src="" alt="">
+  </div>
+
+
+  <script>
+    (() => {
+      const content = document.querySelector('.article-content')
+      const output = document.getElementById('article-reading-text')
+      if (!content || !output) return
+
+      const text = content.innerText.replace(/\s+/g, ' ').trim()
+      const cjkPattern = /[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF\u3040-\u30FF\uAC00-\uD7AF]/g
+      const cjkChars = text.match(cjkPattern) || []
+      const nonCjkText = text.replace(cjkPattern, ' ')
+      const latinWords = nonCjkText.match(/[A-Za-z0-9]+(?:['’\-][A-Za-z0-9]+)*/g) || []
+      const count = cjkChars.length + latinWords.length
+      const minutes = Math.max(1, Math.ceil(count / 400))
+      const displayCount = count >= 1000
+        ? `${(count / 1000).toFixed(2).replace(/\.?0+$/, '')}K`
+        : String(count)
+
+      output.textContent = `${displayCount} 字 · ${minutes} 分钟`
+    })()
+  </script>
+
+  {% include post-catalog.html %}
+
+  <script>
+    (() => {
+      const content = document.querySelector('.article-content')
+      const lightbox = document.getElementById('image-lightbox')
+      const lightboxImage = document.getElementById('image-lightbox-image')
+      const closeButton = document.getElementById('image-lightbox-close')
+      if (!content || !lightbox || !lightboxImage || !closeButton) return
+
+      let previousFocus = null
+
+      const openLightbox = (image) => {
+        previousFocus = image
+        lightboxImage.src = image.currentSrc || image.src
+        lightboxImage.alt = image.alt || ''
+        lightbox.hidden = false
+        document.body.style.overflow = 'hidden'
+        closeButton.focus()
+      }
+
+      const closeLightbox = () => {
+        lightbox.hidden = true
+        lightboxImage.src = ''
+        document.body.style.overflow = ''
+        if (previousFocus) previousFocus.focus()
+      }
+
+      content.querySelectorAll('img').forEach((image) => {
+        image.classList.add('article-zoomable-image')
+        image.tabIndex = 0
+        image.setAttribute('role', 'button')
+        image.setAttribute('aria-label', image.alt ? `查看原图：${image.alt}` : '查看原图')
+
+        image.addEventListener('click', (event) => {
+          event.preventDefault()
+          openLightbox(image)
+        })
+
+        image.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault()
+            openLightbox(image)
+          }
+        })
+      })
+
+      closeButton.addEventListener('click', closeLightbox)
+
+      lightbox.addEventListener('click', (event) => {
+        if (event.target === lightbox) closeLightbox()
+      })
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !lightbox.hidden) closeLightbox()
+      })
+    })()
+  </script>
+
+</main>
+
+<style>
+  /* 文章页的版式在 assets/css/catalog.css；这里只留看大图和「喜欢」按钮的显示逻辑 */
+  .article-like { display: none; justify-content: center; align-items: center; }
+  .article-like:has(button),
+  .article-like:has([role="button"]) { display: flex; }
+  .article-like > div { display: inline-flex; align-items: center; }
+
+  .article-zoomable-image { cursor: zoom-in; }
+  .article-zoomable-image:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+
+  .image-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem;
+    background: rgba(18, 18, 17, .92);
+  }
+  .image-lightbox[hidden] { display: none; }
+  .image-lightbox img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 94vw;
+    max-height: 90vh;
+    object-fit: contain;
+    box-shadow: 0 10px 45px rgba(0, 0, 0, .28);
+  }
+  .image-lightbox-close {
+    position: fixed;
+    top: 1rem;
+    right: 1.2rem;
+    z-index: 201;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-family: var(--sans);
+    font-size: 2rem;
+    font-weight: 300;
+    line-height: 1;
+    cursor: pointer;
+  }
+  @media (max-width: 520px) {
+    .image-lightbox { padding: 1rem; }
+    .image-lightbox img { max-width: 96vw; max-height: 88vh; }
+  }
+</style>

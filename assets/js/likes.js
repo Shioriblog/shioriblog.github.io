@@ -1,5 +1,5 @@
 ;(() => {
-  const content = document.querySelector('.article-content')
+  const content = document.querySelector('.article-content, .s-prose')
   const lightbox = document.getElementById('image-lightbox')
   const lightboxImage = document.getElementById('image-lightbox-image')
   if (!content || !lightbox || !lightboxImage) return
@@ -127,11 +127,12 @@
   const heart = document.createElement('span')
   heart.className = 'post-like-heart'
   heart.setAttribute('aria-hidden', 'true')
-  heart.textContent = '♡'
+  const heartSvg = (filled) => `<svg width="14" height="14" viewBox="0 0 24 24" fill="${filled ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg>`
+  heart.innerHTML = heartSvg(false)
 
   const label = document.createElement('span')
   label.className = 'post-like-label'
-  label.textContent = '喜欢这篇文章'
+  label.textContent = '喜欢'
 
   const count = document.createElement('span')
   count.className = 'post-like-count'
@@ -146,7 +147,7 @@
     button.classList.toggle('is-liked', liked)
     button.setAttribute('aria-pressed', String(liked))
     button.setAttribute('aria-label', liked ? '取消喜欢这篇文章' : '喜欢这篇文章')
-    heart.textContent = liked ? '♥' : '♡'
+    heart.innerHTML = heartSvg(liked)
     // 还没有人点赞时不显示「0」
     count.textContent = likes > 0 ? String(likes) : ''
     count.hidden = likes === 0

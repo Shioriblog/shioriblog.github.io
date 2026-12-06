@@ -1,0 +1,187 @@
+{% comment %}
+  文章页（2026.12 新版）在浏览器里重新排版：正文的 Markdown 不用改。
+  - 书眉：往下滚 520px 以后出现
+  - 字数（中日韩文字一个算一字，英文一个词算一字）；阅读时间和主页卡片一样，在 _includes/s-minutes.html 里算
+  - 开头的 diary-lede → 标题下面「」里的一句；题辞（diary-epigraph）→ 日记：月历旁边竖排；普通文章：居中
+  - 日记：h3.diary-entry-date → 十一月十四日 + 星期（周末画圈），照片右下角印日期；上面的月历点日期跳到那一天
+  - 普通文章：第一段首字下沉，图片说明前面加 FIG. 01
+  - 点图片看大图
+{% endcomment %}
+<script>
+(() => {
+  const prose = document.getElementById('s-prose')
+  if (!prose) return
+  const type = prose.dataset.type
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n }
+  const WD = ['日', '月', '火', '水', '木', '金', '土']
+  const KN = ['〇', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十']
+  const kanji = (n) => { if (n <= 10) return KN[n]; const t = Math.floor(n / 10), o = n % 10; return (t > 1 ? KN[t] : '') + '十' + (o ? KN[o] : '') }
+  const wdBadge = (w) => { const s = el('span', 's-wd' + (w === '土' || w === '日' ? ' is-weekend' : ''), w); s.lang = 'ja'; return s }
+
+  // 书眉
+  const run = document.getElementById('s-runhead')
+  if (run) {
+    const onScroll = () => run.classList.toggle('is-on', (window.scrollY || 0) > 520)
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll()
+  }
+
+  // 英文的引文用斜体（Cormorant Garamond）
+  prose.querySelectorAll('blockquote').forEach((q) => {
+    const t = q.textContent || ''
+    const latin = (t.match(/[A-Za-z]/g) || []).length
+    const cjk = (t.match(/[぀-ヿ㐀-鿿]/g) || []).length
+    if (latin > 20 && latin > cjk * 3 && !q.hasAttribute('lang')) q.setAttribute('lang', 'en')
+  })
+
+  // 开头的一句话（diary-lede）
+  const ledeSrc = prose.querySelector(':scope > p.diary-lede')
+  const lede = document.getElementById('s-lede')
+  if (ledeSrc && lede) {
+    lede.append(Object.assign(el('i', null, '「'), { ariaHidden: 'true' }), document.createTextNode(ledeSrc.textContent.trim()), Object.assign(el('i', null, '」'), { ariaHidden: 'true' }))
+    lede.hidden = false
+    ledeSrc.remove()
+  }
+
+  // 题辞：正文开头（第一段文字之前）的引文
+  let epi = null
+  for (const n of Array.from(prose.children)) {
+    if (n.matches('blockquote')) { epi = n; break }
+    if (n.matches('p, h2, h3, figure, ul, ol, div')) break
+  }
+  const epiParts = () => {
+    const ps = Array.from(epi.querySelectorAll('p'))
+    let main = '', trans = '', src = ''
+    ps.forEach((p) => {
+      if (p.classList.contains('quote-source')) { src = p.textContent.replace(/^——\s*/, '').trim(); return }
+      const tr = p.querySelector('.quote-translation')
+      if (tr) { trans = tr.textContent.replace(/^[（(]|[）)]$/g, '').trim(); tr.remove() }
+      const txt = p.textContent.trim()
+      if (txt) main = main ? main + '\n' + txt : txt
+    })
+    return { main, trans, src }
+  }
+
+  // 字数、阅读时间
+  const countWords = () => {
+    const text = prose.innerText.replace(/\s+/g, ' ').trim()
+    const cjk = /[㐀-䶿一-鿿豈-﫿぀-ヿ가-힯]/g
+    const words = text.replace(cjk, ' ').match(/[A-Za-z0-9]+(?:['’\-][A-Za-z0-9]+)*/g) || []
+    return (text.match(cjk) || []).length + words.length
+  }
+
+  if (type === 'diary') {
+    const year = Number(document.getElementById('s-diary-top').dataset.year)
+    const yy = String(year).slice(2)
+    const heads = Array.from(prose.querySelectorAll(':scope > h3.diary-entry-date'))
+    const days = []
+    heads.forEach((h) => {
+      const m = h.textContent.match(/(\d+)\s*月\s*(\d+)\s*日(?:\s*[（(]\s*(.)\s*[）)])?/)
+      if (!m) return
+      const mo = Number(m[1]), d = Number(m[2])
+      const w = m[3] || WD[new Date(year, mo - 1, d).getDay()]
+      const sec = el('section', 's-day'); sec.id = 'd' + d
+      const h3 = el('h3', 's-dday')
+      const inner = el('span', 'in'); inner.lang = 'ja'; inner.setAttribute('aria-hidden', 'true')
+      inner.append(el('span', 'k', kanji(mo) + '月' + kanji(d) + '日'), wdBadge(w))
+      h3.append(inner, el('span', 's-sr', `${mo}月${d}日（${w}）`))
+      h.replaceWith(sec); sec.append(h3)
+      let n = sec.nextSibling
+      while (n && !(n.nodeType === 1 && n.matches('h3.diary-entry-date, h2'))) { const next = n.nextSibling; sec.append(n); n = next }
+      // 照片右下角印上日期，像胶片相机那样
+      sec.querySelectorAll('figure').forEach((f) => {
+        if (!f.querySelector('img') || f.querySelector('.s-stamp')) return
+        f.append(Object.assign(el('span', 's-stamp', `'${yy} ${String(mo).padStart(2, '0')} ${String(d).padStart(2, '0')}`), { ariaHidden: 'true' }))
+      })
+      days.push({ mo, d })
+    })
+
+    const top = document.getElementById('s-diary-top')
+    if (days.length) {
+      const mo = days[0].mo
+      const written = new Set(days.filter((x) => x.mo === mo).map((x) => x.d))
+      const last = new Date(year, mo, 0).getDate()
+      const first = Math.min(...written), lastWritten = Math.max(...written)
+      const end = top.dataset.half === 'first' ? lastWritten : last
+      const cal = el('div', 's-cal')
+      const head = el('div', 's-cal-head')
+      head.append(el('span', null, `${year} · ${String(mo).padStart(2, '0')}`), el('span', null, new Date(year, mo - 1, 1).toLocaleString('en', { month: 'long' }).toUpperCase()))
+      const grid = el('div', 's-cal-grid')
+      WD.forEach((w) => { const s = el('span', 'wd', w); s.lang = 'ja'; grid.append(s) })
+      const lead = new Date(year, mo - 1, 1).getDay()
+      for (let i = 0; i < lead; i++) grid.append(el('span', 'd'))
+      for (let d = 1; d <= last; d++) {
+        if (written.has(d)) {
+          const a = el('a'); a.href = '#d' + d; a.setAttribute('aria-label', `${mo}月${d}日`)
+          a.append(el('span', null, String(d)), Object.assign(el('i'), { ariaHidden: 'true' }))
+          grid.append(a)
+        } else grid.append(el('span', 'd' + (d >= first && d <= end ? ' in' : ''), String(d)))
+      }
+      const foot = el('div', 's-cal-foot')
+      if (top.dataset.pairUrl) { const a = el('a', null, top.dataset.pairLabel); a.href = top.dataset.pairUrl; foot.append(a) } else foot.append(el('span'))
+      foot.append(el('span', null, `${written.size} / ${end - first + 1} DAYS`))
+      cal.append(head, grid, foot)
+      top.append(cal)
+      // 阅读时间旁边写这篇日记的日期范围
+      const pad = (n) => String(n).padStart(2, '0')
+      top.dataset.range = `${pad(mo)}.${pad(first)} — ${pad(mo)}.${pad(lastWritten)}`
+    }
+    if (epi) {
+      const { main, trans, src } = epiParts()
+      const fig = el('figure', 's-epi')
+      const bq = el('blockquote', null, main); bq.lang = 'ja'
+      fig.append(bq)
+      if (trans) fig.append(el('p', null, trans))
+      if (src) { const c = el('figcaption', null, src); c.lang = 'ja'; fig.append(c) }
+      top.append(fig)
+      epi.remove()
+    }
+    if (!top.children.length) top.remove()
+  } else {
+    if (epi && epi.classList.contains('diary-epigraph')) {
+      const { main, trans, src } = epiParts()
+      const box = el('div', 's-epi-h')
+      main.split('\n').forEach((line) => box.append(el('p', null, line)))
+      if (trans) box.append(el('p', null, trans))
+      if (src) box.append(el('p', 'src', '—— ' + src))
+      document.getElementById('s-epi-slot').append(box)
+      epi.remove()
+    }
+    // 第一段首字下沉（序言、对话之外的第一段文字）
+    const firstP = Array.from(prose.children).find((n) => n.matches('p') && !n.classList.length && /^[㐀-鿿぀-ヿA-Za-z]/.test(n.textContent.trim()))
+    if (firstP && firstP === prose.firstElementChild) firstP.classList.add('s-dropcap')
+    // 图片说明：FIG. 01 —— 说明
+    let fig = 0
+    prose.querySelectorAll('figure > figcaption').forEach((c) => {
+      fig += 1
+      const txt = el('span'); while (c.firstChild) txt.append(c.firstChild)
+      c.append(el('span', 'fig', 'FIG. ' + String(fig).padStart(2, '0')), Object.assign(el('span', 'bar'), { ariaHidden: 'true' }), txt)
+    })
+  }
+
+  const count = countWords()
+  const len = document.getElementById('s-len')
+  const minutes = len?.dataset.min || Math.max(1, Math.ceil(count / 400))
+  const range = document.getElementById('s-diary-top')?.dataset.range
+  if (len) len.textContent = (range ? range + ' · ' : '') + `约 ${minutes} 分钟`
+  const cnt = document.getElementById('s-count')
+  if (cnt) cnt.textContent = count.toLocaleString('en') + ' 字'
+
+  // 点图片看大图
+  const lightbox = document.getElementById('image-lightbox')
+  const big = document.getElementById('image-lightbox-image')
+  const close = document.getElementById('image-lightbox-close')
+  if (!lightbox || !big || !close) return
+  let back = null
+  const open = (img) => { back = img; big.src = img.dataset.originalSrc || img.currentSrc || img.src; big.alt = img.alt || ''; lightbox.hidden = false; document.body.style.overflow = 'hidden'; close.focus() }
+  const shut = () => { lightbox.hidden = true; big.src = ''; document.body.style.overflow = ''; if (back) back.focus() }
+  prose.querySelectorAll('img').forEach((img) => {
+    img.classList.add('article-zoomable-image'); img.tabIndex = 0; img.setAttribute('role', 'button')
+    img.setAttribute('aria-label', img.alt ? `查看原图：${img.alt}` : '查看原图')
+    img.addEventListener('click', (e) => { e.preventDefault(); open(img) })
+    img.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img) } })
+  })
+  close.addEventListener('click', shut)
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) shut() })
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lightbox.hidden) shut() })
+})()
+</script>

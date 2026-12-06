@@ -1,0 +1,15 @@
+{%- comment -%} 页脚（2026.12 新版）：书末的奥付 {%- endcomment -%}
+{%- assign latest = site.posts | first -%}
+<footer class="s-colophon">
+  <div class="s-colophon-box">
+    <p class="s-colophon-name">{{ site.title }}</p>
+    <p class="s-colophon-tag">{{ site.tagline }}</p>
+    <dl>
+      <dt>初　　版</dt><dd>2022年6月</dd>
+      <dt>最近更新</dt><dd>{% if latest %}{{ latest.date | date: '%Y' }}年{{ latest.date | date: '%-m' }}月{{ latest.date | date: '%-d' }}日{% endif %}</dd>
+      <dt>著　　者</dt><dd>Shiori <span lang="ja" style="font-family:var(--s-jp)">栞</span></dd>
+      <dt>発 行 所</dt><dd class="is-mono">shioriblog.org</dd>
+    </dl>
+  </div>
+  <p class="s-colophon-links"><span>© {{ site.time | date: '%Y' }}</span><a href="{{ '/newsletter.xml' | relative_url }}">RSS</a><a href="https://ko-fi.com/shioriblog" target="_blank" rel="noopener">KO-FI</a></p>
+</footer>

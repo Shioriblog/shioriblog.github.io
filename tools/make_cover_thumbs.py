@@ -1,11 +1,12 @@
-"""为首页文章列表生成方形小图。
+"""为主页文章卡片生成 4:5 的竖长小图（2026.12 新版主页）。
 
 每篇文章的封面图：
 - front matter 写了 cover: 图片路径 → 用这张
 - 写了 cover: false → 不显示图，跳过
 - 都没写 → 用正文里的第一张图
 
-在 assets/images/covers/ 下生成同样路径、同样文件名的小图（居中裁成 320×320）。
+在 assets/images/covers45/ 下生成同样路径、同样文件名的小图（居中裁成 420×525）。
+（旧版主页用的方形小图在 assets/images/covers/，已经不再生成。）
 已经存在的小图会跳过。首页（index.html）优先使用小图；小图不存在时自动退回原图。
 
 用法：在仓库根目录运行 python3 tools/make_cover_thumbs.py
@@ -19,8 +20,8 @@ from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 POSTS_PREFIX = "/assets/images/posts/"
-COVERS_PREFIX = "/assets/images/covers/"
-SIZE = (320, 320)
+COVERS_PREFIX = "/assets/images/covers45/"
+SIZE = (420, 525)
 
 FRONT_MATTER = re.compile(r"---\n(.*?)\n---\n?(.*)", re.S)
 COVER_LINE = re.compile(r"^cover:\s*['\"]?([^'\"\n]*?)['\"]?\s*$", re.M)
