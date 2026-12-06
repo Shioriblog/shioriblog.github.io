@@ -1,19 +1,30 @@
 {%- comment -%}
-  旅行页的一行 = 一趟旅行。include.rows 是这趟旅行去的城市（已按旅行顺序排好）。
-  三字代码：_data/travel_codes.yml；没写的话用城市英文名前三个字母。
+  旅行页的一张明信片 = 一趟旅行。include.rows 是这趟旅行去的城市（已按旅行顺序排好）。
+  照片：游记的 travel_image（用 assets/images/thumbs/ 里 3:2 的小图）；没写游记的城市不放照片，只盖邮戳。
+  邮戳：年份、三字代码（_data/travel_codes.yml；没写的话用城市英文名前三个字母）、月.日。
 {%- endcomment -%}
 {%- assign rows = include.rows -%}
 {%- assign first = rows | first -%}
 {%- capture codes -%}{%- for r in rows -%}{%- assign city = r.travel_city -%}{%- assign code = site.data.travel_codes[city] -%}{%- if code == nil or code == '' -%}{%- assign code = city | slice: 0, 3 | upcase -%}{%- endif -%}{{ code }}{%- unless forloop.last %} → {% endunless -%}{%- endfor -%}{%- endcapture -%}
 {%- assign zh = rows | map: 'travel_place' | compact | join: ' · ' -%}
-<div class="travel-line">
-  <span class="code">{{ codes }}</span>
-  <span class="name"><b>{% for r in rows %}{{ r.travel_city }}{% unless forloop.last %} · {% endunless %}{% endfor %}</b>{% if zh != '' %}<span>{{ zh }}</span>{% endif %}</span>
-  <time class="date" datetime="{{ first.travel_date | date: '%Y-%m' }}">{{ first.travel_date | date: '%y.%m' }}</time>
-  {%- capture links -%}{%- for r in rows -%}{%- if r.url -%}<a href="{{ r.url | relative_url }}">游记 →</a>{%- endif -%}{%- endfor -%}{%- endcapture -%}
-  {%- if links != '' -%}
-    <span class="go">{{ links }}</span>
+{%- capture en -%}{%- for r in rows -%}{{ r.travel_city }}{%- unless forloop.last %} · {% endunless -%}{%- endfor -%}{%- endcapture -%}
+{%- assign post = nil -%}{%- for r in rows -%}{%- if r.url -%}{%- assign post = r -%}{%- break -%}{%- endif -%}{%- endfor -%}
+{%- assign img = '' -%}
+{%- if post and post.travel_image -%}
+  {%- assign img = post.travel_image -%}
+  {%- if img contains '/assets/images/posts/' -%}
+    {%- assign th = img | replace: '/assets/images/posts/', '/assets/images/thumbs/' -%}
+    {%- assign th_file = site.static_files | where: 'path', th | first -%}
+    {%- if th_file %}{% assign img = th %}{% endif -%}
+  {%- endif -%}
+{%- endif -%}
+{%- capture stamp -%}<span class="tv-stamp{% if codes.size > 4 %} is-long{% endif %}" aria-hidden="true"><span>{{ first.travel_date | date: '%Y' }}</span><b>{{ codes }}</b><span>{{ first.travel_date | date: '%m.%d' }}</span></span>{%- endcapture -%}
+{%- if post -%}<a class="tv-card" href="{{ post.url | relative_url }}">{%- else -%}<div class="tv-card is-none">{%- endif %}
+  {% if img != '' -%}
+  <span class="tv-ph"><img src="{{ img | relative_url }}" alt="" loading="lazy" decoding="async">{{ stamp }}</span>
   {%- else -%}
-    <span class="go none" aria-label="没有写游记">—</span>
+  <span class="tv-ph is-blank"><span class="zh">{% if zh != '' %}{{ zh }}{% else %}{{ en }}{% endif %}</span>{% unless post %}<span class="note">还没写游记</span>{% endunless %}{{ stamp }}</span>
   {%- endif %}
-</div>
+  <span class="tv-cap"><span><span class="nm">{% if zh != '' %}{{ zh }}{% else %}{{ en }}{% endif %}</span>{% if zh != '' %}<span class="en">{{ en }}</span>{% endif %}</span><span class="go">{% if post %}游记 →{% else %}—{% endif %}</span></span>
+  <time class="s-sr" datetime="{{ first.travel_date | date: '%Y-%m-%d' }}">{{ first.travel_date | date: '%Y.%m.%d' }}</time>
+{% if post -%}</a>{%- else -%}</div>{%- endif -%}

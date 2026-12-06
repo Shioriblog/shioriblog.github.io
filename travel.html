@@ -4,33 +4,28 @@ title: 旅行
 permalink: /travel/
 nav: travel
 ---
-<main class="c-page travel-page" id="content">
-  <div class="c-page-head">
-    <div class="c-lab"><span class="c-vert" lang="ja">食べたり、歩いたり</span></div>
-    <div class="c-body">
-      <h1>旅行</h1>
-      <p>旅行流水账。在城市里逛一逛，吃一吃。关于旅行的随笔，见 <a href="{{ '/categories/words/' | relative_url }}" lang="ja">言葉と歩く日記 →</a></p>
-    </div>
-  </div>
-
-  {% comment %}
-    写了游记的城市（食べたり、歩いたり 分类的文章）和 _data/travel_log.yml 里没写游记的城市合在一起，按旅行日期排，新的在前。
-    每一年一块：左边年份和城市数，右边一行一趟旅行：三字代码航段、城市名、年月、游记链接。
-    同一趟旅行（trip 相同）合成一行，航段按旅行顺序写（BER → PRG）；但一趟写了几篇游记的，每篇各一行。三字代码在 _data/travel_codes.yml。
-  {% endcomment %}
-  {% assign travel_rows = site.categories['食べたり、歩いたり'] | concat: site.data.travel_log | sort: 'travel_date' | reverse %}
-  {% assign travel_years = travel_rows | group_by_exp: 'row', "row.travel_date | date: '%Y'" %}
-  {% assign first_year = travel_years | last %}
-  {% assign last_year = travel_years | first %}
-
-  <dl class="c-meta">
-    <div><dt>LOG</dt><dd class="is-mono">{{ travel_rows | size }} CITIES · {{ first_year.name }} — {{ last_year.name }}</dd></div>
-  </dl>
+<main class="s-main tv-page" id="content">
+  <header class="s-art-head">
+    <p class="s-kicker" lang="ja">食べたり、歩いたり</p>
+    <h1 class="tv-title">旅行</h1>
+    {% comment %}
+      写了游记的城市（食べたり、歩いたり 分类的文章）和 _data/travel_log.yml 里没写游记的城市合在一起，按旅行日期排，新的在前。
+      每一年一块：左边年份和城市数，右边两张一排的明信片（_includes/travel-row.html）。
+      同一趟旅行（trip 相同）合成一张，三字代码按旅行顺序写（BER → PRG）；但一趟写了几篇游记的，每篇各一张。三字代码在 _data/travel_codes.yml。
+    {% endcomment %}
+    {% assign travel_rows = site.categories['食べたり、歩いたり'] | concat: site.data.travel_log | sort: 'travel_date' | reverse %}
+    {% assign travel_years = travel_rows | group_by_exp: 'row', "row.travel_date | date: '%Y'" %}
+    {% assign first_year = travel_years | last %}
+    {% assign last_year = travel_years | first %}
+    {% assign travel_posts = site.categories['食べたり、歩いたり'] | size %}
+    <p class="s-art-meta"><span class="len">{{ travel_rows | size }} CITIES · {{ first_year.name }} — {{ last_year.name }} · {{ travel_posts }} 篇游记</span></p>
+    <p class="tv-intro">旅行流水账。在城市里逛一逛，吃一吃。关于旅行的随笔，见 <a href="{{ '/categories/words/' | relative_url }}" lang="ja">言葉と歩く日記 →</a></p>
+  </header>
 
   {% for year in travel_years %}
-    <section class="tl-year" aria-label="{{ year.name }} 年">
-      <h2 class="tl-year-lab"><span class="y">{{ year.name }}</span><span class="n">{{ year.items | size }} {% if year.items.size > 1 %}CITIES{% else %}CITY{% endif %}</span></h2>
-      <div class="tl-year-body">
+    <section class="tv-year" aria-label="{{ year.name }} 年">
+      <h2><span class="y">{{ year.name }}</span><span class="n">{{ year.items | size }} {% if year.items.size > 1 %}CITIES{% else %}CITY{% endif %}</span></h2>
+      <div class="tv-grid">
         {% assign trips = year.items | group_by_exp: 'row', "row.trip | default: row.travel_date" %}
         {% for trip in trips %}
           {% assign trip_rows = trip.items | sort: 'travel_date' %}
@@ -50,31 +45,3 @@ nav: travel
     <p>游记会从这里慢慢积累。</p>
   {% endfor %}
 </main>
-
-<style>
-  .travel-page .c-meta { margin-top: 56px; }
-  .tl-year { display: flex; flex-wrap: wrap; gap: 8px var(--gap); margin-top: 56px; }
-  .travel-page .c-meta + .tl-year { margin-top: 64px; }
-  .tl-year-lab { flex: 0 0 var(--lab); margin: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-weight: 400; }
-  .tl-year-lab .y { color: var(--accent); font: 400 22px/1.3 var(--mono); }
-  .tl-year-lab .n { color: var(--muted); font: 400 10px/1.4 var(--mono); letter-spacing: .2em; }
-  .tl-year-body { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; border-top: 1px solid var(--rule); }
-  .travel-line { display: grid; grid-template-columns: 104px minmax(0, 1fr) 64px 72px; gap: 12px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .travel-line .code { font: 400 13px/1.4 var(--mono); letter-spacing: .08em; white-space: nowrap; }
-  .travel-line .name { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; }
-  .travel-line .name b { font: 400 16px/1.5 var(--latin); font-size: 17px; }
-  .travel-line .name span { color: var(--muted); font: 400 12px/1.5 var(--serif); }
-  .travel-line .date { color: var(--muted); font: 400 11px/1.4 var(--mono); }
-  .travel-line .go { text-align: right; color: var(--accent); font: 400 13px/1.4 var(--serif); }
-  .travel-line .go.none { color: var(--faint); }
-  .travel-line .go a { color: var(--accent); display: block; }
-  .travel-line .go a:hover { color: var(--ink); }
-  @media (max-width: 720px) {
-    .tl-year-lab { flex: 0 0 100%; flex-direction: row; align-items: baseline; justify-content: space-between; }
-    .travel-line { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; }
-    .travel-line .code { grid-column: 1; }
-    .travel-line .date { grid-column: 2; grid-row: 1; text-align: right; }
-    .travel-line .name { grid-column: 1; }
-    .travel-line .go { grid-column: 2; grid-row: 2; }
-  }
-</style>

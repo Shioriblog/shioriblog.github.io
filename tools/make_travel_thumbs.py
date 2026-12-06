@@ -1,7 +1,7 @@
 """为旅行页生成缩略图。
 
 读取 _posts 里每篇文章的 travel_image，在 assets/images/thumbs/ 下生成
-同样路径、同样文件名的小图（居中裁成 3:2，480×320）。已经存在的小图会跳过。
+同样路径、同样文件名的小图（居中裁成 3:2，900×600）。已经存在的小图会跳过。
 旅行页（travel.html）优先使用小图；小图不存在时自动退回原图。
 
 用法：在仓库根目录运行 python3 tools/make_travel_thumbs.py
@@ -16,7 +16,7 @@ from PIL import Image, ImageOps
 ROOT = Path(__file__).resolve().parent.parent
 POSTS_PREFIX = "/assets/images/posts/"
 THUMBS_PREFIX = "/assets/images/thumbs/"
-SIZE = (480, 320)
+SIZE = (900, 600)
 
 
 def travel_images():
