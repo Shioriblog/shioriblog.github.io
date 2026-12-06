@@ -5,13 +5,10 @@ layout: default
   文章页（2026.12 新版）。两种样子：
   - 日记：正文里有 diary-entry-date → 标题下面「」里的一句话，月历 + 竖排的题辞，每天一块（日期写成 十一月十四日 + 星期）
   - 普通文章（包括对话）：首字下沉，图片下面 FIG. 01 —— 说明
-  游记（分类 食べたり、歩いたり）暂时还用旧版（_includes/post-legacy.html）。
+  - 游记（分类 食べたり、歩いたり）：散歩帖——每天一块浅灰的 DAY 标签，照片和文字左右错开、照片叠在一起，天与天之间红色小三角连成一条路
   正文本身不改，只在浏览器里重新排（_includes/s-post-js.html）。
 {% endcomment %}
-{% if page.categories contains '食べたり、歩いたり' %}
-{% include post-legacy.html %}
-{% else %}
-{% if content contains 'class="diary-entry-date"' %}{% assign post_type = 'diary' %}{% else %}{% assign post_type = 'essay' %}{% endif %}
+{% if page.categories contains '食べたり、歩いたり' %}{% assign post_type = 'travel' %}{% elsif content contains 'class="diary-entry-date"' %}{% assign post_type = 'diary' %}{% else %}{% assign post_type = 'essay' %}{% endif %}
 {% assign wd_names = '日,月,火,水,木,金,土' | split: ',' %}{% assign wd = page.date | date: '%w' | plus: 0 %}
 {% assign primary_category = page.categories | first %}
 {% capture cat_url %}{% include cat-url.html cat=primary_category %}{% endcapture %}{% assign cat_url = cat_url | strip %}
@@ -30,10 +27,14 @@ layout: default
     <header class="s-art-head">
       <p class="s-kicker" lang="ja">{% if primary_category %}<a href="{{ cat_url | relative_url }}">{% if primary_category == 'zine' %}ZINE{% else %}{{ primary_category }}{% endif %}</a>{% endif %}{% for tag in visible_tags %}<span class="dash" aria-hidden="true"></span><a href="{{ cat_url | relative_url }}?tag={{ tag | url_encode }}">{{ tag }}</a>{% endfor %}</p>
       <h1>{{ page.title }}</h1>
+      {% if post_type == 'travel' and page.travel_city %}<p class="s-art-en">{{ page.travel_city }}</p>{% endif %}
       <p class="s-art-meta"><time class="s-date" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time><span class="s-wd{% if wd == 0 or wd == 6 %} is-weekend{% endif %}" lang="ja">{{ wd_names[wd] }}</span><span class="dot" aria-hidden="true"></span>{% capture s_minutes %}{% include s-minutes.html content=content %}{% endcapture %}<span class="len" id="s-len" data-min="{{ s_minutes | strip }}">约 {{ s_minutes | strip }} 分钟</span></p>
     </header>
 
-    {% if post_type == 'diary' %}
+    {% if post_type == 'travel' %}
+      <p class="tb-route" id="tb-route"{% unless page.travel_route %} hidden{% endunless %}>{% for r in page.travel_route %}<span>{{ r }}</span>{% endfor %}</p>
+      <div id="tb-top" data-year="{{ page.travel_date | default: page.date | date: '%Y' }}"></div>
+    {% elsif post_type == 'diary' %}
       {% comment %} 上半月 / 下半月：标题里的（上）（下）互换，找到另一篇就在月历下面放链接 {% endcomment %}
       {% assign pair = nil %}{% assign pair_label = '' %}{% assign half = '' %}
       {% if page.title contains '（下）' %}
@@ -58,7 +59,7 @@ layout: default
     {% assign article_html = content | replace: '<img ', '<img loading="lazy" decoding="async" ' | replace: '<br /><em>（', '<em class="quote-translation">（' | replace: '<br /><em>(', '<em class="quote-translation">(' | replace: '<br />—— ', '</p><p class="quote-source">—— ' | replace: '<p>—— ', '<p class="quote-source">—— ' | replace: '<span class="conversation-speaker">S</span>', '<span class="conversation-speaker is-self">S</span>' %}
     <div class="s-prose" id="s-prose" data-type="{{ post_type }}">{{ article_html }}</div>
 
-    {% if page.wordpress_id %}{% assign lyket_id = 'post-' | append: page.wordpress_id %}{% else %}{% assign lyket_id = page.date | date: 'post-%Y%m%d%H%M%S' %}{% endif %}
+    {% if post_type == 'travel' %}{% assign lyket_id = page.date | date: 'post-%Y%m%d%H%M%S' %}{% elsif page.wordpress_id %}{% assign lyket_id = 'post-' | append: page.wordpress_id %}{% else %}{% assign lyket_id = page.date | date: 'post-%Y%m%d%H%M%S' %}{% endif %}
     <div class="s-like article-like" aria-label="喜欢这篇文章"><div data-lyket-type="like" data-lyket-namespace="shioriblog-posts" data-lyket-id="{{ lyket_id }}"></div></div>
 
     <div class="s-info">
@@ -96,7 +97,6 @@ layout: default
 </main>
 
 {% include s-post-js.html %}
-{% endif %}
 
 <style>
   .article-like { display: none; justify-content: center; align-items: center; }

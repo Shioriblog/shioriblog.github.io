@@ -5,6 +5,7 @@
   - 开头的 diary-lede → 标题下面「」里的一句；题辞（diary-epigraph）→ 日记：月历旁边竖排；普通文章：居中
   - 日记：h3.diary-entry-date → 十一月十四日 + 星期（周末画圈），照片右下角印日期；上面的月历点日期跳到那一天
   - 普通文章：第一段首字下沉，图片说明前面加 FIG. 01
+  - 游记：一天一块（浅灰的 DAY 标签），照片一组一组左右错开，旁边放这组照片后面的文字；三张以上的第三张放进圆框，更多的放在下面一排小方块；照片说明（figcaption，或者写得像说明的 alt）用红色小字加箭头
   - 点图片看大图
 {% endcomment %}
 <script>
@@ -136,6 +137,186 @@
       epi.remove()
     }
     if (!top.children.length) top.remove()
+  } else if (type === 'travel') {
+    // ---------- 游记：散歩帖 ----------
+    const top = document.getElementById('tb-top')
+    const year = Number(top?.dataset.year) || new Date().getFullYear()
+    const pad = (n) => String(n).padStart(2, '0')
+    const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december']
+    const parse = (text) => {
+      let r
+      if ((r = text.match(/^(\d{1,2})月(\d{1,2})日?\s*(?:@\s*)?(.*)$/))) return { m: +r[1], d: +r[2], rest: r[3] }
+      if ((r = text.match(/^(\d{1,2})\/(\d{1,2})\/\d{4}\s*(.*)$/))) return { m: +r[1], d: +r[2], rest: r[3] }
+      if ((r = text.match(/^([A-Za-z]{3,})\.?\s+(\d{1,2}),?\s*\d{4}\s*(.*)$/))) {
+        const mi = MONTHS.findIndex((name) => name.startsWith(r[1].toLowerCase()))
+        if (mi >= 0) return { m: mi + 1, d: +r[2], rest: r[3] }
+      }
+      if ((r = text.match(/^Day\s*\d+\s*[-–]\s*(\d{1,2})\/(\d{1,2})\s*(.*)$/i))) return { m: +r[1], d: +r[2], rest: r[3] }
+      if ((r = text.match(/^Day\s*\d+\s+(\d{1,2})月(\d{1,2})日\s*(.*)$/i))) return { m: +r[1], d: +r[2], rest: r[3] }
+      return null
+    }
+    // 一个元素是不是只有图（相册、photo-row、只放了图的段落或 figure）
+    const imgOnly = (n) => {
+      if (n.nodeType !== 1) return false
+      if (n.matches('.photo-row, .wp-block-gallery, .wp-block-jetpack-tiled-gallery, .gallery')) return !!n.querySelector('img')
+      if (n.matches('figure, p, div')) return !!n.querySelector('img') && !n.textContent.replace(/\s+/g, '').length && !n.querySelector('.book-card')
+      if (n.matches('img')) return true
+      return false
+    }
+    const goodAlt = (t) => t && t.length <= 30 && !/\.(jpe?g|png|webp|heic)$|^img[_-]?\d|^\d+$|^image/i.test(t)
+    const toPhotos = (nodes) => {
+      const out = []
+      nodes.forEach((n) => {
+        const imgs = n.matches('img') ? [n] : Array.from(n.querySelectorAll('img'))
+        imgs.forEach((img) => {
+          const fig = img.closest('figure')
+          const cap = fig && n.contains(fig) ? (fig.querySelector('figcaption')?.textContent || '').trim() : ''
+          const alt = (img.getAttribute('alt') || '').trim()
+          ;['style', 'width', 'height', 'class', 'sizes', 'srcset'].forEach((a) => img.removeAttribute(a))
+          out.push({ img, note: cap || (goodAlt(alt) ? alt : '') })
+        })
+      })
+      return out
+    }
+    // 把正文切成一天一天：h3（或 h2）是一天的开头；开头之前的是前言
+    const kids = Array.from(prose.childNodes).filter((n) => n.nodeType === 1 || (n.textContent || '').trim())
+    const intro = []
+    const days = []
+    let cur = null
+    kids.forEach((n) => {
+      if (n.nodeType === 1 && /^H[23]$/.test(n.tagName) && !n.closest('.post-preface')) {
+        const text = n.textContent.replace(/\s+/g, ' ').trim()
+        cur = { text, info: parse(text), nodes: [] }
+        days.push(cur)
+        n.remove()
+        return
+      }
+      if (n.nodeType === 1 && n.tagName === 'HR') { n.remove(); return }
+      ;(cur ? cur.nodes : intro).push(n)
+    })
+    // 一天里：连着的图合成一组；文字一段一段
+    const items = (nodes) => {
+      const out = []
+      nodes.forEach((n) => {
+        if (imgOnly(n)) {
+          const last = out[out.length - 1]
+          if (last && last.kind === 'photos') last.nodes.push(n)
+          else out.push({ kind: 'photos', nodes: [n] })
+        } else out.push({ kind: 'text', node: n })
+      })
+      out.forEach((it) => { if (it.kind === 'photos') { it.photos = toPhotos(it.nodes); it.nodes.forEach((n) => n.remove()) } })
+      return out
+    }
+    const trail = (dir) => {
+      const t = el('div', 'tb-trail ' + (dir ? 'is-rtl' : 'is-ltr'))
+      t.setAttribute('aria-hidden', 'true')
+      for (let i = 0; i < 3; i++) t.append(el('i'))
+      return t
+    }
+    const fig = (p, cls) => {
+      const f = el('figure', cls)
+      f.append(p.img)
+      return f
+    }
+    const noteEl = (text, flip) => {
+      const n = el('p', 'tb-note' + (flip ? ' is-flip' : ''))
+      n.innerHTML = '<svg width="54" height="24" viewBox="0 0 54 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><path d="M2 22 C 16 4, 34 2, 52 10"/><path d="M44 4 L52 10 L43 14"/></svg>'
+      n.append(el('span', null, text))
+      return n
+    }
+    // 照片那一边：1 张 / 2 张叠在一起 / 3 张（第三张放进圆框）/ 更多的放在下面一排小方块
+    const photoSide = (photos, flip) => {
+      const box = el('div', 'tb-photos gallery n' + Math.min(photos.length, 3))
+      const main = photos.slice(0, 3)
+      main.forEach((p, i) => box.append(fig(p, 'p' + (i + 1) + (photos.length >= 3 && i === 2 ? ' is-round' : ''))))
+      const noted = photos.find((p) => p.note)
+      const more = photos.slice(3)
+      const wrap = el('div', 'tb-side')
+      wrap.append(box)
+      if (noted) wrap.append(noteEl(noted.note, flip))
+      if (more.length) {
+        const strip = el('div', 'tb-strip gallery')
+        more.forEach((p) => strip.append(fig(p)))
+        return { wrap, strip }
+      }
+      return { wrap, strip: null }
+    }
+    const legs = []
+    let side = 0
+    const buildDay = (day, i) => {
+      const sec = el('section', 'tb-day')
+      if (day) {
+        const info = day.info
+        let place = info ? (info.rest || '').trim() : day.text
+        let sub = ''
+        if (info) {
+          const to = place.match(/^[-–—~]?\s*(\d{1,2})月(\d{1,2})日?\s*/)
+          if (to) place = place.slice(to[0].length)
+          place = place.replace(/^[-–@\s]+/, '').trim()
+          const s = place.match(/^(.*?)\s*[~～]\s*(.+?)\s*[~～]$/)
+          if (s) { sub = s[2]; place = s[1].trim() }
+          legs.push({ m: info.m, d: info.d, place })
+        }
+        sec.id = 'day' + (i + 1)
+        const blob = el('h2', 'tb-blob' + (i % 2 ? ' is-right' : ''))
+        const k = el('span', 'k', 'DAY ' + (i + 1))
+        if (info) k.append(el('small', null, `${pad(info.m)}.${pad(info.d)}`))
+        blob.append(k)
+        if (place) blob.append(el('span', 'pl', place))
+        sec.append(blob)
+        if (sub) sec.append(el('p', 'tb-sub' + (i % 2 ? ' is-right' : ''), sub))
+      }
+      const list = items(day ? day.nodes : [])
+      let lead = el('div', 'tb-lead' + (side % 2 ? ' is-right' : ''))
+      let k = 0
+      while (k < list.length && list[k].kind === 'text') { lead.append(list[k].node); k++ }
+      if (lead.childNodes.length) sec.append(lead)
+      let first = true
+      while (k < list.length) {
+        const grp = list[k]; k++
+        const text = el('div', 'tb-text')
+        while (k < list.length && list[k].kind === 'text') { text.append(list[k].node); k++ }
+        const flip = side % 2 === 1
+        if (!first || lead.childNodes.length) sec.append(trail(flip))
+        first = false
+        const row = el('div', 'tb-row' + (flip ? ' is-flip' : '') + (text.childNodes.length ? '' : ' no-text'))
+        const { wrap, strip } = photoSide(grp.photos, flip)
+        row.append(wrap)
+        if (text.childNodes.length) row.append(text)
+        sec.append(row)
+        if (strip) sec.append(strip)
+        side++
+      }
+      return sec
+    }
+    const frag = document.createDocumentFragment()
+    // 前言：开头的说明和第一段
+    if (intro.length) {
+      const lead = el('div', 'tb-intro')
+      const list = items(intro)
+      list.forEach((it) => {
+        if (it.kind === 'text') lead.append(it.node)
+        else { const { wrap, strip } = photoSide(it.photos, false); const r = el('div', 'tb-row no-text'); r.append(wrap); lead.append(r); if (strip) lead.append(strip) }
+      })
+      frag.append(lead)
+    }
+    if (days.length) days.forEach((d, i) => { if (i > 0) frag.append(trail(i % 2 === 0)); frag.append(buildDay(d, i)) })
+    prose.replaceChildren(frag)
+    prose.classList.add('is-travel')
+    // 路线：front matter 没写 travel_route 的话，用每天的地方
+    const route = document.getElementById('tb-route')
+    if (route && route.hidden && legs.some((l) => l.place)) {
+      const seen = []
+      legs.forEach((l) => { const p = l.place.split(/[,，]/)[0].trim(); if (p && seen[seen.length - 1] !== p) seen.push(p) })
+      if (seen.length > 1) { seen.forEach((p) => route.append(el('span', null, p))); route.hidden = false }
+    }
+    if (legs.length) {
+      const dates = legs.map((l) => new Date(year, l.m - 1, l.d))
+      const start = new Date(Math.min(...dates)), end = new Date(Math.max(...dates))
+      const n = Math.round((end - start) / 86400000) + 1
+      const f = (d) => `${pad(d.getMonth() + 1)}.${pad(d.getDate())}`
+      if (n > 0 && n < 60 && top) top.dataset.range = n > 1 ? `${f(start)} — ${f(end)} · ${n} DAYS` : `${f(start)} · 1 DAY`
+    }
   } else {
     if (epi && epi.classList.contains('diary-epigraph')) {
       const { main, trans, src } = epiParts()
@@ -161,7 +342,7 @@
   const count = countWords()
   const len = document.getElementById('s-len')
   const minutes = len?.dataset.min || Math.max(1, Math.ceil(count / 400))
-  const range = document.getElementById('s-diary-top')?.dataset.range
+  const range = (document.getElementById('s-diary-top') || document.getElementById('tb-top'))?.dataset.range
   if (len) len.textContent = (range ? range + ' · ' : '') + `约 ${minutes} 分钟`
   const cnt = document.getElementById('s-count')
   if (cnt) cnt.textContent = count.toLocaleString('en') + ' 字'
