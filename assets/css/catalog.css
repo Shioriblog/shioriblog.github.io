@@ -286,6 +286,8 @@ a:hover { color: var(--accent); }
 .c-day > .c-day-lab .n { color: var(--accent); font: 400 22px/1.3 var(--mono); }
 .c-day > .c-day-lab .s { color: var(--muted); font: 400 12px/1.6 var(--serif); letter-spacing: .2em; }
 .c-day > .c-day-lab .k { color: var(--muted); font: 400 11px/1.6 var(--mono); letter-spacing: .2em; }
+.c-day > .c-day-lab .r { color: var(--accent); font: 400 13px/1.4 var(--mono); }
+.c-day > .c-day-lab .p { margin-top: 4px; color: var(--ink, #222); font: 400 13px/1.6 var(--serif); letter-spacing: .06em; text-align: right; }
 .c-day > .c-day-body { flex: 1 1 480px; min-width: 0; }
 .c-day > .c-day-body > * { margin-left: 0 !important; }
 .c-day > .c-day-body > :last-child { margin-bottom: 0; }
@@ -407,6 +409,7 @@ a:hover { color: var(--accent); }
   .c-day > .c-day-lab { flex: 0 0 100%; flex-direction: row; align-items: baseline; gap: 12px; }
   .c-day > .c-day-lab .n { font-size: 20px; }
   .c-day > .c-day-lab .k { order: -1; }
+  .c-day > .c-day-lab .p { margin-top: 0; text-align: left; }
   .c-lede, .c-epi { margin-top: 32px; }
   .c-lede .c-lab, .c-epi .c-lab { padding-top: 0; }
   .comments > h2 { flex: 0 0 100%; text-align: left; }

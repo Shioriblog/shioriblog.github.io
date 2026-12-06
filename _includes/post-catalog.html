@@ -264,10 +264,19 @@
         const text = heading.textContent.replace(/\s+/g, ' ').trim()
         const info = parse(text)
         const label = [['k', `DAY ${pad(i + 1)}`]]
-        if (info) label.push(['n', `${pad(info.m)}.${pad(info.d)}`])
+        // 日期只留左边；标题里写了地方（去了别的城市）就写在日期下面
+        if (info) {
+          let rest = (info.rest || '').trim()
+          label.push(['n', `${pad(info.m)}.${pad(info.d)}`])
+          const to = rest.match(/^[-–—~]?\s*(\d{1,2})月(\d{1,2})日?\s*/)
+          if (to) { label.push(['r', `— ${pad(+to[1])}.${pad(+to[2])}`]); rest = rest.slice(to[0].length) }
+          rest = rest.replace(/^[-–@\s]+/, '').trim()
+          info.rest = rest
+          if (rest) label.push(['p', rest])
+        }
         const { body } = daySection(heading, label, (n) => n.tagName === 'H3' || (n.tagName === 'HR' && n.nextElementSibling && n.nextElementSibling.tagName === 'H3'))
-        body.prepend(el('p', 'c-day-title', text))
-        if (info) legs.push({ ...info, place: (info.rest || '').trim() })
+        if (!info) body.prepend(el('p', 'c-day-title', text))
+        if (info) legs.push({ ...info, place: info.rest })
       })
       content.querySelectorAll(':scope > hr').forEach((hr) => { if (hr.previousElementSibling && hr.previousElementSibling.classList.contains('c-day')) hr.remove() })
       if (legs.length) {
