@@ -1,6 +1,6 @@
 # 旅行页上「去过但没写游记」的城市（写了游记的城市会自动出现，不用写在这里）。
 # travel_date 一定要加引号；同一年里按日期排，日期越晚越靠上。
 # 和某篇游记是同一趟旅行的，写上和那篇一样的 trip，就会排在那篇后面。
-- { travel_date: '2025-07-31', travel_city: Macau, trip: 2025-港澳 }
+- { travel_date: '2025-07-31', travel_city: Macau, travel_place: 澳门 }  # 澳门游记写好后删掉这一行
 - { travel_date: '2025-07-01', travel_city: Chicago }
 - { travel_date: '2025-03-01', travel_city: Columbus }
