@@ -34,6 +34,7 @@ layout: default
     {% if post_type == 'travel' %}
       <p class="tb-route" id="tb-route"{% unless page.travel_route %} hidden{% endunless %}>{% for r in page.travel_route %}<span>{{ r }}</span>{% endfor %}</p>
       <div id="tb-top" data-year="{{ page.travel_date | default: page.date | date: '%Y' }}"></div>
+      <span class="s-mark" aria-hidden="true"></span>
     {% elsif post_type == 'diary' %}
       {% comment %} 上半月 / 下半月：标题里的（上）（下）互换，找到另一篇就在月历下面放链接 {% endcomment %}
       {% assign pair = nil %}{% assign pair_label = '' %}{% assign half = '' %}
