@@ -16,7 +16,7 @@ nav: archive
   {% comment %}
     上面一排年份（右上角小字是篇数，点了跳到那一年）。
     每一年：左边年份、篇数和 12 个小圆点（有文章的月份是黑点，点了跳到那个月）；右边按月份排，一行一篇：日期、星期、标题、分类。
-    最新的一年全部展开，更早的年份先显示 5 篇，点「展开」看全部。
+    最新的一年全部展开，更早的年份超过 8 篇的，先显示 5 篇，点「展开」看全部。
   {% endcomment %}
   {% assign month_cn = '一月,二月,三月,四月,五月,六月,七月,八月,九月,十月,十一月,十二月' | split: ',' %}
   {% assign wd_names = '日,月,火,水,木,金,土' | split: ',' %}
@@ -45,12 +45,12 @@ nav: archive
             {% for post in month.items %}
               {% assign first_category = post.categories | first %}
               {% assign wd = post.date | date: '%w' | plus: 0 %}
-              <a class="ar-entry" href="{{ post.url | relative_url }}"{% if shown >= 5 %} data-more{% endif %}><time class="s-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m.%d' }}</time><span class="s-wd{% if wd == 0 or wd == 6 %} is-weekend{% endif %}" lang="ja">{{ wd_names[wd] }}</span><span class="t">{{ post.title }}</span><span class="c" lang="ja">{% if first_category == 'zine' %}ZINE{% else %}{{ first_category }}{% endif %}</span></a>
+              <a class="ar-entry" href="{{ post.url | relative_url }}"{% if shown >= 5 and year.items.size > 8 %} data-more{% endif %}><time class="s-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m.%d' }}</time><span class="s-wd{% if wd == 0 or wd == 6 %} is-weekend{% endif %}" lang="ja">{{ wd_names[wd] }}</span><span class="t">{{ post.title }}</span><span class="c" lang="ja">{% if first_category == 'zine' %}ZINE{% else %}{{ first_category }}{% endif %}</span></a>
               {% assign shown = shown | plus: 1 %}
             {% endfor %}
           </div>
         {% endfor %}
-        {% unless forloop.first %}{% if shown > 5 %}<button class="ar-more" type="button" data-open="{{ year.name }}">展开 {{ year.name }} 全部 {{ shown }} 篇 →</button>{% endif %}{% endunless %}
+        {% unless forloop.first %}{% if shown > 8 %}<button class="ar-more" type="button" data-open="{{ year.name }}">展开 {{ year.name }} 全部 {{ shown }} 篇 →</button>{% endif %}{% endunless %}
       </div>
     </section>
   {% else %}
