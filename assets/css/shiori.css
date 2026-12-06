@@ -455,3 +455,4 @@ body.s-page .ar-entry:hover .t { text-decoration: underline; text-underline-offs
   .tl-card { margin-left: 46px; }
   .tl-dot { left: -40px; }
 }
+.tl-card > .tl-head:first-child { margin-top: 2px; }
