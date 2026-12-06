@@ -155,168 +155,89 @@
       return p
     }
 
-    // ---------- 日记（月相）----------
-    // 左边：大号的日子 + 月亮和「土 · 六日月」；正文；这一天的照片放在右边的页边上（屏幕窄时放在正文下面）。
-    // 标题下面：几号到几号 · 写了几天，再一排这个月每天的月相（写了的那天是亮的）。
+    // ---------- 日记 ----------
     if (type === 'diary') {
-      const TZ = 'America/Chicago'
-      const SYN = 29.530588853
-      const KAN = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十']
-      const kan = (n) => n <= 10 ? KAN[n] : n < 20 ? '十' + KAN[n - 10] : n === 20 ? '二十' : n < 30 ? '二十' + KAN[n - 20] : '三十'
-      const NAMES = { 2: '二日月', 3: '三日月', 13: '十三夜', 14: '小望月', 15: '十五夜', 16: '十六夜', 17: '立待月', 18: '居待月', 19: '寝待月', 20: '更待月', 26: '有明月', 30: '晦日月' }
-      const dayKey = (date) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(date)
-      const keyOf = (y, m, d) => `${y}-${pad(m)}-${pad(d)}`
-      const dayNo = (key) => { const [y, m, d] = key.split('-').map(Number); return Date.UTC(y, m - 1, d) / 86400000 }
-      // 新月・上弦・満月・下弦的时刻（Meeus《天文算法》第 49 章，误差几分钟）
-      const rad = (x) => x * Math.PI / 180
-      const phaseTime = (k, q) => {
-        k = k + q
-        const T = k / 1236.85
-        let jde = 2451550.09766 + 29.530588861 * k + 0.00015437 * T * T - 0.00000015 * T ** 3 + 0.00000000073 * T ** 4
-        const E = 1 - 0.002516 * T - 0.0000074 * T * T
-        const M = rad(2.5534 + 29.1053567 * k - 0.0000014 * T * T)
-        const Mp = rad(201.5643 + 385.81693528 * k + 0.0107582 * T * T + 0.00001238 * T ** 3)
-        const F = rad(160.7108 + 390.67050284 * k - 0.0016118 * T * T - 0.00000227 * T ** 3)
-        const O = rad(124.7746 - 1.56375588 * k + 0.0020672 * T * T)
-        const sin = Math.sin, cos = Math.cos
-        if (q === 0 || q === 0.5) {
-          const c = q === 0 ? [-0.4072, 0.17241, 0.01608, 0.01039, 0.00739, -0.00514, 0.00208] : [-0.40614, 0.17302, 0.01614, 0.01043, 0.00734, -0.00515, 0.00209]
-          jde += c[0] * sin(Mp) + c[1] * E * sin(M) + c[2] * sin(2 * Mp) + c[3] * sin(2 * F) + c[4] * E * sin(Mp - M) + c[5] * E * sin(Mp + M) + c[6] * E * E * sin(2 * M)
-            - 0.00111 * sin(Mp - 2 * F) - 0.00057 * sin(Mp + 2 * F) + 0.00056 * E * sin(2 * Mp + M) - 0.00042 * sin(3 * Mp) + 0.00042 * E * sin(M + 2 * F) + 0.00038 * E * sin(M - 2 * F) - 0.00024 * E * sin(2 * Mp - M) - 0.00017 * sin(O)
-        } else {
-          jde += -0.62801 * sin(Mp) + 0.17172 * E * sin(M) - 0.01183 * E * sin(Mp + M) + 0.00862 * sin(2 * Mp) + 0.00804 * sin(2 * F) + 0.00454 * E * sin(Mp - M) + 0.00204 * E * E * sin(2 * M)
-            - 0.0018 * sin(Mp - 2 * F) - 0.0007 * sin(Mp + 2 * F) - 0.0004 * sin(3 * Mp) - 0.00034 * E * sin(2 * Mp - M) + 0.00032 * E * sin(M + 2 * F) + 0.00032 * E * sin(M - 2 * F) - 0.00028 * E * E * sin(Mp + 2 * M) + 0.00027 * E * sin(2 * Mp + M) - 0.00017 * sin(O)
-          const W = 0.00306 - 0.00038 * E * cos(M) + 0.00026 * cos(Mp) - 0.00002 * cos(Mp - M) + 0.00002 * cos(Mp + M) + 0.00002 * cos(2 * F)
-          jde += q === 0.25 ? W : -W
-        }
-        return new Date((jde - 2440587.5) * 86400000)
-      }
-      const events = new Map() // 'YYYY-MM-DD' → 新月 / 上弦 / 満月 / 下弦
-      const newMoons = []
-      const phasesAround = (y, m) => {
-        const k0 = Math.floor(((y + (m - 1) / 12) - 2000) * 12.3685) - 2
-        for (let k = k0; k <= k0 + 4; k++) {
-          ;[[0, '新月'], [0.25, '上弦'], [0.5, '満月'], [0.75, '下弦']].forEach(([q, name]) => {
-            const t = phaseTime(k, q)
-            events.set(dayKey(t), name)
-            if (q === 0) newMoons.push(t)
-          })
-        }
-        newMoons.sort((a, b) => a - b)
-      }
-      const moonOf = (y, m, d) => {
-        const key = keyOf(y, m, d)
-        const evening = new Date(Date.UTC(y, m - 1, d + 1, 3)) // 当地晚上九点左右
-        const last = newMoons.filter((t) => dayKey(t) <= key).pop()
-        const age = last ? (evening - last) / 86400000 : 0
-        const n = last ? dayNo(key) - dayNo(dayKey(last)) + 1 : 1
-        const ev = events.get(key)
-        return { age, ev, name: ev || NAMES[n] || `${kan(n)}日月` }
-      }
-      const SVGNS = 'http://www.w3.org/2000/svg'
-      const moonSvg = (moon, size) => {
-        const svg = document.createElementNS(SVGNS, 'svg')
-        svg.setAttribute('viewBox', '0 0 20 20')
-        svg.setAttribute('width', size)
-        svg.setAttribute('height', size)
-        svg.setAttribute('aria-hidden', 'true')
-        const c = document.createElementNS(SVGNS, 'circle')
-        c.setAttribute('cx', '10'); c.setAttribute('cy', '10'); c.setAttribute('r', '9')
-        c.setAttribute('class', moon.ev === '満月' ? 'disc is-lit' : 'disc')
-        svg.append(c)
-        if (moon.ev !== '満月' && moon.ev !== '新月') {
-          const ph = 2 * Math.PI * moon.age / SYN
-          const rx = Math.abs(Math.cos(ph)) * 9
-          const k = (1 - Math.cos(ph)) / 2
-          const wax = moon.age < SYN / 2
-          const s2 = wax ? (k < 0.5 ? 0 : 1) : (k < 0.5 ? 1 : 0)
-          const path = document.createElementNS(SVGNS, 'path')
-          path.setAttribute('d', `M10,1 A9,9 0 0 ${wax ? 1 : 0} 10,19 A${rx.toFixed(2)},9 0 0 ${s2} 10,1Z`)
-          path.setAttribute('class', 'lit')
-          svg.append(path)
-        }
-        return svg
-      }
-
       const heads = Array.from(content.querySelectorAll(':scope > h3.diary-entry-date'))
       const parsed = []
-      heads.forEach((heading) => {
-        const m0 = heading.textContent.match(/(\d{1,2})月(\d{1,2})日/)
-        if (!m0) return
-        const m = Number(m0[1]), d = Number(m0[2])
-        parsed.push({ m, d, year: m > postMonth ? postYear - 1 : postYear })
-      })
-      const months = new Set(parsed.map((p) => `${p.year}-${p.m}`))
-      if (!parsed.length) months.add(`${postYear}-${postMonth}`)
-      months.forEach((ym) => { const [y, m] = ym.split('-').map(Number); phasesAround(y, m) })
-      const firstMonth = parsed.length ? parsed[0].m : null
-
+      let firstMonth = null
       heads.forEach((heading, index) => {
         const text = heading.textContent.trim()
-        const info = parsed.find((p) => text.includes(`${p.m}月${p.d}日`))
+        const m0 = text.match(/(\d{1,2})月(\d{1,2})日/)
+        let info = null
+        if (m0) {
+          const m = Number(m0[1]), d = Number(m0[2])
+          const year = m > postMonth ? postYear - 1 : postYear
+          info = { m, d, year }
+        }
+        // 左边：大号的日子 + 「SAT · 土」（月份在标题下的月历里有；跨到别的月份时写成 11.02）
+        if (info && firstMonth == null) firstMonth = info.m
         let label = [['n', text]]
         if (info) {
-          const big = info.m === firstMonth ? String(info.d) : `${info.m}/${info.d}`
-          label = [['big' + (info.m === firstMonth ? '' : ' is-md'), big]]
-        }
-        const { section, lab, body } = daySection(heading, label, (n) => n.matches('h3.diary-entry-date'))
-        lab.setAttribute('aria-label', text)
-        if (info) {
           const wd = new Date(info.year, info.m - 1, info.d).getDay()
-          const moon = moonOf(info.year, info.m, info.d)
-          const row = el('span', 'mo' + (moon.ev === '満月' ? ' is-full' : ''))
-          row.append(moonSvg(moon, 18), el('span', null, `${WD_JA[wd]} · ${moon.name}`))
-          row.setAttribute('lang', 'ja')
-          lab.append(row)
-          info.id = section.id = `day-${info.m}-${info.d}`
-          info.section = section
-        } else section.id = `day-${index + 1}`
-        // 这一天的照片放到右边一栏
-        const aside = el('aside', 'd-aside')
-        Array.from(body.querySelectorAll(':scope > .c-fig, :scope > .c-gal, :scope > figure')).forEach((f) => aside.append(f))
-        section.append(aside)
-      })
-
-      // 标题下面：日期范围 · 写了几天，再放一排月相
-      const sub = document.getElementById('c-sub')
-      const holder = document.getElementById('c-cal')
-      if (parsed.length && sub) {
-        const first = parsed[0], last = parsed[parsed.length - 1]
-        sub.textContent = parsed.length > 1 ? `${first.m}月${first.d}日 — ${last.m}月${last.d}日　·　写了 ${parsed.length} 天` : `${first.m}月${first.d}日`
-        if (holder && holder.dataset.pairUrl) {
-          const a = el('a', 'd-pair', holder.dataset.pairLabel)
-          a.href = holder.dataset.pairUrl
-          sub.append('　·　', a)
+          label = [['big', info.m === firstMonth ? String(info.d) : `${pad(info.m)}.${pad(info.d)}`], ['w', `${WD_EN[wd]} · ${WD_JA[wd]}`]]
         }
-        sub.hidden = false
+        const { section, lab } = daySection(heading, label, (n) => n.matches('h3.diary-entry-date'))
+        lab.setAttribute('aria-label', text)
+        section.id = info ? `day-${info.m}-${info.d}` : `day-${index + 1}`
+        if (info) parsed.push({ ...info, id: section.id, section })
+      })
+      // 两天之间没写的日子；最后一天离月底只差 1–3 天的话，月底前的也写上
+      parsed.forEach((day, i) => {
+        const prev = parsed[i - 1]
+        if (!prev) return
+        const from = new Date(prev.year, prev.m - 1, prev.d)
+        const gap = Math.round((new Date(day.year, day.m - 1, day.d) - from) / 86400000) - 1
+        if (gap >= 1 && gap <= 20) day.section.before(gapLine(from, gap))
+      })
+      const last = parsed[parsed.length - 1]
+      if (last) {
+        const monthEnd = new Date(last.year, last.m, 0).getDate()
+        const rest = monthEnd - last.d
+        if (rest >= 1 && rest <= 3) last.section.after(gapLine(new Date(last.year, last.m - 1, last.d), rest))
       }
-      if (holder && parsed.length) {
+      // 小月历：写了的日子是绿色圆点，点了跳过去
+      const holder = document.getElementById('c-cal')
+      if (holder && parsed.length >= 2) {
         const { m, year } = parsed[0]
-        const written = new Map(parsed.filter((p) => p.m === m).map((p) => [p.d, p.id]))
+        const inMonth = new Map(parsed.filter((d) => d.m === m).map((d) => [d.d, d.id]))
+        const firstDay = Math.min(...inMonth.keys())
+        const cal = el('div', 'c-cal')
+        cal.setAttribute('role', 'navigation')
+        cal.setAttribute('aria-label', `${year}年${m}月，这篇写到的日子`)
+        const top = el('div', 'c-cal-top')
+        top.append(el('span', null, MON[m - 1]), el('span', null, String(year)))
+        const grid = el('div', 'c-cal-grid')
+        WD_JA.forEach((w) => grid.append(el('span', 'wd', w)))
+        const lead = new Date(year, m - 1, 1).getDay()
+        for (let i = 0; i < lead; i++) grid.append(el('span'))
         const total = new Date(year, m, 0).getDate()
-        const strip = el('div', 'd-moons')
-        strip.setAttribute('aria-label', `${m}月的月相，亮的是写了日记的日子`)
         for (let d = 1; d <= total; d++) {
-          const moon = moonOf(year, m, d)
-          const cell = written.has(d) ? el('a') : el('span')
-          if (written.has(d)) {
-            cell.href = `#${written.get(d)}`
-            cell.setAttribute('aria-label', `${m}月${d}日 · ${moon.name}`)
-            cell.addEventListener('click', () => {
-              const target = document.getElementById(written.get(d))
+          if (inMonth.has(d)) {
+            const a = el('a', null, String(d))
+            a.href = `#${inMonth.get(d)}`
+            a.setAttribute('aria-label', `${m}月${d}日`)
+            a.addEventListener('click', () => {
+              const target = document.getElementById(inMonth.get(d))
               if (!target) return
               target.classList.remove('is-flash')
               void target.offsetWidth
               target.classList.add('is-flash')
             })
+            grid.append(a)
+          } else {
+            grid.append(el('span', d > firstDay ? 'in' : null, String(d)))
           }
-          const showNo = d === 1 || d % 5 === 0 || moon.ev === '満月'
-          const near = moon.ev === '満月' && d !== 1 && d % 5 !== 0 && ((d + 1) % 5 === 0 || (d - 1) % 5 === 0)
-          cell.append(moonSvg(moon, 14), el('span', 'n' + (moon.ev === '満月' ? ' is-full' : '') + (near ? ' is-near' : ''), showNo ? String(d) : ''))
-          strip.append(cell)
         }
-        holder.replaceChildren(strip)
-        holder.className = 'd-moons-wrap'
+        cal.append(top, grid)
+        const first = parsed[0], lastDay = parsed[parsed.length - 1]
+        const note = el('p', 'c-cal-note', `本篇 ${parsed.length} 天 · ${pad(first.m)}.${pad(first.d)} — ${pad(lastDay.m)}.${pad(lastDay.d)}`)
+        // 上半月 / 下半月：互相链接
+        if (holder.dataset.pairUrl) {
+          const a = el('a', null, holder.dataset.pairLabel)
+          a.href = holder.dataset.pairUrl
+          note.append(document.createElement('br'), a)
+        }
+        holder.append(cal, note)
         holder.hidden = false
       }
     }
