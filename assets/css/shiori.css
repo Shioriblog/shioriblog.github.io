@@ -361,3 +361,38 @@ body.s-page .ct-all { align-self: flex-start; margin-top: 18px; font-family: var
 @media (max-width: 720px) {
   .ct-grid { grid-template-columns: 1fr; gap: 64px; margin-top: 56px; }
 }
+
+/* ---------- 归档 ---------- */
+.ar-page { max-width: 800px; }
+.ar-years { margin-top: 48px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 30px; font-family: var(--s-mono); font-size: 15px; font-weight: 300; }
+body.s-page .ar-years a { color: #222; }
+body.s-page .ar-years a:hover { color: var(--s-red); }
+.ar-years sup { margin-left: 3px; font-size: 9px; letter-spacing: .06em; color: #888; vertical-align: 6px; }
+.ar-year { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 40px; margin-top: 88px; scroll-margin-top: 64px; }
+.ar-year-lab { position: sticky; top: 64px; align-self: start; }
+.ar-year-lab h2 { margin: 0; font-family: var(--s-mono); font-size: 34px; font-weight: 300; line-height: 1; letter-spacing: .02em; color: var(--s-title); }
+.ar-year-lab .n { margin: 10px 0 0; font-family: var(--s-mono); font-size: 10px; letter-spacing: .2em; color: #666; }
+.ar-dots { margin-top: 16px; display: grid; grid-template-columns: repeat(6, 8px); gap: 8px; }
+.ar-dots > * { width: 8px; height: 8px; border-radius: 50%; box-sizing: border-box; border: 1px solid #ccc8c0; }
+body.s-page .ar-dots a { border: 0; background: #222; }
+body.s-page .ar-dots a:hover { background: var(--s-red); }
+.ar-month { margin-top: 28px; scroll-margin-top: 64px; }
+.ar-month:first-child { margin-top: 4px; }
+.ar-month h3 { margin: 0 0 8px; font-family: var(--s-jp); font-size: 12px; font-weight: 400; letter-spacing: .3em; color: #888; }
+body.s-page .ar-entry { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 7px 0; }
+.ar-entry .s-date { font-size: 12px; color: #555; }
+.ar-entry .s-wd { width: 16px; height: 16px; font-size: 9px; }
+.ar-entry .t { min-width: 0; margin-left: 6px; font-size: 15px; line-height: 1.6; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ar-entry .c { font-family: var(--s-jp); font-size: 11px; letter-spacing: .04em; color: #888; white-space: nowrap; }
+body.s-page .ar-entry:hover .t { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.ar-more { margin-top: 18px; padding: 0; border: 0; background: none; cursor: pointer; font-family: var(--s-sans); font-size: 12px; letter-spacing: .2em; color: #222; }
+.ar-more:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 720px) {
+  .ar-year { grid-template-columns: 1fr; gap: 16px; margin-top: 64px; }
+  .ar-year-lab { position: static; display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 16px; }
+  .ar-year-lab h2 { font-size: 28px; }
+  .ar-year-lab .n { margin: 0; }
+  .ar-dots { margin: 0 0 0 auto; grid-template-columns: repeat(12, 7px); gap: 5px; }
+  .ar-dots > * { width: 7px; height: 7px; }
+  .ar-entry .c { display: none; }
+}

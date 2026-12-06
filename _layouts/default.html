@@ -54,7 +54,7 @@
   {% if page.layout == 'post' %}{% assign body_classes = body_classes | append: ' post-page' %}{% endif %}
   <body{% unless body_classes == '' %} class="{{ body_classes | strip }}"{% endunless %}>
     {% comment %} 主页和文章页：整页都在 s-wrap 里（主页自己放大刊名）；其他页面：页头、正文、页脚分开放，正文保持原来的版式 {% endcomment %}
-    {% if page.nav == 'home' or page.layout == 'post' or page.nav == 'travel' or page.nav == 'categories' %}
+    {% if page.nav == 'home' or page.layout == 'post' or page.nav == 'travel' or page.nav == 'categories' or page.nav == 'archive' %}
       <div class="s-wrap{% if page.nav == 'home' %} is-home{% endif %}">
         {% unless page.nav == 'home' %}{% include s-head.html %}{% endunless %}
         {{ content }}

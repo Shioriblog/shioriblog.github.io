@@ -4,50 +4,53 @@ title: 归档
 permalink: /archive/
 nav: archive
 ---
-<main class="c-page archive-page" id="content">
-  <div class="c-page-head">
-    <div class="c-lab"><span class="c-vert is-mono">ARCHIVE</span></div>
-    <div class="c-body">
-      <h1>归档</h1>
-      <p>{{ site.description }}</p>
-    </div>
-  </div>
+<main class="s-main ar-page" id="content">
+  {% assign posts_by_year = site.posts | group_by_exp: 'post', 'post.date | date: "%Y"' %}
+  {% assign oldest = posts_by_year | last %}{% assign newest = posts_by_year | first %}
+  <header class="s-art-head">
+    <p class="s-kicker is-mono">ARCHIVE</p>
+    <h1 class="tv-title">归档</h1>
+    <p class="s-art-meta"><span class="len">{{ site.posts | size }} POSTS · {{ oldest.name }} — {{ newest.name }}</span></p>
+  </header>
 
   {% comment %}
-    上面一排年份（点了跳到那一年）；每一年：左边大号年份和 12 个小方块（有文章的月份是绿色，点了跳到那个月），
-    右边按月份一行一篇。最新的一年全部展开，更早的年份先显示 3 篇，点「展开」看全部。
+    上面一排年份（右上角小字是篇数，点了跳到那一年）。
+    每一年：左边年份、篇数和 12 个小圆点（有文章的月份是黑点，点了跳到那个月）；右边按月份排，一行一篇：日期、星期、标题、分类。
+    最新的一年全部展开，更早的年份先显示 5 篇，点「展开」看全部。
   {% endcomment %}
-  {% assign posts_by_year = site.posts | group_by_exp: 'post', 'post.date | date: "%Y"' %}
   {% assign month_cn = '一月,二月,三月,四月,五月,六月,七月,八月,九月,十月,十一月,十二月' | split: ',' %}
+  {% assign wd_names = '日,月,火,水,木,金,土' | split: ',' %}
 
-  <nav class="archive-years" aria-label="按年份">
-    {% for year in posts_by_year %}<a href="#y{{ year.name }}" data-open="{{ year.name }}"><span>{{ year.name }}</span><small>{{ year.items | size }}</small></a>{% endfor %}
+  <nav class="ar-years" aria-label="按年份">
+    {% for year in posts_by_year %}<a href="#y{{ year.name }}" data-open="{{ year.name }}">{{ year.name }}<sup>{{ year.items | size }}</sup></a>{% endfor %}
   </nav>
 
   {% for year in posts_by_year %}
     {% assign posts_by_month = year.items | group_by_exp: 'post', 'post.date | date: "%-m"' %}
     {% assign months_with = posts_by_month | map: 'name' %}
-    <section class="c-year" id="y{{ year.name }}" aria-label="{{ year.name }} 年"{% unless forloop.first %} data-collapsed{% endunless %}>
-      <div class="c-year-lab">
+    <section class="ar-year" id="y{{ year.name }}" aria-label="{{ year.name }} 年"{% unless forloop.first %} data-collapsed{% endunless %}>
+      <div class="ar-year-lab">
         <h2>{{ year.name }}</h2>
-        <div class="c-months" role="img" aria-label="{{ year.name }} 年有文章的月份">
+        <p class="n">{{ year.items | size }} {% if year.items.size > 1 %}POSTS{% else %}POST{% endif %}</p>
+        <div class="ar-dots" role="img" aria-label="{{ year.name }} 年有文章的月份">
           {% for i in (1..12) %}{% assign key = i | append: '' %}{% if months_with contains key %}<a href="#y{{ year.name }}-{{ i }}" data-open="{{ year.name }}" title="{{ i }}月" aria-label="{{ year.name }}年{{ i }}月"></a>{% else %}<span></span>{% endif %}{% endfor %}
         </div>
       </div>
-      <div class="c-year-body">
+      <div class="ar-year-body">
         {% assign shown = 0 %}
         {% for month in posts_by_month %}
           {% assign mi = month.name | plus: 0 | minus: 1 %}
-          <div class="c-month" id="y{{ year.name }}-{{ month.name }}">
-            <h3>{{ month_cn[mi] }}</h3>
+          <div class="ar-month" id="y{{ year.name }}-{{ month.name }}">
+            <h3 lang="ja">{{ month_cn[mi] }}</h3>
             {% for post in month.items %}
               {% assign first_category = post.categories | first %}
-              <a class="c-entry" href="{{ post.url | relative_url }}"{% if shown >= 3 %} data-more{% endif %}><span class="d">{{ post.date | date: '%m.%d' }}</span><span class="t">{{ post.title }}</span><span class="c" lang="ja">{% if first_category == 'zine' %}ZINE{% else %}{{ first_category }}{% endif %}</span></a>
+              {% assign wd = post.date | date: '%w' | plus: 0 %}
+              <a class="ar-entry" href="{{ post.url | relative_url }}"{% if shown >= 5 %} data-more{% endif %}><time class="s-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m.%d' }}</time><span class="s-wd{% if wd == 0 or wd == 6 %} is-weekend{% endif %}" lang="ja">{{ wd_names[wd] }}</span><span class="t">{{ post.title }}</span><span class="c" lang="ja">{% if first_category == 'zine' %}ZINE{% else %}{{ first_category }}{% endif %}</span></a>
               {% assign shown = shown | plus: 1 %}
             {% endfor %}
           </div>
         {% endfor %}
-        {% unless forloop.first %}{% if shown > 3 %}<button class="archive-more c-go" type="button" data-open="{{ year.name }}">展开 {{ year.name }} 全部 {{ shown }} 篇 →</button>{% endif %}{% endunless %}
+        {% unless forloop.first %}{% if shown > 5 %}<button class="ar-more" type="button" data-open="{{ year.name }}">展开 {{ year.name }} 全部 {{ shown }} 篇 →</button>{% endif %}{% endunless %}
       </div>
     </section>
   {% else %}
@@ -60,31 +63,19 @@ nav: archive
   (() => {
     const collapse = (section) => {
       section.querySelectorAll('[data-more]').forEach((a) => { a.hidden = true })
-      section.querySelectorAll('.c-month').forEach((m) => { m.hidden = !m.querySelector('.c-entry:not([hidden])') })
+      section.querySelectorAll('.ar-month').forEach((m) => { m.hidden = !m.querySelector('.ar-entry:not([hidden])') })
     }
     const open = (year) => {
       const section = document.getElementById(`y${year}`)
       if (!section || !section.hasAttribute('data-collapsed')) return
       section.removeAttribute('data-collapsed')
       section.querySelectorAll('[hidden]').forEach((n) => { n.hidden = false })
-      const btn = section.querySelector('.archive-more')
+      const btn = section.querySelector('.ar-more')
       if (btn) btn.remove()
     }
-    document.querySelectorAll('.c-year[data-collapsed]').forEach(collapse)
+    document.querySelectorAll('.ar-year[data-collapsed]').forEach(collapse)
     document.querySelectorAll('[data-open]').forEach((node) => node.addEventListener('click', () => open(node.dataset.open)))
     const m = location.hash.match(/^#y(\d{4})/)
     if (m) { open(m[1]); const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView() }
   })()
 </script>
-
-<style>
-  .archive-years { margin-top: 56px; display: flex; flex-wrap: wrap; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--line); }
-  .archive-years a { flex: 1 1 120px; display: flex; justify-content: space-between; align-items: baseline; padding: 14px 16px 14px 0; font: 400 15px/1.4 var(--mono); }
-  .archive-years small { color: var(--muted); font: 400 11px/1 var(--mono); }
-  .archive-more { align-self: flex-start; margin-top: -14px; padding: 0; border: 0; background: none; cursor: pointer; }
-  .archive-page .c-year:first-of-type { margin-top: 64px; }
-  .archive-page .c-month { scroll-margin-top: 24px; }
-  @media (max-width: 720px) {
-    .archive-years a { flex-basis: 25%; padding-right: 10px; font-size: 14px; }
-  }
-</style>
