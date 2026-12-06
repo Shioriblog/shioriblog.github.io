@@ -15,7 +15,7 @@ nav: archive
 
   {% comment %}
     上面一排年份（右上角小字是篇数，点了跳到那一年）。
-    每一年：左边年份、篇数和 12 个小圆点（有文章的月份是黑点，点了跳到那个月）；右边按月份排，一行一篇：日期、星期、标题、分类。
+    每一年：左边年份和篇数；右边按月份排，一行一篇：日期、星期、标题、分类。
     最新的一年全部展开，更早的年份超过 8 篇的，先显示 5 篇，点「展开」看全部。
   {% endcomment %}
   {% assign month_cn = '一月,二月,三月,四月,五月,六月,七月,八月,九月,十月,十一月,十二月' | split: ',' %}
@@ -27,14 +27,10 @@ nav: archive
 
   {% for year in posts_by_year %}
     {% assign posts_by_month = year.items | group_by_exp: 'post', 'post.date | date: "%-m"' %}
-    {% assign months_with = posts_by_month | map: 'name' %}
     <section class="ar-year" id="y{{ year.name }}" aria-label="{{ year.name }} 年"{% unless forloop.first %} data-collapsed{% endunless %}>
       <div class="ar-year-lab">
         <h2>{{ year.name }}</h2>
         <p class="n">{{ year.items | size }} {% if year.items.size > 1 %}POSTS{% else %}POST{% endif %}</p>
-        <div class="ar-dots" role="img" aria-label="{{ year.name }} 年有文章的月份">
-          {% for i in (1..12) %}{% assign key = i | append: '' %}{% if months_with contains key %}<a href="#y{{ year.name }}-{{ i }}" data-open="{{ year.name }}" title="{{ i }}月" aria-label="{{ year.name }}年{{ i }}月"></a>{% else %}<span></span>{% endif %}{% endfor %}
-        </div>
       </div>
       <div class="ar-year-body">
         {% assign shown = 0 %}
