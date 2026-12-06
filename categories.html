@@ -13,11 +13,12 @@ description: 按分类与主题翻看独居日记里的文章。
   </header>
 
   {% comment %}
-    四个分类，每个一块：上面名字、副标题、篇数；左边最新一篇（窄长的照片 + 标题 + 摘要），右边再往前的五篇，最后「全部 N 篇 →」。
-    照片和摘要的取法和主页卡片一样（_includes/s-card-data.html）。名称|副标题|链接
+    四个分类，两个一排。每个：名字、副标题、篇数；最新一篇（横长的照片 + 标题 + 摘要），下面再往前的四篇，最后「全部 N 篇 →」。
+    照片和摘要的取法和主页卡片一样（_includes/s-card-data.html），这里用原图，裁成横长。名称|副标题|链接
   {% endcomment %}
   {% assign wd_names = '日,月,火,水,木,金,土' | split: ',' %}
   {% assign category_index = "日記の本番|月总结|/categories/honban/;日記の練習|日常随笔|/categories/daily/;うたかたの日々|日记·对话|/categories/utakata/;言葉と歩く日記|旅行随笔|/categories/words/" | split: ";" %}
+  <div class="ct-grid">
   {% for row in category_index %}
     {% assign parts = row | split: "|" %}
     {% assign category_name = parts[0] %}
@@ -27,69 +28,32 @@ description: 按分类与主题翻看独居日记里的文章。
     {% assign latest = category_posts | first %}
     <section class="ct-sec" aria-labelledby="ct-{{ forloop.index }}">
       <header class="ct-head">
-        <span class="no">{{ forloop.index | prepend: '0' }}</span>
         <h2 id="ct-{{ forloop.index }}" lang="ja"><a href="{{ parts[2] | relative_url }}">{{ parts[0] }}</a></h2>
         <span class="sub">{{ parts[1] }}</span>
-        <span class="rule" aria-hidden="true"></span>
-        <span class="n">{{ nn }} POSTS</span>
+        <span class="n">{{ nn }}</span>
       </header>
       {% if latest %}
-      <div class="ct-body">
         {% include s-card-data.html post=latest %}
         {% assign wd = latest.date | date: '%w' | plus: 0 %}
         {% assign tag_label = '' %}{% for tg in latest.tags %}{% unless tg == 'featured' %}{% assign tag_label = tg %}{% break %}{% endunless %}{% endfor %}
-        <article class="ct-latest s-card">
-          {% if cover_src != '' %}
-          <a class="ph" href="{{ latest.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ cover_src | relative_url }}" alt="" loading="lazy" decoding="async"></a>
+        <article class="ct-latest">
+          {% if cover != '' %}
+          <a class="ph" href="{{ latest.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ cover | relative_url }}" alt="" loading="lazy" decoding="async"></a>
           {% else %}
-          <a class="ph is-text" href="{{ latest.url | relative_url }}" tabindex="-1" aria-hidden="true"><span class="vt">{{ latest.title }}</span>{% if tag_label != '' %}<span class="tg" lang="ja">{{ tag_label }}</span>{% endif %}<span class="ln"></span></a>
+          <a class="ph is-text" href="{{ latest.url | relative_url }}" tabindex="-1" aria-hidden="true"><span class="vt">{{ latest.title }}</span>{% if tag_label != '' %}<span class="tg" lang="ja">{{ tag_label }}</span>{% endif %}</a>
           {% endif %}
-          <div class="ct-latest-body">
-            <p class="s-card-top"><span class="k">LATEST</span><span class="rule" aria-hidden="true"></span><time class="s-date" datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: '%Y.%m.%d' }}</time><span class="s-wd{% if wd == 0 or wd == 6 %} is-weekend{% endif %}" lang="ja">{{ wd_names[wd] }}</span></p>
-            <a class="t" href="{{ latest.url | relative_url }}">{{ latest.title }}</a>
-            {% if excerpt != '' %}<p class="ex">{{ excerpt | escape }}</p>{% endif %}
-            <a class="go" href="{{ latest.url | relative_url }}" tabindex="-1">读下去 →</a>
-          </div>
+          <p class="meta"><time class="s-date" datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: '%Y.%m.%d' }}</time><span class="s-wd{% if wd == 0 or wd == 6 %} is-weekend{% endif %}" lang="ja">{{ wd_names[wd] }}</span><span class="k">LATEST</span></p>
+          <a class="t" href="{{ latest.url | relative_url }}">{{ latest.title }}</a>
+          {% if excerpt != '' %}<p class="ex">{{ excerpt | escape }}</p>{% endif %}
         </article>
-        <div class="ct-list">
-          <ul>
-            {% for post in category_posts offset: 1 limit: 5 %}
-              {% assign pwd = post.date | date: '%w' | plus: 0 %}
-              <li><a href="{{ post.url | relative_url }}"><time class="s-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time><span class="s-wd{% if pwd == 0 or pwd == 6 %} is-weekend{% endif %}" lang="ja">{{ wd_names[pwd] }}</span><span class="tt">{{ post.title }}</span></a></li>
-            {% endfor %}
-          </ul>
-          <a class="ct-all" href="{{ parts[2] | relative_url }}">全部 {{ nn }} 篇 →</a>
-        </div>
-      </div>
+        <ul class="ct-list">
+          {% for post in category_posts offset: 1 limit: 4 %}
+            <li><a href="{{ post.url | relative_url }}"><time class="s-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time><span class="tt">{{ post.title }}</span></a></li>
+          {% endfor %}
+        </ul>
+        <a class="ct-all" href="{{ parts[2] | relative_url }}">全部 {{ nn }} 篇 →</a>
       {% endif %}
     </section>
   {% endfor %}
-
-  <script>
-    (() => {
-      const params = new URLSearchParams(window.location.search)
-      const category = params.get('category')
-      const tag = params.get('tag')
-      const hash = window.location.hash
-
-      const routes = {
-        '日記の本番': '/categories/honban/',
-        '日記の練習': '/categories/daily/',
-        'うたかたの日々': '/categories/utakata/',
-        '言葉と歩く日記': '/categories/words/'
-      }
-
-      let target = category ? routes[category] : null
-      if (!target && hash === '#category-honban') target = routes['日記の本番']
-      if (!target && hash === '#category-daily') target = routes['日記の練習']
-      if (!target && hash === '#category-utakata') target = routes['うたかたの日々']
-      if (!target && hash === '#category-travel') target = routes['言葉と歩く日記']
-
-      if (target) {
-        const url = new URL(target, window.location.origin)
-        if (tag) url.searchParams.set('tag', tag)
-        window.location.replace(`${url.pathname}${url.search}`)
-      }
-    })()
-  </script>
+  </div>
 </main>
