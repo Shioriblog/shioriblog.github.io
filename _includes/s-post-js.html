@@ -5,7 +5,7 @@
   - 开头的 diary-lede → 标题下面「」里的一句；题辞（diary-epigraph）→ 日记：月历旁边竖排；普通文章：居中
   - 日记：h3.diary-entry-date → 十一月十四日 + 星期（周末画圈），照片右下角印日期；上面的月历点日期跳到那一天
   - 普通文章：第一段首字下沉，图片说明前面加 FIG. 01
-  - 游记：一天一块（浅灰的 DAY 标签），照片一组一组左右错开，旁边放这组照片后面的文字；三张以上的第三张放进圆框，更多的放在下面一排小方块；照片说明（figcaption，或者写得像说明的 alt）用红色小字加箭头
+  - 游记：中间一条时间轴（START → DAY 1 → … → END），一组照片和后面的文字是一张卡片，左右交替、错开排；每天第一张卡片写地方和日期；照片说明（figcaption，或者写得像说明的 alt）写在照片下面
   - 点图片看大图
 {% endcomment %}
 <script>
@@ -207,100 +207,125 @@
       out.forEach((it) => { if (it.kind === 'photos') { it.photos = toPhotos(it.nodes); it.nodes.forEach((n) => n.remove()) } })
       return out
     }
-    const trail = (dir) => {
-      const t = el('div', 'tb-trail ' + (dir ? 'is-rtl' : 'is-ltr'))
-      t.setAttribute('aria-hidden', 'true')
-      for (let i = 0; i < 3; i++) t.append(el('i'))
-      return t
-    }
-    const fig = (p, cls) => {
-      const f = el('figure', cls)
-      f.append(p.img)
-      return f
-    }
-    const noteEl = (text, flip) => {
-      const n = el('p', 'tb-note' + (flip ? ' is-flip' : ''))
-      n.innerHTML = '<svg width="54" height="24" viewBox="0 0 54 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><path d="M2 22 C 16 4, 34 2, 52 10"/><path d="M44 4 L52 10 L43 14"/></svg>'
-      n.append(el('span', null, text))
-      return n
-    }
-    // 照片那一边：1 张 / 2 张叠在一起 / 3 张（第三张放进圆框）/ 更多的放在下面一排小方块
-    const photoSide = (photos, flip) => {
-      const box = el('div', 'tb-photos gallery n' + Math.min(photos.length, 3))
-      const main = photos.slice(0, 3)
-      main.forEach((p, i) => box.append(fig(p, 'p' + (i + 1) + (photos.length >= 3 && i === 2 ? ' is-round' : ''))))
-      const noted = photos.find((p) => p.note)
-      const more = photos.slice(3)
-      const wrap = el('div', 'tb-side')
-      wrap.append(box)
-      if (noted) wrap.append(noteEl(noted.note, flip))
-      if (more.length) {
-        const strip = el('div', 'tb-strip gallery')
-        more.forEach((p) => strip.append(fig(p)))
-        return { wrap, strip }
-      }
-      return { wrap, strip: null }
+    // 每张卡片：一组照片 + 后面的文字；没有照片的文字也是一张卡片
+    const cardPhotos = (photos) => {
+      const box = el('div', 'tl-ph gallery n' + Math.min(photos.length, 4))
+      photos.forEach((p, i) => { const f = el('figure', i === 0 ? 'big' : ''); f.append(p.img); box.append(f) })
+      return box
     }
     const legs = []
-    let side = 0
-    const buildDay = (day, i) => {
-      const sec = el('section', 'tb-day')
-      if (day) {
-        const info = day.info
-        let place = info ? (info.rest || '').trim() : day.text
-        let sub = ''
-        if (info) {
-          const to = place.match(/^[-–—~]?\s*(\d{1,2})月(\d{1,2})日?\s*/)
-          if (to) place = place.slice(to[0].length)
-          place = place.replace(/^[-–@\s]+/, '').trim()
-          const s = place.match(/^(.*?)\s*[~～]\s*(.+?)\s*[~～]$/)
-          if (s) { sub = s[2]; place = s[1].trim() }
-          legs.push({ m: info.m, d: info.d, place })
-        }
-        sec.id = 'day' + (i + 1)
-        const blob = el('h2', 'tb-blob' + (i % 2 ? ' is-right' : ''))
-        const k = el('span', 'k', 'DAY ' + (i + 1))
-        if (info) k.append(el('small', null, `${pad(info.m)}.${pad(info.d)}`))
-        blob.append(k)
-        if (place) blob.append(el('span', 'pl', place))
-        sec.append(blob)
-        if (sub) sec.append(el('p', 'tb-sub' + (i % 2 ? ' is-right' : ''), sub))
-      }
-      const list = items(day ? day.nodes : [])
-      let lead = el('div', 'tb-lead' + (side % 2 ? ' is-right' : ''))
+    const flow = []   // 时间轴上的东西，按顺序：{kind:'node'|'card', node}
+    const addCards = (list, title, date) => {
       let k = 0
-      while (k < list.length && list[k].kind === 'text') { lead.append(list[k].node); k++ }
-      if (lead.childNodes.length) sec.append(lead)
-      let first = true
+      const cards = []
       while (k < list.length) {
-        const grp = list[k]; k++
-        const text = el('div', 'tb-text')
-        while (k < list.length && list[k].kind === 'text') { text.append(list[k].node); k++ }
-        const flip = side % 2 === 1
-        if (!first || lead.childNodes.length) sec.append(trail(flip))
-        first = false
-        const row = el('div', 'tb-row' + (flip ? ' is-flip' : '') + (text.childNodes.length ? '' : ' no-text'))
-        const { wrap, strip } = photoSide(grp.photos, flip)
-        row.append(wrap)
-        if (text.childNodes.length) row.append(text)
-        sec.append(row)
-        if (strip) sec.append(strip)
-        side++
+        const card = el('article', 'tl-card')
+        const it = list[k]
+        if (it.kind === 'photos') {
+          card.append(cardPhotos(it.photos))
+          const noted = it.photos.filter((p) => p.note).map((p) => p.note)
+          if (noted.length) card.append(el('p', 'tl-cap', Array.from(new Set(noted)).join(' · ')))
+          k++
+        }
+        const body = el('div', 'tl-body')
+        while (k < list.length && list[k].kind === 'text') {
+          const n = list[k].node
+          // 文字里的小标题（h4）：这一张卡片的标题；已经有字了就另起一张
+          if (/^H[4-6]$/.test(n.tagName) && body.childNodes.length) break
+          body.append(n); k++
+          if (list[k] && list[k].kind === 'text' && /^H[4-6]$/.test(list[k].node.tagName)) break
+        }
+        const h = body.querySelector(':scope > h4, :scope > h5, :scope > h6')
+        if (h && h === body.firstChild) { const t = el('h3', 'tl-title', h.textContent.trim()); h.remove(); card.insertBefore(t, card.firstChild && card.firstChild.classList.contains('tl-ph') ? card.firstChild.nextSibling : card.firstChild) }
+        if (body.childNodes.length) card.append(body)
+        if (!card.childNodes.length) continue
+        cards.push(card)
+        flow.push({ kind: 'card', node: card })
       }
-      return sec
+      // 这一天的第一张卡片上写地方和日期
+      if (cards[0] && (title || date)) {
+        const head = el('div', 'tl-head')
+        if (title) head.append(el('h3', 'tl-title', title))
+        if (date) head.append(el('p', 'tl-date', date))
+        const ph = cards[0].querySelector(':scope > .tl-ph, :scope > .tl-cap')
+        const after = cards[0].querySelector(':scope > .tl-cap') || cards[0].querySelector(':scope > .tl-ph')
+        if (after) after.after(head); else cards[0].prepend(head)
+        const old = cards[0].querySelector(':scope > .tl-title')
+        if (old) old.remove()
+      }
     }
+    const node = (cls, big, small) => {
+      const n = el('div', 'tl-node ' + cls)
+      n.append(el('span', 'b', big))
+      if (small) n.append(el('span', 's', small))
+      return n
+    }
+    // 前言
+    const introBox = el('div', 'tb-intro')
+    const introList = items(intro)
+    introList.forEach((it) => { if (it.kind === 'text') introBox.append(it.node); else introBox.append(cardPhotos(it.photos)) })
+    flow.push({ kind: 'node', node: node('is-start', 'START') })
+    days.forEach((day, i) => {
+      const info = day.info
+      let place = info ? (info.rest || '').trim() : day.text
+      let sub = ''
+      if (info) {
+        const to = place.match(/^[-–—~]?\s*(\d{1,2})月(\d{1,2})日?\s*/)
+        if (to) place = place.slice(to[0].length)
+        place = place.replace(/^[-–@\s]+/, '').trim()
+        const sm = place.match(/^(.*?)\s*[~～]\s*(.+?)\s*[~～]$/)
+        if (sm) { sub = sm[2]; place = sm[1].trim() }
+        legs.push({ m: info.m, d: info.d, place })
+      }
+      const wd = info ? WD[new Date(year, info.m - 1, info.d).getDay()] : ''
+      const dn = node('is-day', 'DAY ' + (i + 1), info ? `${pad(info.m)}.${pad(info.d)}` : '')
+      dn.id = 'day' + (i + 1)
+      flow.push({ kind: 'node', node: dn })
+      const title = [place, sub].filter(Boolean).join(' · ')
+      addCards(items(day.nodes), title, info ? `${year}.${pad(info.m)}.${pad(info.d)} ${wd}` : '')
+    })
+    if (!days.length) addCards([], '', '')
+    flow.push({ kind: 'node', node: node('is-end', 'END') })
+    const tl = el('div', 'tl')
+    tl.append(el('span', 'tl-line'))
+    let side = 0
+    flow.forEach((f) => {
+      if (f.kind === 'card') { f.node.classList.add(side % 2 ? 'is-right' : 'is-left'); side++; const dot = el('span', 'tl-dot'); dot.setAttribute('aria-hidden', 'true'); f.node.append(dot) }
+      else side = 0
+      tl.append(f.node)
+    })
     const frag = document.createDocumentFragment()
-    // 前言：开头的说明和第一段
-    if (intro.length) {
-      const lead = el('div', 'tb-intro')
-      const list = items(intro)
-      list.forEach((it) => {
-        if (it.kind === 'text') lead.append(it.node)
-        else { const { wrap, strip } = photoSide(it.photos, false); const r = el('div', 'tb-row no-text'); r.append(wrap); lead.append(r); if (strip) lead.append(strip) }
+    if (introBox.childNodes.length) frag.append(introBox)
+    frag.append(tl)
+    // 卡片左右交替，后一张从前一张的中间开始（错开），时间轴的点对准卡片
+    const layout = () => {
+      const wide = window.matchMedia('(min-width: 721px)').matches
+      tl.classList.toggle('is-wide', wide)
+      const kids = Array.from(tl.querySelectorAll(':scope > .tl-card, :scope > .tl-node'))
+      if (!wide) { kids.forEach((k) => { k.style.top = '' }); tl.style.height = ''; return }
+      let yL = 0, yR = 0, prevTop = 0
+      const GAP = 36, STAGGER = 110
+      kids.forEach((k) => {
+        const h = k.offsetHeight
+        if (k.classList.contains('tl-node')) {
+          const top = Math.max(yL, yR) + (k.classList.contains('is-start') ? 0 : 40)
+          k.style.top = top + 'px'
+          yL = yR = top + h + 40
+          prevTop = top + h - STAGGER + 40
+          return
+        }
+        const left = k.classList.contains('is-left')
+        const top = Math.max(left ? yL : yR, prevTop + STAGGER)
+        k.style.top = top + 'px'
+        if (left) yL = top + h + GAP; else yR = top + h + GAP
+        prevTop = top
       })
-      frag.append(lead)
+      tl.style.height = Math.max(yL, yR) + 'px'
     }
-    if (days.length) days.forEach((d, i) => { if (i > 0) frag.append(trail(i % 2 === 0)); frag.append(buildDay(d, i)) })
+    requestAnimationFrame(layout)
+    window.addEventListener('resize', layout)
+    window.addEventListener('load', layout)
+    tl.querySelectorAll('img').forEach((img) => { if (!img.complete) img.addEventListener('load', layout, { once: true }) })
     prose.replaceChildren(frag)
     prose.classList.add('is-travel')
     // 路线：front matter 没写 travel_route 的话，用每天的地方
