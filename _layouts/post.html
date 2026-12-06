@@ -93,13 +93,8 @@ layout: default
     </div>
 
     <nav class="c-prevnext" aria-label="上一篇和下一篇">
-      {% if post_type == 'diary' %}
-      {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><span class="k">前一篇</span><span class="t">{{ page.previous.title }}</span></a>{% else %}<div><span class="k">前一篇</span><span class="none">已是最早一篇</span></div>{% endif %}
-      {% if page.next %}<a href="{{ page.next.url | relative_url }}"><span class="k">后一篇</span><span class="t">{{ page.next.title }}</span></a>{% else %}<div><span class="k">后一篇</span><span class="none">已是最新一篇</span></div>{% endif %}
-      {% else %}
       {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><span class="k">← PREV · {{ page.previous.date | date: '%Y.%m.%d' }}</span><span class="t">{{ page.previous.title }}</span></a>{% else %}<div><span class="k">← PREV</span><span class="none">已是最早一篇</span></div>{% endif %}
       {% if page.next %}<a href="{{ page.next.url | relative_url }}"><span class="k">NEXT · {{ page.next.date | date: '%Y.%m.%d' }} →</span><span class="t">{{ page.next.title }}</span></a>{% else %}<div><span class="k">NEXT →</span><span class="none">已是最新一篇</span></div>{% endif %}
-      {% endif %}
     </nav>
   </article>
 

@@ -38,7 +38,7 @@
     // ---------- 开头：lede 和题辞 ----------
     const lede = content.querySelector(':scope > p.diary-lede')
     const epigraph = content.querySelector(':scope > blockquote.diary-epigraph')
-    if (lede && type !== 'diary') {
+    if (lede) {
       const sub = document.getElementById('c-sub')
       if (type === 'essay' && sub) {
         sub.textContent = lede.textContent.trim()
@@ -57,7 +57,7 @@
       preface.remove()
       pre.append(row('c-note', 'NOTE', body))
     }
-    if (epigraph && pre && type !== 'diary') {
+    if (epigraph && pre) {
       epigraph.classList.remove('diary-epigraph')
       pre.append(row('c-epi', 'EPIGRAPH', epigraph))
     }
@@ -155,9 +155,9 @@
       return p
     }
 
-    // ---------- 日记（余白と月）----------
-    // 左边：大号的日子 + 月亮和「土 · 五日月」；中间正文；右边一栏放这一天的照片。
-    // 标题下面：几号到几号 · 写了几天，一排这个月每天的月相（写了的那天是亮的），然后题辞和 lede。
+    // ---------- 日记（月相）----------
+    // 左边：大号的日子 + 月亮和「土 · 六日月」；正文；这一天的照片放在右边的页边上（屏幕窄时放在正文下面）。
+    // 标题下面：几号到几号 · 写了几天，再一排这个月每天的月相（写了的那天是亮的）。
     if (type === 'diary') {
       const TZ = 'America/Chicago'
       const SYN = 29.530588853
@@ -318,28 +318,6 @@
         holder.replaceChildren(strip)
         holder.className = 'd-moons-wrap'
         holder.hidden = false
-      }
-      // 题辞：原文一行，译文和出处一行，靠右
-      const headBody = document.querySelector('.c-head > .c-body')
-      if (epigraph && headBody) {
-        const tr = epigraph.querySelector('.quote-translation')
-        const src = epigraph.querySelector('.quote-source')
-        const trText = tr ? tr.textContent.trim().replace(/^[（(]|[）)]$/g, '') : ''
-        const srcText = src ? src.textContent.trim() : ''
-        if (tr) tr.remove()
-        if (src) src.remove()
-        const q = el('blockquote', 'd-epi')
-        const o = el('div', 'o')
-        o.setAttribute('lang', 'ja')
-        o.innerHTML = Array.from(epigraph.querySelectorAll('p')).map((p) => p.innerHTML.replace(/<br\s*\/?>\s*$/i, '').trim()).filter(Boolean).join('<br>')
-        q.append(o)
-        if (trText || srcText) q.append(el('div', 't', [trText, srcText].filter(Boolean).join('　')))
-        headBody.append(q)
-        epigraph.remove()
-      }
-      if (lede && headBody) {
-        headBody.append(el('p', 'd-lede', lede.textContent.trim()))
-        lede.remove()
       }
     }
 
