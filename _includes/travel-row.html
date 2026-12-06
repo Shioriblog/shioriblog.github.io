@@ -4,7 +4,7 @@
 {%- endcomment -%}
 {%- assign rows = include.rows -%}
 {%- assign first = rows | first -%}
-{%- capture codes -%}{%- for r in rows -%}{%- assign city = r.travel_city -%}{%- assign code = site.data.travel_codes[city] | default: city | slice: 0, 3 | upcase -%}{{ code }}{%- unless forloop.last %} → {% endunless -%}{%- endfor -%}{%- endcapture -%}
+{%- capture codes -%}{%- for r in rows -%}{%- assign city = r.travel_city -%}{%- assign code = site.data.travel_codes[city] -%}{%- if code == nil or code == '' -%}{%- assign code = city | slice: 0, 3 | upcase -%}{%- endif -%}{{ code }}{%- unless forloop.last %} → {% endunless -%}{%- endfor -%}{%- endcapture -%}
 {%- assign zh = rows | map: 'travel_place' | compact | join: ' · ' -%}
 <div class="travel-line">
   <span class="code">{{ codes }}</span>

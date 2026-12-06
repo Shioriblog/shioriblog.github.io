@@ -274,7 +274,7 @@
           info.rest = rest
           if (rest) label.push(['p', rest])
         }
-        const { body } = daySection(heading, label, (n) => n.tagName === 'H3' || (n.tagName === 'HR' && n.nextElementSibling && n.nextElementSibling.tagName === 'H3'))
+        const { body } = daySection(heading, label, (n) => n.tagName === 'H3' || n.tagName === 'H2' || (n.tagName === 'HR' && n.nextElementSibling && n.nextElementSibling.tagName === 'H3'))
         if (!info) body.prepend(el('p', 'c-day-title', text))
         if (info) legs.push({ ...info, place: info.rest })
       })
