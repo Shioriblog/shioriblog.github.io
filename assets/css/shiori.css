@@ -660,7 +660,7 @@ a.zn-cover:hover img { transform: scale(1.02); }
 .zn-cover.is-blank { aspect-ratio: 5 / 7; background: none; border: 1px dashed var(--s-line2); display: flex; align-items: center; justify-content: center; }
 .zn-cover.is-blank i { font-style: normal; font-family: var(--s-mono); font-size: 10px; letter-spacing: .2em; color: #999; }
 .zn-when { grid-row: 2; margin-top: 26px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; font-size: 12px; color: var(--s-title); }
-.zn-when b { font-family: var(--s-mono); font-size: 15px; font-weight: 500; letter-spacing: .04em; }
+.zn-when b { font-family: var(--s-mono); font-size: 15px; font-weight: 500; letter-spacing: .04em; white-space: nowrap; }
 .zn-when span { font-weight: 500; letter-spacing: .1em; }
 .zn-when small.sz { margin-top: 0; }
 .zn-when small { margin-top: 14px; font-family: var(--s-mono); font-size: 10px; letter-spacing: .12em; color: #666; }
