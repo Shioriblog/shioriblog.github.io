@@ -371,40 +371,8 @@ body.s-page .ct-col { display: flex; flex-direction: column; min-width: 0; color
   .ct-ph { aspect-ratio: 3 / 5; }
 }
 
-/* ---------- 归档 ---------- */
-.ar-page { max-width: 800px; }
-.ar-years { margin-top: 48px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 30px; font-family: var(--s-mono); font-size: 15px; font-weight: 300; }
-body.s-page .ar-years a { color: #222; }
-body.s-page .ar-years a:hover { color: var(--s-red); }
-.ar-years sup { margin-left: 3px; font-size: 9px; letter-spacing: .06em; color: #888; vertical-align: 6px; }
-.ar-year { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 40px; margin-top: 88px; scroll-margin-top: 64px; }
-.ar-year-lab { position: sticky; top: 64px; align-self: start; }
-.ar-year-lab h2 { margin: 0; font-family: var(--s-mono); font-size: 34px; font-weight: 300; line-height: 1; letter-spacing: .02em; color: var(--s-title); }
-.ar-year-lab .n { margin: 10px 0 0; font-family: var(--s-mono); font-size: 10px; letter-spacing: .2em; color: #666; }
-.ar-dots { margin-top: 16px; display: grid; grid-template-columns: repeat(6, 8px); gap: 8px; }
-.ar-dots > * { width: 8px; height: 8px; border-radius: 50%; box-sizing: border-box; border: 1px solid #ccc8c0; }
-body.s-page .ar-dots a { border: 0; background: #222; }
-body.s-page .ar-dots a:hover { background: var(--s-red); }
-.ar-month { margin-top: 28px; scroll-margin-top: 64px; }
-.ar-month:first-child { margin-top: 4px; }
-.ar-month h3 { margin: 0 0 8px; font-family: var(--s-jp); font-size: 12px; font-weight: 400; letter-spacing: .3em; color: #888; }
-body.s-page .ar-entry { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 7px 0; }
-.ar-entry .s-date { font-size: 12px; color: #555; }
-.ar-entry .s-wd { width: 16px; height: 16px; font-size: 9px; }
-.ar-entry .t { min-width: 0; margin-left: 6px; font-size: 15px; line-height: 1.6; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ar-entry .c { font-family: var(--s-jp); font-size: 11px; letter-spacing: .04em; color: #888; white-space: nowrap; }
-body.s-page .ar-entry:hover .t { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.ar-more { margin-top: 18px; padding: 0; border: 0; background: none; cursor: pointer; font-family: var(--s-sans); font-size: 12px; letter-spacing: .2em; color: #222; }
-.ar-more:hover { text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 720px) {
-  .ar-year { grid-template-columns: 1fr; gap: 16px; margin-top: 64px; }
-  .ar-year-lab { position: static; display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 16px; }
-  .ar-year-lab h2 { font-size: 28px; }
-  .ar-year-lab .n { margin: 0; }
-  .ar-dots { margin: 0 0 0 auto; grid-template-columns: repeat(12, 7px); gap: 5px; }
-  .ar-dots > * { width: 7px; height: 7px; }
-  .ar-entry .c { display: none; }
-}
+/* ---------- 归档（旧样式已删除，见下面「归档：年份墙」） ---------- */
+.ar-year { scroll-margin-top: 64px; }
 
 /* ---------- 游记：左边一条线 + 顶上固定的路线 ---------- */
 .s-main.s-type-travel { max-width: 700px; }
@@ -697,12 +665,32 @@ body.s-page .ar-col { position: relative; display: flex; flex-direction: column;
 .ar-col .ph.is-text .vt { position: absolute; top: 14px; right: 14px; bottom: 14px; writing-mode: vertical-rl; font-size: 13px; font-weight: 500; letter-spacing: .18em; line-height: 1.7; color: #222; }
 .ar-col .n { margin: 10px 0 0 28%; font-size: 12px; letter-spacing: .1em; color: #666; }
 .ar-col .n b { font-family: var(--s-mono); font-size: 14px; font-weight: 400; color: var(--s-title); }
-.ar-back { margin: 8px 0 0; text-align: center; font-family: var(--s-sans); font-size: 12px; letter-spacing: .2em; }
-.ar-back[hidden] { display: none; }
-body.s-page .ar-back a { color: #666; }
-body.s-page .ar-back a:hover { color: var(--s-title); }
 .ar-year[hidden] { display: none; }
-body.ar-one .ar-year { margin-top: 48px; }
+/* 某一年：像书的目录 */
+body.s-page .ar-page .ar-year { display: block; margin-top: 40px; }
+.ar-ytop { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; border-bottom: 1px solid var(--s-line2); font-size: 12px; letter-spacing: .1em; color: #666; }
+body.s-page .ar-bk { font-family: var(--s-sans); letter-spacing: .2em; color: #666; }
+body.s-page .ar-bk:hover { color: var(--s-title); }
+.ar-ytop .n b { font-family: var(--s-mono); font-size: 14px; font-weight: 400; color: var(--s-red); }
+.ar-yt { margin: 10px 0 0; font-family: var(--s-mono); font-size: 30px; font-weight: 500; letter-spacing: .5em; line-height: 1; color: #9a968e; }
+.ar-yt .is-first { color: var(--s-title); }
+.ar-page .ar-month { display: grid; grid-template-columns: 1fr 340px; column-gap: 0; margin: 0; }
+.ar-page .ar-month:first-of-type { margin-top: 72px; }
+.ar-page .ar-month + .ar-month { margin-top: 40px; }
+.ar-month .mn { justify-self: end; margin-right: 18px; padding-top: 2px; font-family: var(--s-en); font-style: italic; font-size: 44px; line-height: .9; color: var(--s-title); }
+.ar-month .mb { padding-left: 16px; border-left: 1px solid var(--s-line2); min-width: 0; }
+.ar-page .ar-month h3 { margin: 0 0 6px; display: flex; align-items: baseline; gap: 10px; font-family: var(--s-serif); font-size: 15px; font-weight: 500; letter-spacing: .2em; color: var(--s-title); }
+.ar-page .ar-month h3 small { font-size: 11px; font-weight: 400; letter-spacing: .1em; color: #888; }
+body.s-page .ar-page .ar-entry { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; column-gap: 10px; align-items: baseline; padding: 4px 0; color: var(--s-title); }
+.ar-page .ar-entry .s-date { font-size: 11px; color: #666; }
+.ar-page .ar-entry .t { margin: 0; font-size: 14px; line-height: 1.7; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.s-page .ar-page .ar-entry:hover .t { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.ar-page .ar-entry .c { font-family: var(--s-jp); font-size: 11px; letter-spacing: .04em; color: #888; white-space: nowrap; }
+@media (max-width: 720px) {
+  .ar-page .ar-month { grid-template-columns: 56px minmax(0, 1fr); }
+  .ar-month .mn { margin-right: 10px; font-size: 34px; }
+  .ar-yt { font-size: 24px; letter-spacing: .4em; }
+}
 @media (max-width: 720px) {
   .ar-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
   .ar-col:nth-child(n) { margin-top: 0; }

@@ -30,35 +30,34 @@ nav: archive
       </a>
     {% endfor %}
   </div>
-  <p class="ar-back" id="ar-back" hidden><a href="#">← 全部年份</a></p>
+
 
   {% comment %}
-    某一年的文章：左边年份和篇数；右边按月份排，一行一篇：日期、星期、标题、分类。
+    某一年的文章，像书的目录（CONTENTS）：上面一条细线，线上左边「← 全部年份」、右边篇数；线下字距拉开的年份。
+    每个月一块：左边大号月份数字，一条竖线，右边月份名和篇数，下面一行一篇：日期、标题、最右分类。
   {% endcomment %}
   {% assign month_cn = '一月,二月,三月,四月,五月,六月,七月,八月,九月,十月,十一月,十二月' | split: ',' %}
-  {% assign wd_names = '日,月,火,水,木,金,土' | split: ',' %}
 
 
   {% for year in posts_by_year %}
     {% assign posts_by_month = year.items | group_by_exp: 'post', 'post.date | date: "%-m"' %}
     <section class="ar-year" id="y{{ year.name }}" aria-label="{{ year.name }} 年">
-      <div class="ar-year-lab">
-        <h2>{{ year.name }}</h2>
-        <p class="n">{{ year.items | size }} {% if year.items.size > 1 %}POSTS{% else %}POST{% endif %}</p>
-      </div>
-      <div class="ar-year-body">
-        {% for month in posts_by_month %}
-          {% assign mi = month.name | plus: 0 | minus: 1 %}
-          <div class="ar-month" id="y{{ year.name }}-{{ month.name }}">
-            <h3 lang="ja">{{ month_cn[mi] }}</h3>
+      <div class="ar-ytop"><a class="ar-bk" href="{{ '/archive/' | relative_url }}">← 全部年份</a><span class="n"><b>{{ year.items | size }}</b> 篇</span></div>
+      {% assign ych = year.name | split: '' %}
+      <h2 class="ar-yt" aria-label="{{ year.name }}">{% for c in ych %}<span{% if forloop.first %} class="is-first"{% endif %}>{{ c }}</span>{% endfor %}</h2>
+      {% for month in posts_by_month %}
+        {% assign mi = month.name | plus: 0 | minus: 1 %}
+        <div class="ar-month" id="y{{ year.name }}-{{ month.name }}">
+          <span class="mn" aria-hidden="true">{{ month.name | prepend: '0' | slice: -2, 2 }}</span>
+          <div class="mb">
+            <h3><span lang="ja">{{ month_cn[mi] }}</span><small>{{ month.items | size }} 篇</small></h3>
             {% for post in month.items %}
               {% assign first_category = post.categories | first %}
-              {% assign wd = post.date | date: '%w' | plus: 0 %}
-              <a class="ar-entry" href="{{ post.url | relative_url }}"><time class="s-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m.%d' }}</time><span class="s-wd{% if wd == 0 or wd == 6 %} is-weekend{% endif %}" lang="ja">{{ wd_names[wd] }}</span><span class="t">{{ post.title }}</span><span class="c" lang="ja">{% if first_category == 'zine' %}ZINE{% else %}{{ first_category }}{% endif %}</span></a>
+              <a class="ar-entry" href="{{ post.url | relative_url }}"><time class="s-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m.%d' }}</time><span class="t">{{ post.title }}</span><span class="c" lang="ja">{% if first_category == 'zine' %}ZINE{% else %}{{ first_category }}{% endif %}</span></a>
             {% endfor %}
           </div>
-        {% endfor %}
-      </div>
+        </div>
+      {% endfor %}
     </section>
   {% else %}
     <p>还没有文章。</p>
@@ -69,19 +68,17 @@ nav: archive
   // 年份墙 ⇄ 某一年：网址是 #2026 就只显示那一年
   (() => {
     const wall = document.getElementById('ar-wall')
-    const back = document.getElementById('ar-back')
     const years = Array.from(document.querySelectorAll('.ar-year'))
     if (!wall || !years.length) return
     const show = () => {
       const m = location.hash.match(/^#(\d{4})$/)
       const y = m && document.getElementById('y' + m[1]) ? m[1] : null
       wall.hidden = !!y
-      back.hidden = !y
       years.forEach((s) => { s.hidden = !y || s.id !== 'y' + y })
       document.body.classList.toggle('ar-one', !!y)
       window.scrollTo(0, 0)
     }
-    back.querySelector('a').addEventListener('click', (e) => { e.preventDefault(); history.pushState(null, '', location.pathname); show() })
+    document.querySelectorAll('.ar-bk').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); history.pushState(null, '', location.pathname); show() }))
     window.addEventListener('hashchange', show)
     window.addEventListener('popstate', show)
     show()
