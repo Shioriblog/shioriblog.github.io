@@ -9,7 +9,9 @@ nav: archive
   {% assign oldest = posts_by_year | last %}{% assign newest = posts_by_year | first %}
   <header class="ar-head">
     <p class="s-kicker is-mono">ARCHIVE</p>
-    <h1 class="ar-title">归档</h1>
+    <h1 class="sr-only">归档</h1>
+    {% comment %} 年份范围：最早一篇的年份 — 最新一篇的年份（明年发了文章就自动变成 2027） {% endcomment %}
+    <p class="ar-title">{{ oldest.name }} — {{ newest.name }}</p>
   </header>
 
   {% comment %}

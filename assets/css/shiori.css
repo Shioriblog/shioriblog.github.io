@@ -651,7 +651,7 @@ body.s-page .zn-foot a:hover { color: var(--s-title); text-decoration: underline
 /* ---------- 归档：年份墙（每一年一栏，高低错开，大号斜体年份压着一张图）；点一栏只看那一年 ---------- */
 .s-main.ar-page { max-width: 760px; margin-top: 48px; }
 .ar-head { display: flex; flex-direction: column; align-items: center; }
-.ar-title { margin: 10px 0 0; font-family: var(--s-serif); font-size: 22px; font-weight: 400; letter-spacing: .4em; padding-left: .4em; color: var(--s-title); }
+.ar-title { margin: 10px 0 0; font-family: var(--s-mono); font-size: 20px; font-weight: 400; letter-spacing: .16em; padding-left: .16em; color: var(--s-title); }
 .ar-wall { margin-top: 40px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 28px; row-gap: 40px; align-items: start; }
 .ar-wall[hidden] { display: none; }
 body.s-page .ar-col { position: relative; display: flex; flex-direction: column; padding: 0 0 6px 14px; border-left: 1px solid #222; color: var(--s-title); }
