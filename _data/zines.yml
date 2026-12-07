@@ -7,6 +7,7 @@
   collection: "2025 年 · 7 篇随笔"
   description: "关于独居、日常的琐碎，以及慢慢摸索着过自己的生活。七篇写于 2025 年的文章，重新编排成「独居日记」的第一本小册子。"
   cover: /assets/zines/issue-01-cover.png
+  cover_art: /assets/zines/issue-01-cover-art.webp   # ZINE 页卡片用：只留封面里的插画部分
   cover_width: 521
   cover_height: 753
   pdf: https://github.com/Shioriblog/shioriblog.github.io/releases/download/zine/issue-01.pdf
