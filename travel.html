@@ -11,27 +11,27 @@ nav: travel
   </header>
   {% comment %}
     像一条时间线（和游记里的左边那条线一样，黑色细线、每站一个黑点）：每一年开头一行红色年份，下面一条黑色细线。
-    每个城市一条：线左边是日期，右边是地方（中文 · 英文）和一句话（travel_excerpt）。
+    每个城市一条：线左边是英文月份，右边是地方（中文 · 英文）和一句话（travel_excerpt）。
     有游记、写了 travel_image 的，下面放一条横长的图（assets/images/thumbs/ 的小图），点图进游记；图左边写游记的发布日期和标题。
-    写了游记的城市（食べたり、歩いたり 分类）和 _data/travel_log.yml 里没写游记的城市合在一起；年份新的在前，同一年里按日期从早到晚。
+    只放写了游记的城市（食べたり、歩いたり 分类）；年份新的在前，同一年里按日期从早到晚。
   {% endcomment %}
-  {% assign travel_rows = site.categories['食べたり、歩いたり'] | concat: site.data.travel_log | sort: 'travel_date' | reverse %}
+  {% assign travel_rows = site.categories['食べたり、歩いたり'] | sort: 'travel_date' | reverse %}
   {% assign travel_years = travel_rows | group_by_exp: 'row', "row.travel_date | date: '%Y'" %}
   {% for year in travel_years %}
     {% assign rows = year.items | sort: 'travel_date' %}
     <section class="tl-year" aria-label="{{ year.name }} 年">
-      <h2 class="tl-y"><span>{{ year.name }}</span><small>{{ rows | size }} {% if rows.size > 1 %}CITIES{% else %}CITY{% endif %}</small></h2>
+      <h2 class="tl-y"><span>{{ year.name }}</span><small><b>{{ rows | size }}</b> 篇</small></h2>
       <ol class="tl-list">
       {% for r in rows %}
         {% assign zh = r.travel_place | default: r.travel_city %}
-        <li class="tl-item{% unless r.url %} is-none{% endunless %}">
-          <time class="tl-when" datetime="{{ r.travel_date | date: '%Y-%m-%d' }}">{{ r.travel_date | date: '%m.%d' }}</time>
+        <li class="tl-item">
+          <time class="tl-when" datetime="{{ r.travel_date | date: '%Y-%m-%d' }}">{{ r.travel_date | date: '%b' | upcase }}</time>
           <div class="tl-what">
-            <p class="tl-place">{% if r.url %}<a href="{{ r.url | relative_url }}">{{ zh }}</a>{% else %}{{ zh }}{% endif %}{% if r.travel_place %}<span class="en">{{ r.travel_city }}</span>{% endif %}</p>
-            {% if r.travel_excerpt %}<p class="tl-ab">{{ r.travel_excerpt }}</p>{% elsif r.url == nil %}<p class="tl-ab is-mute">还没写游记</p>{% endif %}
+            <p class="tl-place"><a href="{{ r.url | relative_url }}">{{ zh }}</a>{% if r.travel_place %}<span class="en">{{ r.travel_city }}</span>{% endif %}</p>
+            {% if r.travel_excerpt %}<p class="tl-ab">{{ r.travel_excerpt }}</p>{% endif %}
           </div>
         </li>
-        {% if r.url and r.travel_image %}
+        {% if r.travel_image %}
           {% assign img = r.travel_image %}
           {% if img contains '/assets/images/posts/' %}{% assign th = img | replace: '/assets/images/posts/', '/assets/images/thumbs/' %}{% assign th_file = site.static_files | where: 'path', th | first %}{% if th_file %}{% assign img = th %}{% endif %}{% endif %}
           <li class="tl-fig">
@@ -41,7 +41,6 @@ nav: travel
         {% endif %}
       {% endfor %}
       </ol>
-      <span class="tl-end" aria-hidden="true"></span>
     </section>
   {% else %}
     <p>游记会从这里慢慢积累。</p>
