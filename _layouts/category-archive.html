@@ -2,39 +2,21 @@
 layout: default
 ---
 {% comment %}
-  分类页（日記の本番 等）：开头竖排的分类名 + 大标题 + 副标题和篇数；
-  信息表里一行 TAGS，点一个只看那个标签的文章（网址会带上 ?tag=…）；下面和归档页一样，按年、按月一行一篇。
+  分类页（日記の本番 等）：小字 CATEGORIES、分类名、副标题和篇数；一行标签（点一个只看那个标签的文章，网址会带上 ?tag=…）。
+  最新的一篇放大（横长的照片、日期、标题、「」里的一句话），其余的四个一排方形小图，标题在下面；换年份的地方写一个小小的年份。
+  照片和摘要的取法和主页卡片一样（_includes/s-card-data.html）：大图用原图，小图用 4:5 小图（assets/images/covers45/）；没有图的文章是浅灰底竖排标题。
 {% endcomment %}
-<main class="c-page category-archive-page" id="content">
+<main class="s-main cx-page" id="content">
   {% assign category_posts = site.categories[page.category_name] %}
+  {% assign wd_names = '日,月,火,水,木,金,土' | split: ',' %}
+  <header class="s-art-head">
+    <a class="s-kicker is-mono" href="{{ '/categories/' | relative_url }}">CATEGORIES</a>
+    <h1 class="cx-title" lang="ja">{{ page.category_name }}</h1>
+    <p class="cx-desc">{{ page.category_description }} · <span>{{ category_posts | size }}</span> 篇</p>
+  </header>
 
-  {% assign has_visible_tags = false %}
-  {% for tag in site.tags %}
-    {% unless tag[0] == 'featured' %}
-      {% for post in category_posts %}
-        {% if post.tags contains tag[0] %}
-          {% assign has_visible_tags = true %}
-        {% endif %}
-      {% endfor %}
-    {% endunless %}
-  {% endfor %}
-
-  <div class="c-page-head">
-    <div class="c-lab"><a class="c-vert is-mono" href="{{ '/categories/' | relative_url }}">CATEGORIES</a></div>
-    <div class="c-body">
-      <h1 lang="ja" style="letter-spacing:.08em;font-family:var(--jp)">{{ page.category_name }}</h1>
-      <p>{{ page.category_description }} · {{ category_posts | size }} 篇</p>
-    </div>
-  </div>
-
-  <dl class="c-meta">
-    {% if has_visible_tags %}
-      <div><dt id="category-tags-title">TAGS</dt><dd>
-        <div class="category-tag-list" role="group" aria-label="按主题筛选文章">
-          <button class="category-archive-tag is-active" type="button" data-tag-filter="all">
-            <span>ALL</span><sup>{{ category_posts | size }}</sup>
-          </button>
-
+  <div class="cx-tags" role="group" aria-label="按标签筛选文章">
+    <button class="category-archive-tag is-active" type="button" data-tag-filter="all" aria-pressed="true"><span>ALL</span><sup>{{ category_posts | size }}</sup></button>
           {% assign sorted_tags = site.tags | sort %}
           {% for tag in sorted_tags %}
             {% unless tag[0] == 'featured' %}
@@ -66,121 +48,68 @@ layout: default
               {% endif %}
             {% endunless %}
           {% endfor %}
-        </div>
-      </dd></div>
-    {% endif %}
-    <div class="category-filter-status" id="category-filter-status" role="status" hidden><dt>SHOWING</dt><dd><span lang="ja" id="category-filter-name"></span> · <span id="category-filter-count"></span> <button type="button" id="category-filter-clear">显示全部 ×</button></dd></div>
-  </dl>
+  </div>
 
-  {% assign month_cn = '一月,二月,三月,四月,五月,六月,七月,八月,九月,十月,十一月,十二月' | split: ',' %}
-  {% assign category_years = category_posts | group_by_exp: 'post', "post.date | date: '%Y'" %}
-  {% for year in category_years %}
-    <section class="c-year" aria-label="{{ year.name }}年">
-      <div class="c-year-lab"><h2>{{ year.name }}</h2></div>
-      <div class="c-year-body">
-        {% assign posts_by_month = year.items | group_by_exp: 'post', 'post.date | date: "%-m"' %}
-        {% for month in posts_by_month %}
-          {% assign mi = month.name | plus: 0 | minus: 1 %}
-          <div class="c-month">
-            <h3>{{ month_cn[mi] }}</h3>
-            {% for post in month.items %}
-              {% assign visible_tags = '' %}{% for t in post.tags %}{% unless t == 'featured' %}{% assign visible_tags = visible_tags | append: t | append: ' · ' %}{% endunless %}{% endfor %}
-              <a class="c-entry" href="{{ post.url | relative_url }}" data-post-tags="{{ post.tags | join: '|' | escape }}"><span class="d">{{ post.date | date: '%m.%d' }}</span><span class="t">{{ post.title }}</span><span class="c" lang="ja">{{ visible_tags | remove_last: ' · ' }}</span></a>
-            {% endfor %}
-          </div>
-        {% endfor %}
-      </div>
-    </section>
-  {% else %}
-    <p>这里还没有文章。</p>
-  {% endfor %}
+  <div class="cx-grid" id="cx-grid">
+    {% assign last_year = '' %}
+    {% for post in category_posts %}
+      {% include s-card-data.html post=post %}
+      {% capture minutes %}{% include s-minutes.html content=post.content %}{% endcapture %}
+      {% assign wd = post.date | date: '%w' | plus: 0 %}
+      {% assign y = post.date | date: '%Y' %}
+      {% assign tag_label = '' %}{% for tg in post.tags %}{% unless tg == 'featured' %}{% assign tag_label = tg %}{% break %}{% endunless %}{% endfor %}
+      {% unless forloop.first %}{% if y != last_year %}<p class="cx-year" data-year="{{ y }}">{{ y }}</p>{% endif %}{% endunless %}
+      {% assign last_year = y %}
+      <a class="cx-item{% if forloop.first %} is-hero{% endif %}" href="{{ post.url | relative_url }}" data-post-tags="{{ post.tags | join: '|' | escape }}" data-year="{{ y }}">
+        {% if cover != '' %}
+        <span class="ph"><img src="{% if forloop.first %}{{ cover | relative_url }}{% else %}{{ cover_src | relative_url }}{% endif %}" data-hero-src="{{ cover | relative_url }}" data-small-src="{{ cover_src | relative_url }}" alt="" loading="lazy" decoding="async"></span>
+        {% else %}
+        <span class="ph is-text"><span class="vt">{{ post.title }}</span>{% if tag_label != '' %}<span class="tg" lang="ja">{{ tag_label }}</span>{% endif %}<span class="ln"></span></span>
+        {% endif %}
+        <span class="tx">
+          <span class="k">LATEST</span>
+          <span class="when"><time class="s-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time><span class="s-wd{% if wd == 0 or wd == 6 %} is-weekend{% endif %}" lang="ja">{{ wd_names[wd] }}</span></span>
+          <span class="t">{{ post.title }}</span>
+          {% if excerpt != '' %}<span class="ex">「{{ excerpt | escape }}」</span>{% endif %}
+          <span class="go">约 {{ minutes | strip }} 分钟 · 读下去 →</span>
+        </span>
+      </a>
+    {% else %}
+      <p>这里还没有文章。</p>
+    {% endfor %}
+  </div>
 
   <script>
     (() => {
       const filters = Array.from(document.querySelectorAll('.category-archive-tag'))
-      const yearGroups = Array.from(document.querySelectorAll('.c-year'))
-      const posts = yearGroups.flatMap(group => Array.from(group.querySelectorAll('.c-entry')))
-      if (!yearGroups.length || !posts.length || !filters.length) return
-
-      const status = document.getElementById('category-filter-status')
-      const statusName = document.getElementById('category-filter-name')
-      const statusCount = document.getElementById('category-filter-count')
-
+      const items = Array.from(document.querySelectorAll('.cx-item'))
+      const years = Array.from(document.querySelectorAll('.cx-year'))
+      if (!items.length) return
       const params = new URLSearchParams(window.location.search)
-      const requestedTag = params.get('tag')
-      let activeTag = requestedTag && filters.some(button => button.dataset.tagFilter === requestedTag)
-        ? requestedTag
-        : 'all'
-
-      const matchesTag = (post, tag) => {
-        if (tag === 'all') return true
-        const tags = (post.dataset.postTags || '').split('|').filter(Boolean)
-        return tags.includes(tag)
-      }
-
-      const syncUrl = () => {
-        const url = new URL(window.location.href)
-        if (activeTag === 'all') url.searchParams.delete('tag')
-        else url.searchParams.set('tag', activeTag)
-        history.replaceState(null, '', `${url.pathname}${url.search}`)
-      }
-
-      const render = (updateUrl = false) => {
-        posts.forEach((post) => {
-          post.hidden = !matchesTag(post, activeTag)
+      const req = params.get('tag')
+      let active = req && filters.some((b) => b.dataset.tagFilter === req) ? req : 'all'
+      const match = (el, tag) => tag === 'all' || (el.dataset.postTags || '').split('|').includes(tag)
+      const setSrc = (it, hero) => { const img = it.querySelector('img'); if (!img) return; const src = hero ? img.dataset.heroSrc : img.dataset.smallSrc; if (src && img.getAttribute('src') !== src) img.setAttribute('src', src) }
+      const render = (updateUrl) => {
+        items.forEach((it) => { it.hidden = !match(it, active) })
+        // 第一篇看得到的文章放大
+        let hero = null
+        items.forEach((it) => { const on = !hero && !it.hidden; if (on) hero = it; it.classList.toggle('is-hero', on); setSrc(it, on) })
+        // 年份：这一年后面还有看得到的文章，而且不是紧跟着大图的第一年，才显示
+        years.forEach((y) => {
+          let n = y.nextElementSibling, any = false
+          while (n && !n.classList.contains('cx-year')) { if (!n.hidden && !n.classList.contains('is-hero')) { any = true; break } n = n.nextElementSibling }
+          y.hidden = !any || (hero && hero.dataset.year === y.dataset.year)
         })
-
-        yearGroups.forEach((yearGroup) => {
-          const hasVisiblePost = Array.from(yearGroup.querySelectorAll('.c-entry')).some(post => !post.hidden)
-          yearGroup.hidden = !hasVisiblePost
-          yearGroup.querySelectorAll('.c-month').forEach((m) => { m.hidden = !m.querySelector('.c-entry:not([hidden])') })
-        })
-
-        filters.forEach((button) => {
-          const active = button.dataset.tagFilter === activeTag
-          button.classList.toggle('is-active', active)
-          button.setAttribute('aria-pressed', String(active))
-        })
-
-        if (status) {
-          status.hidden = activeTag === 'all'
-          if (activeTag !== 'all') {
-            statusName.textContent = activeTag
-            statusCount.textContent = `${posts.filter(post => !post.hidden).length} 篇`
-          }
+        filters.forEach((b) => { const on = b.dataset.tagFilter === active; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)) })
+        if (updateUrl) {
+          const url = new URL(window.location.href)
+          if (active === 'all') url.searchParams.delete('tag'); else url.searchParams.set('tag', active)
+          history.replaceState(null, '', url.pathname + url.search)
         }
-
-        if (updateUrl) syncUrl()
       }
-
-      filters.forEach((button) => {
-        button.addEventListener('click', () => {
-          activeTag = button.dataset.tagFilter
-          render(true)
-        })
-      })
-
-      document.getElementById('category-filter-clear')?.addEventListener('click', () => {
-        activeTag = 'all'
-        render(true)
-      })
-
+      filters.forEach((b) => b.addEventListener('click', () => { active = b.dataset.tagFilter; render(true) }))
       render(false)
     })()
   </script>
 </main>
-
-<style>
-  .category-archive-page .c-page-head h1 { letter-spacing: .08em; }
-  .category-tag-list { display: flex; flex-wrap: wrap; gap: 4px 18px; }
-  .category-archive-tag { position: relative; padding: 0 0 2px; border: 0; border-bottom: 1px solid transparent; background: none; color: var(--ink); font: 400 13px/1.6 var(--serif); cursor: pointer; }
-  .category-archive-tag sup { position: static; margin-left: 4px; color: var(--muted); font: 400 10px/1 var(--mono); vertical-align: baseline; }
-  .category-archive-tag:hover { color: var(--accent); }
-  .category-archive-tag.is-active { color: var(--accent); border-bottom-color: var(--accent); }
-  .category-archive-tag.has-tooltip::after { content: attr(data-tooltip); position: absolute; left: 0; bottom: calc(100% + 4px); z-index: 10; padding: 2px 6px; border: 1px solid var(--rule); background: #fff; color: var(--muted); font: 400 10px/1.4 var(--mono); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .12s ease; }
-  .category-archive-tag.has-tooltip:hover::after { opacity: 1; }
-  .category-filter-status[hidden] { display: none !important; }
-  .category-filter-status dd { color: var(--accent); }
-  .category-filter-status button { margin-left: 12px; padding: 0; border: 0; background: none; color: var(--muted); font: 400 12px/1.4 var(--sans); cursor: pointer; }
-  .category-filter-status button:hover { color: var(--accent); }
-</style>
