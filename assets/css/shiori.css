@@ -690,12 +690,12 @@ body.s-page .ar-col { position: relative; display: flex; flex-direction: column;
 .ar-col:nth-child(4n+2) { margin-top: 96px; }
 .ar-col:nth-child(4n+3) { margin-top: 36px; }
 .ar-col:nth-child(4n+4) { margin-top: 132px; }
-.ar-col .y { position: relative; z-index: 0; font-family: var(--s-en); font-style: italic; font-weight: 400; font-size: 64px; line-height: .9; letter-spacing: -.01em; color: var(--s-title); white-space: nowrap; }
-.ar-col .ph { position: relative; z-index: 1; display: block; width: 76%; margin: -26px 0 0 auto; aspect-ratio: 4 / 5; overflow: hidden; background: var(--s-pale); }
+.ar-col .y { position: relative; z-index: 0; font-family: var(--s-en); font-style: italic; font-weight: 400; font-size: 58px; line-height: .9; letter-spacing: -.01em; color: var(--s-title); white-space: nowrap; }
+.ar-col .ph { position: relative; z-index: 1; display: block; width: 72%; margin: -12px 0 0 auto; aspect-ratio: 4 / 5; overflow: hidden; background: var(--s-pale); }
 .ar-col .ph img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
 .ar-col:hover .ph img { transform: scale(1.04); }
 .ar-col .ph.is-text .vt { position: absolute; top: 14px; right: 14px; bottom: 14px; writing-mode: vertical-rl; font-size: 13px; font-weight: 500; letter-spacing: .18em; line-height: 1.7; color: #222; }
-.ar-col .n { margin: 10px 0 0 24%; font-size: 12px; letter-spacing: .1em; color: #666; }
+.ar-col .n { margin: 10px 0 0 28%; font-size: 12px; letter-spacing: .1em; color: #666; }
 .ar-col .n b { font-family: var(--s-mono); font-size: 14px; font-weight: 400; color: var(--s-title); }
 .ar-back { margin: 8px 0 0; text-align: center; font-family: var(--s-sans); font-size: 12px; letter-spacing: .2em; }
 .ar-back[hidden] { display: none; }
