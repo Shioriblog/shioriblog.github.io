@@ -4,42 +4,46 @@ title: 旅行
 permalink: /travel/
 nav: travel
 ---
-<main class="s-main tv-page" id="content">
-  <header class="s-art-head">
-    <p class="s-kicker" lang="ja">食べたり、歩いたり</p>
-    <h1 class="tv-title">旅行</h1>
-    {% comment %}
-      写了游记的城市（食べたり、歩いたり 分类的文章）和 _data/travel_log.yml 里没写游记的城市合在一起，按旅行日期排，新的在前。
-      每一年一块：左边年份和城市数，右边两张一排的明信片（_includes/travel-row.html）。
-      同一趟旅行（trip 相同）合成一张，三字代码按旅行顺序写（BER → PRG）；但一趟写了几篇游记的，每篇各一张。三字代码在 _data/travel_codes.yml。
-    {% endcomment %}
-    {% assign travel_rows = site.categories['食べたり、歩いたり'] | concat: site.data.travel_log | sort: 'travel_date' | reverse %}
-    {% assign travel_years = travel_rows | group_by_exp: 'row', "row.travel_date | date: '%Y'" %}
-    {% assign first_year = travel_years | last %}
-    {% assign last_year = travel_years | first %}
-    {% assign travel_posts = site.categories['食べたり、歩いたり'] | size %}
-    <p class="s-art-meta"><span class="len">{{ travel_rows | size }} CITIES · {{ first_year.name }} — {{ last_year.name }} · {{ travel_posts }} 篇游记</span></p>
-    <p class="tv-intro">旅行流水账。在城市里逛一逛，吃一吃。关于旅行的随笔，见 <a href="{{ '/categories/words/' | relative_url }}" lang="ja">言葉と歩く日記 →</a></p>
+<main class="s-main tv-page tl-page" id="content">
+  <header class="tl-head">
+    <h1 class="tl-title" lang="ja">食べたり、歩いたり</h1>
+    <p class="tl-sub">旅行流水账</p>
   </header>
-
+  {% comment %}
+    像一条时间线：每一年开头一行年份和一条深色粗线，中间一条红色虚线往下走，最后一条红色粗线收尾。
+    每个城市一条：虚线左边是日期，右边是地方（中文 · 英文）和一句话（travel_excerpt）。
+    有游记、写了 travel_image 的，下面放一条横长的图（assets/images/thumbs/ 的小图），图左边写 fig. 编号、游记标题和「游记 →」。
+    写了游记的城市（食べたり、歩いたり 分类）和 _data/travel_log.yml 里没写游记的城市合在一起；年份新的在前，同一年里按日期从早到晚。
+  {% endcomment %}
+  {% assign travel_rows = site.categories['食べたり、歩いたり'] | concat: site.data.travel_log | sort: 'travel_date' | reverse %}
+  {% assign travel_years = travel_rows | group_by_exp: 'row', "row.travel_date | date: '%Y'" %}
+  {% assign fig = 0 %}
   {% for year in travel_years %}
-    <section class="tv-year" aria-label="{{ year.name }} 年">
-      <h2><span class="y">{{ year.name }}</span><span class="n">{{ year.items | size }} {% if year.items.size > 1 %}CITIES{% else %}CITY{% endif %}</span></h2>
-      <div class="tv-grid">
-        {% assign trips = year.items | group_by_exp: 'row', "row.trip | default: row.travel_date" %}
-        {% for trip in trips %}
-          {% assign trip_rows = trip.items | sort: 'travel_date' %}
-          {% assign post_count = trip_rows | map: 'url' | compact | size %}
-          {% if post_count > 1 %}
-            {% for one in trip.items %}
-              {% assign one_rows = trip.items | where: 'url', one.url %}
-              {% include travel-row.html rows=one_rows %}
-            {% endfor %}
-          {% else %}
-            {% include travel-row.html rows=trip_rows %}
-          {% endif %}
-        {% endfor %}
-      </div>
+    {% assign rows = year.items | sort: 'travel_date' %}
+    <section class="tl-year" aria-label="{{ year.name }} 年">
+      <h2 class="tl-y"><span>{{ year.name }}</span><small>{{ rows | size }} {% if rows.size > 1 %}CITIES{% else %}CITY{% endif %}</small></h2>
+      <ol class="tl-list">
+      {% for r in rows %}
+        {% assign zh = r.travel_place | default: r.travel_city %}
+        <li class="tl-item{% unless r.url %} is-none{% endunless %}">
+          <time class="tl-when" datetime="{{ r.travel_date | date: '%Y-%m-%d' }}">{{ r.travel_date | date: '%m.%d' }}</time>
+          <div class="tl-what">
+            <p class="tl-place">{% if r.url %}<a href="{{ r.url | relative_url }}">{{ zh }}</a>{% else %}{{ zh }}{% endif %}{% if r.travel_place %}<span class="en">{{ r.travel_city }}</span>{% endif %}</p>
+            {% if r.travel_excerpt %}<p class="tl-ab">{{ r.travel_excerpt }}</p>{% elsif r.url == nil %}<p class="tl-ab is-mute">还没写游记</p>{% endif %}
+          </div>
+        </li>
+        {% if r.url and r.travel_image %}
+          {% assign fig = fig | plus: 1 %}
+          {% assign img = r.travel_image %}
+          {% if img contains '/assets/images/posts/' %}{% assign th = img | replace: '/assets/images/posts/', '/assets/images/thumbs/' %}{% assign th_file = site.static_files | where: 'path', th | first %}{% if th_file %}{% assign img = th %}{% endif %}{% endif %}
+          <li class="tl-fig">
+            <a class="tl-cap" href="{{ r.url | relative_url }}"><i>fig. {% if fig < 10 %}0{% endif %}{{ fig }}</i><span class="t">{{ r.title }}</span><span class="go">游记 →</span></a>
+            <a class="tl-ph" href="{{ r.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ img | relative_url }}" alt="" loading="lazy" decoding="async"></a>
+          </li>
+        {% endif %}
+      {% endfor %}
+      </ol>
+      <span class="tl-end" aria-hidden="true"></span>
     </section>
   {% else %}
     <p>游记会从这里慢慢积累。</p>
