@@ -1,5 +1,5 @@
 {%- comment -%}
-  页头（2026.12 新版）。主页：include s-head.html home=true（大刊名 + INDEX / 目次）；其他页面：小刊名 + 导航 + 一条细线。
+  页头（2026.12 新版）。主页和其他页面一样大：刊名 + 印章、一句话、导航、一条细线。主页用 include s-head.html home=true（刊名是 h1）。
 {%- endcomment -%}
 <a class="skip-link" href="#content">跳到正文</a>
 <header class="s-brand">
@@ -11,7 +11,6 @@
   <p class="s-tagline">{{ site.tagline }}</p>
 </header>
 <nav class="s-navwrap" aria-label="主导航">
-  {%- if include.home %}<p class="s-navlabel">INDEX / 目次 — 08</p>{% endif %}
   <ul class="s-nav">
     <li><a href="{{ '/' | relative_url }}"{% if page.nav == 'home' %} aria-current="page"{% endif %}>主页</a></li>
     <li><a href="{{ '/travel/' | relative_url }}"{% if page.nav == 'travel' %} aria-current="page"{% endif %}>旅行</a></li>
@@ -23,4 +22,4 @@
     <li><a href="{{ '/search/' | relative_url }}"{% if page.nav == 'search' %} aria-current="page"{% endif %}>搜索<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg></a></li>
   </ul>
 </nav>
-{%- unless include.home %}<div class="s-headrule" aria-hidden="true"></div>{% endunless %}
+<div class="s-headrule" aria-hidden="true"></div>
