@@ -679,3 +679,33 @@ body.s-page .zn-foot a:hover { color: var(--s-title); text-decoration: underline
   .zn-list { grid-template-columns: minmax(0, 340px); justify-content: center; gap: 48px; }
   .zn-card { padding: 22px 20px 16px; grid-template-columns: 52px minmax(0, 1fr); column-gap: 14px; }
 }
+
+/* ---------- 归档：年份墙（每一年一栏，高低错开，大号斜体年份压着一张图）；点一栏只看那一年 ---------- */
+.s-main.ar-page { max-width: 760px; margin-top: 48px; }
+.ar-head { display: flex; flex-direction: column; align-items: center; }
+.ar-title { margin: 10px 0 0; font-family: var(--s-serif); font-size: 22px; font-weight: 400; letter-spacing: .4em; padding-left: .4em; color: var(--s-title); }
+.ar-wall { margin-top: 40px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 28px; row-gap: 40px; align-items: start; }
+.ar-wall[hidden] { display: none; }
+body.s-page .ar-col { position: relative; display: flex; flex-direction: column; padding: 0 0 6px 14px; border-left: 1px solid #222; color: var(--s-title); }
+.ar-col:nth-child(4n+2) { margin-top: 96px; }
+.ar-col:nth-child(4n+3) { margin-top: 36px; }
+.ar-col:nth-child(4n+4) { margin-top: 132px; }
+.ar-col .y { position: relative; z-index: 0; font-family: var(--s-en); font-style: italic; font-weight: 400; font-size: 64px; line-height: .9; letter-spacing: -.01em; color: var(--s-title); white-space: nowrap; }
+.ar-col .ph { position: relative; z-index: 1; display: block; width: 76%; margin: -26px 0 0 auto; aspect-ratio: 4 / 5; overflow: hidden; background: var(--s-pale); }
+.ar-col .ph img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.ar-col:hover .ph img { transform: scale(1.04); }
+.ar-col .ph.is-text .vt { position: absolute; top: 14px; right: 14px; bottom: 14px; writing-mode: vertical-rl; font-size: 13px; font-weight: 500; letter-spacing: .18em; line-height: 1.7; color: #222; }
+.ar-col .n { margin: 10px 0 0 24%; font-size: 12px; letter-spacing: .1em; color: #666; }
+.ar-col .n b { font-family: var(--s-mono); font-size: 14px; font-weight: 400; color: var(--s-title); }
+.ar-back { margin: 8px 0 0; text-align: center; font-family: var(--s-sans); font-size: 12px; letter-spacing: .2em; }
+.ar-back[hidden] { display: none; }
+body.s-page .ar-back a { color: #666; }
+body.s-page .ar-back a:hover { color: var(--s-title); }
+.ar-year[hidden] { display: none; }
+body.ar-one .ar-year { margin-top: 48px; }
+@media (max-width: 720px) {
+  .ar-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+  .ar-col:nth-child(n) { margin-top: 0; }
+  .ar-col:nth-child(2n) { margin-top: 64px; }
+  .ar-col .y { font-size: 48px; }
+}

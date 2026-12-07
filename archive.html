@@ -7,33 +7,46 @@ nav: archive
 <main class="s-main ar-page" id="content">
   {% assign posts_by_year = site.posts | group_by_exp: 'post', 'post.date | date: "%Y"' %}
   {% assign oldest = posts_by_year | last %}{% assign newest = posts_by_year | first %}
-  <header class="s-art-head">
+  <header class="ar-head">
     <p class="s-kicker is-mono">ARCHIVE</p>
-    <h1 class="tv-title">归档</h1>
-    <p class="s-art-meta"><span class="len">{{ site.posts | size }} POSTS · {{ oldest.name }} — {{ newest.name }}</span></p>
+    <h1 class="ar-title">归档</h1>
   </header>
 
   {% comment %}
-    上面一排年份（右上角小字是篇数，点了跳到那一年）。
-    每一年：左边年份和篇数；右边按月份排，一行一篇：日期、星期、标题、分类。
-    最新的一年全部展开，更早的年份超过 8 篇的，先显示 5 篇，点「展开」看全部。
+    上面一面「年份墙」：每一年一栏，高低错开；大号斜体年份，压上去一张当年最后一篇（有图的）文章的图，下面写这一年一共几篇。
+    点一栏 → 网址变成 /archive/#2026，这一页只显示那一年（不用另外做页面）；「← 全部年份」回到年份墙。
+    没有 JavaScript 时，年份墙下面照常列出每一年的全部文章。
+  {% endcomment %}
+  <div class="ar-wall" id="ar-wall">
+    {% for year in posts_by_year %}
+      {% assign cover_src = '' %}
+      {% for post in year.items %}{% include s-card-data.html post=post %}{% if cover_src != '' %}{% break %}{% endif %}{% endfor %}
+      {% assign latest = year.items | first %}
+      <a class="ar-col" href="#{{ year.name }}" data-year="{{ year.name }}">
+        <span class="y" aria-hidden="true">{{ year.name }}</span>
+        {% if cover_src != '' %}<span class="ph"><img src="{{ cover_src | relative_url }}" alt="" loading="lazy" decoding="async"></span>{% else %}<span class="ph is-text" aria-hidden="true"><span class="vt">{{ latest.title }}</span></span>{% endif %}
+        <span class="n"><b>{{ year.items | size }}</b> 篇</span>
+        <span class="sr-only">{{ year.name }} 年，{{ year.items | size }} 篇</span>
+      </a>
+    {% endfor %}
+  </div>
+  <p class="ar-back" id="ar-back" hidden><a href="#">← 全部年份</a></p>
+
+  {% comment %}
+    某一年的文章：左边年份和篇数；右边按月份排，一行一篇：日期、星期、标题、分类。
   {% endcomment %}
   {% assign month_cn = '一月,二月,三月,四月,五月,六月,七月,八月,九月,十月,十一月,十二月' | split: ',' %}
   {% assign wd_names = '日,月,火,水,木,金,土' | split: ',' %}
 
-  <nav class="ar-years" aria-label="按年份">
-    {% for year in posts_by_year %}<a href="#y{{ year.name }}" data-open="{{ year.name }}">{{ year.name }}<sup>{{ year.items | size }}</sup></a>{% endfor %}
-  </nav>
 
   {% for year in posts_by_year %}
     {% assign posts_by_month = year.items | group_by_exp: 'post', 'post.date | date: "%-m"' %}
-    <section class="ar-year" id="y{{ year.name }}" aria-label="{{ year.name }} 年"{% unless forloop.first %} data-collapsed{% endunless %}>
+    <section class="ar-year" id="y{{ year.name }}" aria-label="{{ year.name }} 年">
       <div class="ar-year-lab">
         <h2>{{ year.name }}</h2>
         <p class="n">{{ year.items | size }} {% if year.items.size > 1 %}POSTS{% else %}POST{% endif %}</p>
       </div>
       <div class="ar-year-body">
-        {% assign shown = 0 %}
         {% for month in posts_by_month %}
           {% assign mi = month.name | plus: 0 | minus: 1 %}
           <div class="ar-month" id="y{{ year.name }}-{{ month.name }}">
@@ -41,12 +54,10 @@ nav: archive
             {% for post in month.items %}
               {% assign first_category = post.categories | first %}
               {% assign wd = post.date | date: '%w' | plus: 0 %}
-              <a class="ar-entry" href="{{ post.url | relative_url }}"{% if shown >= 5 and year.items.size > 8 %} data-more{% endif %}><time class="s-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m.%d' }}</time><span class="s-wd{% if wd == 0 or wd == 6 %} is-weekend{% endif %}" lang="ja">{{ wd_names[wd] }}</span><span class="t">{{ post.title }}</span><span class="c" lang="ja">{% if first_category == 'zine' %}ZINE{% else %}{{ first_category }}{% endif %}</span></a>
-              {% assign shown = shown | plus: 1 %}
+              <a class="ar-entry" href="{{ post.url | relative_url }}"><time class="s-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m.%d' }}</time><span class="s-wd{% if wd == 0 or wd == 6 %} is-weekend{% endif %}" lang="ja">{{ wd_names[wd] }}</span><span class="t">{{ post.title }}</span><span class="c" lang="ja">{% if first_category == 'zine' %}ZINE{% else %}{{ first_category }}{% endif %}</span></a>
             {% endfor %}
           </div>
         {% endfor %}
-        {% unless forloop.first %}{% if shown > 8 %}<button class="ar-more" type="button" data-open="{{ year.name }}">展开 {{ year.name }} 全部 {{ shown }} 篇 →</button>{% endif %}{% endunless %}
       </div>
     </section>
   {% else %}
@@ -55,23 +66,24 @@ nav: archive
 </main>
 
 <script>
-  // 更早的年份先只显示 3 篇：没有 JavaScript 时全部显示
+  // 年份墙 ⇄ 某一年：网址是 #2026 就只显示那一年
   (() => {
-    const collapse = (section) => {
-      section.querySelectorAll('[data-more]').forEach((a) => { a.hidden = true })
-      section.querySelectorAll('.ar-month').forEach((m) => { m.hidden = !m.querySelector('.ar-entry:not([hidden])') })
+    const wall = document.getElementById('ar-wall')
+    const back = document.getElementById('ar-back')
+    const years = Array.from(document.querySelectorAll('.ar-year'))
+    if (!wall || !years.length) return
+    const show = () => {
+      const m = location.hash.match(/^#(\d{4})$/)
+      const y = m && document.getElementById('y' + m[1]) ? m[1] : null
+      wall.hidden = !!y
+      back.hidden = !y
+      years.forEach((s) => { s.hidden = !y || s.id !== 'y' + y })
+      document.body.classList.toggle('ar-one', !!y)
+      window.scrollTo(0, 0)
     }
-    const open = (year) => {
-      const section = document.getElementById(`y${year}`)
-      if (!section || !section.hasAttribute('data-collapsed')) return
-      section.removeAttribute('data-collapsed')
-      section.querySelectorAll('[hidden]').forEach((n) => { n.hidden = false })
-      const btn = section.querySelector('.ar-more')
-      if (btn) btn.remove()
-    }
-    document.querySelectorAll('.ar-year[data-collapsed]').forEach(collapse)
-    document.querySelectorAll('[data-open]').forEach((node) => node.addEventListener('click', () => open(node.dataset.open)))
-    const m = location.hash.match(/^#y(\d{4})/)
-    if (m) { open(m[1]); const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView() }
+    back.querySelector('a').addEventListener('click', (e) => { e.preventDefault(); history.pushState(null, '', location.pathname); show() })
+    window.addEventListener('hashchange', show)
+    window.addEventListener('popstate', show)
+    show()
   })()
 </script>
