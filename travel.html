@@ -10,14 +10,13 @@ nav: travel
     <p class="tl-sub">旅行流水账</p>
   </header>
   {% comment %}
-    像一条时间线：每一年开头一行年份和一条深色粗线，中间一条红色虚线往下走，最后一条红色粗线收尾。
-    每个城市一条：虚线左边是日期，右边是地方（中文 · 英文）和一句话（travel_excerpt）。
-    有游记、写了 travel_image 的，下面放一条横长的图（assets/images/thumbs/ 的小图），图左边写 fig. 编号、游记标题和「游记 →」。
+    像一条时间线（和游记里的左边那条线一样，黑色细线、每站一个黑点）：每一年开头一行红色年份，下面一条黑色细线。
+    每个城市一条：线左边是日期，右边是地方（中文 · 英文）和一句话（travel_excerpt）。
+    有游记、写了 travel_image 的，下面放一条横长的图（assets/images/thumbs/ 的小图），点图进游记；图左边写游记的发布日期和标题。
     写了游记的城市（食べたり、歩いたり 分类）和 _data/travel_log.yml 里没写游记的城市合在一起；年份新的在前，同一年里按日期从早到晚。
   {% endcomment %}
   {% assign travel_rows = site.categories['食べたり、歩いたり'] | concat: site.data.travel_log | sort: 'travel_date' | reverse %}
   {% assign travel_years = travel_rows | group_by_exp: 'row', "row.travel_date | date: '%Y'" %}
-  {% assign fig = 0 %}
   {% for year in travel_years %}
     {% assign rows = year.items | sort: 'travel_date' %}
     <section class="tl-year" aria-label="{{ year.name }} 年">
@@ -33,12 +32,11 @@ nav: travel
           </div>
         </li>
         {% if r.url and r.travel_image %}
-          {% assign fig = fig | plus: 1 %}
           {% assign img = r.travel_image %}
           {% if img contains '/assets/images/posts/' %}{% assign th = img | replace: '/assets/images/posts/', '/assets/images/thumbs/' %}{% assign th_file = site.static_files | where: 'path', th | first %}{% if th_file %}{% assign img = th %}{% endif %}{% endif %}
           <li class="tl-fig">
-            <a class="tl-cap" href="{{ r.url | relative_url }}"><i>fig. {% if fig < 10 %}0{% endif %}{{ fig }}</i><span class="t">{{ r.title }}</span><span class="go">游记 →</span></a>
-            <a class="tl-ph" href="{{ r.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ img | relative_url }}" alt="" loading="lazy" decoding="async"></a>
+            <p class="tl-cap"><time datetime="{{ r.date | date_to_xmlschema }}">{{ r.date | date: '%Y.%m.%d' }}</time><span class="t">{{ r.title }}</span></p>
+            <a class="tl-ph" href="{{ r.url | relative_url }}" aria-label="{{ r.title }}"><img src="{{ img | relative_url }}" alt="" loading="lazy" decoding="async"></a>
           </li>
         {% endif %}
       {% endfor %}
