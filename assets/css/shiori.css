@@ -697,3 +697,51 @@ body.s-page .ar-page .ar-entry:hover .t { text-decoration: underline; text-under
   .ar-col:nth-child(2n) { margin-top: 64px; }
   .ar-col .y { font-size: 48px; }
 }
+
+/* ---------- 关于：像一张海报。左上错落的自我介绍，中间头像（后面一个细线圆），右边一栏其他内容 ---------- */
+.s-main.ab-page { max-width: 760px; margin-top: 48px; }
+.ab-head { display: flex; flex-direction: column; align-items: center; }
+.ab-sheet { position: relative; margin-top: 40px; display: grid; grid-template-columns: 150px 280px minmax(0, 1fr); column-gap: 28px; align-items: start; }
+.ab-intro { margin: 0; display: flex; flex-direction: column; gap: 14px; font-size: 14px; letter-spacing: .14em; line-height: 1.6; color: var(--s-title); }
+.ab-intro > span { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.ab-intro .l1 { padding-left: 6px; }
+.ab-intro .l1 span + span { padding-left: 24px; }
+.ab-intro .l2 { padding-left: 0; }
+.ab-intro .l2 span + span { padding-left: 40px; }
+.ab-intro .l3 { padding-left: 18px; font-size: 16px; }
+.ab-intro .l3 span + span { padding-left: 8px; }
+.ab-fig { position: relative; margin: 40px 0 0; }
+.ab-fig img { position: relative; z-index: 1; display: block; width: 100%; height: auto; }
+.ab-fig .ring { position: absolute; z-index: 0; top: -54px; right: -46px; width: 132px; height: 132px; border: 1px solid #222; border-radius: 50%; }
+.ab-name { position: absolute; z-index: 2; left: -64px; bottom: 28px; margin: 0; font-family: var(--s-en); font-style: italic; font-size: 46px; font-weight: 400; letter-spacing: .01em; line-height: 1; color: var(--s-title); white-space: nowrap; }
+.ab-name span { margin-left: 6px; font-family: var(--s-jp); font-style: normal; font-size: 30px; }
+.ab-side { margin-top: 96px; display: flex; flex-direction: column; gap: 26px; font-size: 12.5px; line-height: 1.85; color: #444; }
+.ab-blk h2 { margin: 0 0 4px; font-family: var(--s-mono); font-size: 10px; font-weight: 400; letter-spacing: .2em; color: #888; }
+.ab-blk h2 label { cursor: pointer; }
+.ab-blk p { margin: 0; }
+body.s-page .ab-blk a { color: var(--s-title); white-space: nowrap; }
+body.s-page .ab-blk a:hover { color: var(--s-red); }
+.ab-blk p a { margin-left: 6px; }
+.ab-history ol { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.ab-history li { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 10px; }
+.ab-history li > * { grid-column: 2; }
+.ab-history time { grid-column: 1; grid-row: 1 / span 2; font-family: var(--s-mono); font-size: 11px; color: #666; padding-top: 1px; }
+.ab-history li.is-now time { color: var(--s-red); }
+.ab-history li p { font-size: 12.5px; }
+body.s-page .ab-history li a { font-size: 11.5px; color: #888; white-space: normal; }
+.ab-sub form { margin-top: 8px; display: flex; gap: 14px; align-items: center; font-family: var(--s-sans); }
+.ab-sub input[type="email"] { flex: 1 1 auto; min-width: 0; padding: 6px 0; border: 0; border-bottom: 1px solid var(--s-line2); border-radius: 0; background: transparent; color: var(--s-title); font: 400 12px/1.6 var(--s-sans); outline: none; }
+.ab-sub button { padding: 6px 0; border: 0; background: none; color: var(--s-title); font: 500 12px/1 var(--s-sans); cursor: pointer; }
+.ab-sub button:hover { color: var(--s-red); }
+body.s-page .ab-sub .rss { font: 400 10px/1 var(--s-mono); color: #888; }
+.ab-small, .ab-status { margin: 6px 0 0 !important; font-size: 10.5px; color: #888; }
+.ab-status { color: var(--s-red); }
+body.s-page .ab-small a { color: #888; text-decoration: underline; }
+@media (max-width: 760px) {
+  .ab-sheet { grid-template-columns: minmax(0, 1fr); }
+  .ab-intro { align-items: flex-start; }
+  .ab-fig { width: 70%; margin: 48px auto 0; }
+  .ab-name { left: -28px; font-size: 38px; }
+  .ab-fig .ring { width: 100px; height: 100px; top: -40px; right: -30px; }
+  .ab-side { margin-top: 56px; }
+}
