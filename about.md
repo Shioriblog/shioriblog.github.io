@@ -39,7 +39,7 @@ subscription: false
         <p>如果喜欢这里的文字，可以请我喝一杯咖啡。<a href="https://ko-fi.com/shioriblog" target="_blank" rel="noopener">Buy me a coffee →</a></p>
       </section>
       <section class="ab-blk ab-history" aria-labelledby="ab-history">
-        <h2 id="ab-history">HISTORY</h2>
+        <h2 id="ab-history">BLOG HISTORY</h2>
         <ol>
       <li><time datetime="2022-06">2022.06</time><p>在 Notion 上重新开始写 blog。<br>最初只是想记录生活上的一些改变和新的开始。</p><a href="{{ '/2022/06/07/生活上的改变和新开始/' | relative_url }}">→ 生活上的改变和新开始</a></li>
       <li><time datetime="2023-12">2023.12</time><p>从 Notion 搬到 WordPress。</p></li>
