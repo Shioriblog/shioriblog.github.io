@@ -204,13 +204,15 @@ body.s-page .s-cal-foot a { font-family: var(--s-sans); font-size: 11px; letter-
 .s-dday .s-wd { width: 16px; height: 16px; font-size: 9px; }
 .s-day figure { position: relative; margin: 2em 0 1.2em; }
 .s-day figure.s-snap { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: flex-end; gap: 0 16px; margin: 2.4em 0 2em; }
-.s-snap > :not(.s-pdate):not(figcaption) { width: 56%; margin: 0; }
-.s-snap img { display: block; width: 100%; height: auto; }
-.s-snap > figcaption { flex: 0 0 100%; text-align: right; }
+.s-snap > :not(.s-pdate):not(figcaption) { width: 56% !important; max-width: none !important; margin: 0; }
+.s-snap img { display: block; height: auto; }
+.s-snap > :not(.s-pdate):not(figcaption) img { width: 100%; }
+.s-day .s-snap > figcaption { flex: 0 0 56%; display: block; margin: 10px 0 0; text-align: left; }
+@media (max-width: 600px) { .s-day .s-snap > figcaption { flex-basis: 78%; } }
 .s-pdate { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .s-pdate b { writing-mode: vertical-rl; font-family: var(--s-mono); font-size: 11px; font-weight: 400; letter-spacing: .18em; color: #888; }
 .s-pdate i { display: block; width: 1px; height: 16px; background: var(--s-red); }
-@media (max-width: 600px) { .s-snap > :not(.s-pdate):not(figcaption) { width: 78%; } }
+@media (max-width: 600px) { .s-snap > :not(.s-pdate):not(figcaption) { width: 78% !important; } }
 
 /* 喜欢、信息行、上下篇 */
 .s-like { display: flex; justify-content: center; margin: 56px 0 0; }
