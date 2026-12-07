@@ -6,54 +6,33 @@ nav: categories
 description: 按分类与主题翻看独居日记里的文章。
 ---
 <main class="s-main ct-page" id="content">
-  <header class="s-art-head">
-    <p class="s-kicker is-mono">INDEX</p>
-    <h1 class="tv-title">分类</h1>
-    <p class="tv-intro">按主题翻看文章。旅行的流水账在 <a href="{{ '/travel/' | relative_url }}">旅行 →</a>，小册子在 <a href="{{ '/zines/' | relative_url }}">ZINE →</a></p>
-  </header>
-
+  <h1 class="sr-only">分类</h1>
   {% comment %}
-    四个分类，两个一排。每个：名字、副标题、篇数；最新一篇（横长的照片 + 标题 + 摘要），下面再往前的四篇，最后「全部 N 篇 →」。
-    照片和摘要的取法和主页卡片一样（_includes/s-card-data.html），这里用原图，裁成横长。名称|副标题|链接
+    四个分类，一排四根竖条：最新一篇的图（原图裁成窄长；没有图就浅底竖排标题），下面编号、日文分类名、中文小字，一条线，线下写篇数。点进去是这个分类的页面。
+    图的取法和主页卡片一样（_includes/s-card-data.html）。名称|中文|链接
   {% endcomment %}
-  {% assign wd_names = '日,月,火,水,木,金,土' | split: ',' %}
   {% assign category_index = "日記の本番|月总结|/categories/honban/;日記の練習|日常随笔|/categories/daily/;うたかたの日々|日记·对话|/categories/utakata/;言葉と歩く日記|旅行随笔|/categories/words/" | split: ";" %}
   <div class="ct-grid">
   {% for row in category_index %}
     {% assign parts = row | split: "|" %}
-    {% assign category_name = parts[0] %}
-    {% assign category_posts = site.categories[category_name] %}
+    {% assign category_posts = site.categories[parts[0]] %}
     {% assign n = category_posts | size %}
     {% capture nn %}{% if n < 10 %}0{% endif %}{{ n }}{% endcapture %}
     {% assign latest = category_posts | first %}
-    <section class="ct-sec" aria-labelledby="ct-{{ forloop.index }}">
-      <header class="ct-head">
-        <h2 id="ct-{{ forloop.index }}" lang="ja"><a href="{{ parts[2] | relative_url }}">{{ parts[0] }}</a></h2>
-        <span class="sub">{{ parts[1] }}</span>
-        <span class="n">{{ nn }}</span>
-      </header>
-      {% if latest %}
-        {% include s-card-data.html post=latest %}
-        {% assign wd = latest.date | date: '%w' | plus: 0 %}
-        {% assign tag_label = '' %}{% for tg in latest.tags %}{% unless tg == 'featured' %}{% assign tag_label = tg %}{% break %}{% endunless %}{% endfor %}
-        <article class="ct-latest">
-          {% if cover != '' %}
-          <a class="ph" href="{{ latest.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ cover | relative_url }}" alt="" loading="lazy" decoding="async"></a>
-          {% else %}
-          <a class="ph is-text" href="{{ latest.url | relative_url }}" tabindex="-1" aria-hidden="true"><span class="vt">{{ latest.title }}</span>{% if tag_label != '' %}<span class="tg" lang="ja">{{ tag_label }}</span>{% endif %}</a>
-          {% endif %}
-          <p class="meta"><time class="s-date" datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: '%Y.%m.%d' }}</time><span class="s-wd{% if wd == 0 or wd == 6 %} is-weekend{% endif %}" lang="ja">{{ wd_names[wd] }}</span><span class="k">LATEST</span></p>
-          <a class="t" href="{{ latest.url | relative_url }}">{{ latest.title }}</a>
-          {% if excerpt != '' %}<p class="ex">{{ excerpt | escape }}</p>{% endif %}
-        </article>
-        <ul class="ct-list">
-          {% for post in category_posts offset: 1 limit: 4 %}
-            <li><a href="{{ post.url | relative_url }}"><time class="s-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time><span class="tt">{{ post.title }}</span></a></li>
-          {% endfor %}
-        </ul>
-        <a class="ct-all" href="{{ parts[2] | relative_url }}">全部 {{ nn }} 篇 →</a>
+    {% assign cover = '' %}{% if latest %}{% include s-card-data.html post=latest %}{% endif %}
+    <a class="ct-col" href="{{ parts[2] | relative_url }}">
+      {% if cover != '' %}
+      <span class="ct-ph"><img src="{{ cover | relative_url }}" alt="" loading="lazy" decoding="async"></span>
+      {% elsif latest %}
+      <span class="ct-ph is-text" aria-hidden="true"><span class="ln"></span><span class="vt">{{ latest.title }}</span><span class="dt">{{ latest.date | date: '%Y.%m.%d' }}<br>LATEST</span></span>
+      {% else %}
+      <span class="ct-ph is-text" aria-hidden="true"><span class="ln"></span></span>
       {% endif %}
-    </section>
+      <span class="ct-no" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+      <span class="ct-jp" lang="ja">{{ parts[0] }}</span>
+      <span class="ct-cn">{{ parts[1] }}</span>
+      <span class="ct-n"><b>{{ nn }}</b> 篇</span>
+    </a>
   {% endfor %}
   </div>
 </main>
