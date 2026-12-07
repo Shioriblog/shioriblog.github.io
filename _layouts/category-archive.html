@@ -2,12 +2,11 @@
 layout: default
 ---
 {% comment %}
-  分类页（日記の本番 等）：左上「← 分类」；像书的目录（Contents）：右栏分类名（字距拉开）、副标题和篇数、一行标签（点一个只看那个标签的文章，网址会带上 ?tag=…）。
-  下面按年份：年份一行（右边篇数）；每篇一行，左边横长的图（没有图就浅底一行摘要），右边标题和标签，最右日期。
+  分类页（日記の本番 等）：像书的目录（Contents）：右栏分类名（字距拉开）、副标题和篇数、一行标签（点一个只看那个标签的文章，网址会带上 ?tag=…）。
+  下面按年份：年份一行（红色，右边篇数）；每篇一行，左边横长的图（没有图就浅底一行摘要），右边标题和标签，最右日期。
 {% endcomment %}
 <main class="s-main cx-page" id="content">
   {% assign category_posts = site.categories[page.category_name] %}
-  <a class="cx-back" href="{{ '/categories/' | relative_url }}">← 分类</a>
   <header class="cx-head">
     <h1 class="cx-title" lang="ja">{{ page.category_name }}</h1>
     <p class="cx-desc">{{ page.category_description }} · <span>{{ category_posts | size }}</span> 篇</p>
