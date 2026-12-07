@@ -159,9 +159,11 @@ body.s-page .s-kicker a { color: #666; }
 .s-prose h2, .s-prose h3, .s-prose h4 { margin: 2.4em 0 1em; font-size: 18px; font-weight: 500; letter-spacing: .1em; line-height: 1.6; color: var(--s-title); }
 .s-prose ul, .s-prose ol { margin: 0 0 1.15em; padding-left: 1.6em; }
 .s-prose hr { width: 24px; height: 1px; margin: 3em auto; border: 0; background: #222; }
-/* 分割线：红色花饰线（正文里单独一行的 * 或 --- 会换成它） */
+/* 分割线：两边红色细线，中间小—大—小三个方块（正文里单独一行的 * 或 --- 会换成它） */
 .s-orn { display: flex; justify-content: center; margin: 2.6em 0; }
-.s-orn svg { width: 280px; max-width: 75%; height: auto; overflow: visible; fill: none; stroke: var(--s-red); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
+.s-orn svg { width: 200px; max-width: 60%; height: auto; overflow: visible; }
+.s-orn path { fill: none; stroke: var(--s-red); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.s-orn rect { fill: var(--s-red); }
 .s-prose .post-preface { margin: 0 0 3em; padding: 0 0 1.6em; border-bottom: 1px dashed #d6d3cc; font-size: 14px; line-height: 1.95; color: #555; }
 .s-prose .post-preface p { margin: 0 0 .6em; }
 .s-prose .post-preface p:last-child { margin-bottom: 0; }
