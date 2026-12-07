@@ -15,7 +15,8 @@ description: 按分类与主题翻看独居日记里的文章。
   <div class="ct-grid">
   {% for row in category_index %}
     {% assign parts = row | split: "|" %}
-    {% assign category_posts = site.categories[parts[0]] %}
+    {% assign category_name = parts[0] %}
+    {% assign category_posts = site.categories[category_name] %}
     {% assign n = category_posts | size %}
     {% capture nn %}{% if n < 10 %}0{% endif %}{{ n }}{% endcapture %}
     {% assign latest = category_posts | first %}
