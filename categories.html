@@ -6,7 +6,10 @@ nav: categories
 description: 按分类与主题翻看独居日记里的文章。
 ---
 <main class="s-main ct-page" id="content">
-  <h1 class="sr-only">分类</h1>
+  <header class="ct-head">
+    <p class="s-kicker is-mono">CATEGORIES</p>
+    <h1 class="sr-only">分类</h1>
+  </header>
   {% comment %}
     四个分类，一排四根竖条：最新一篇的图（原图裁成窄长；没有图就浅底竖排标题），图的右下角白底编号，下面日文分类名、中文小字，一条线，线下写篇数。点进去是这个分类的页面。
     图的取法和主页卡片一样（_includes/s-card-data.html）。名称|中文|链接
