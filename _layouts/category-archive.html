@@ -3,8 +3,7 @@ layout: default
 ---
 {% comment %}
   分类页（日記の本番 等）：小字 CATEGORIES、分类名、副标题和篇数；一行标签（点一个只看那个标签的文章，网址会带上 ?tag=…）。
-  下面按年份，左边年份和篇数，右边一篇一块：日期、星期、标签，标题，一句摘要，阅读时间。不放图，也没有横线。
-  摘要的取法和主页卡片一样（_includes/s-card-data.html）。
+  下面按年份，左边年份和篇数，右边一篇两行：日期、星期、标签，标题。不放图，也没有横线。
 {% endcomment %}
 <main class="s-main cx-page" id="content">
   {% assign category_posts = site.categories[page.category_name] %}
@@ -56,15 +55,11 @@ layout: default
       <h2><span class="y">{{ year.name }}</span><span class="n"><b>{{ year.items | size }}</b> POSTS</span></h2>
       <div class="cl-list">
         {% for post in year.items %}
-          {% include s-card-data.html post=post %}
-          {% capture minutes %}{% include s-minutes.html content=post.content %}{% endcapture %}
           {% assign wd = post.date | date: '%w' | plus: 0 %}
           {% assign tag_label = '' %}{% for tg in post.tags %}{% unless tg == 'featured' %}{% assign tag_label = tg %}{% break %}{% endunless %}{% endfor %}
           <a class="cl-item" href="{{ post.url | relative_url }}" data-post-tags="{{ post.tags | join: '|' | escape }}">
             <span class="when"><time class="s-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m.%d' }}</time><span class="s-wd{% if wd == 0 or wd == 6 %} is-weekend{% endif %}" lang="ja">{{ wd_names[wd] }}</span>{% if tag_label != '' %}<span class="tg" lang="ja">{{ tag_label }}</span>{% endif %}</span>
             <span class="t">{{ post.title }}</span>
-            {% if excerpt != '' %}<span class="ex">{{ excerpt | escape }}</span>{% endif %}
-            <span class="go">约 {{ minutes | strip }} 分钟 · 读下去 →</span>
           </a>
         {% endfor %}
       </div>
