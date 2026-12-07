@@ -93,6 +93,9 @@
         if (!f.querySelector('img') || f.querySelector('.s-stamp')) return
         f.append(Object.assign(el('span', 's-stamp', `'${yy} ${String(mo).padStart(2, '0')} ${String(d).padStart(2, '0')}`), { ariaHidden: 'true' }))
       })
+      // 每天最后一段（如果最后是文字）后面加一个红色小菱形，表示这一天写完了
+      const last = sec.lastElementChild
+      if (last && last.tagName === 'P' && last.textContent.trim()) last.append(Object.assign(el('span', 's-dend'), { ariaHidden: 'true' }))
       days.push({ mo, d })
     })
 

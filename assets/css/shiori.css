@@ -528,6 +528,9 @@ body.s-page .cx-page .s-kicker { color: #666; }
 /* 日记里每天的日期：红色 */
 .s-dday .k, .s-dday .s-wd { color: var(--s-red); }
 .s-dday .s-wd.is-weekend { border-color: var(--s-red); }
+/* 日记每天：第一个字大一号、红色；最后一句后面一个红色小菱形 */
+.s-day > h3 + p::first-letter { font-size: 1.6em; line-height: 1; padding-right: 2px; color: var(--s-red); }
+.s-dend { display: inline-block; width: 7px; height: 7px; margin-left: 10px; background: var(--s-red); transform: rotate(45deg) translateY(-2px); vertical-align: middle; }
 @media (max-width: 600px) {
   .s-art-head.is-post { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
   .s-dcard { flex-direction: row; align-items: baseline; gap: 10px; justify-self: start; margin: 0; padding: 6px 12px; border-top: 0; border-left: 3px solid var(--s-red); }
