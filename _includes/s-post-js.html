@@ -72,7 +72,6 @@
 
   if (type === 'diary') {
     const year = Number(document.getElementById('s-diary-top').dataset.year)
-    const yy = String(year).slice(2)
     const heads = Array.from(prose.querySelectorAll(':scope > h3.diary-entry-date'))
     const days = []
     heads.forEach((h) => {
@@ -88,10 +87,13 @@
       h.replaceWith(sec); sec.append(h3)
       let n = sec.nextSibling
       while (n && !(n.nodeType === 1 && n.matches('h3.diary-entry-date, h2'))) { const next = n.nextSibling; sec.append(n); n = next }
-      // 照片右下角印上日期，像胶片相机那样
+      // 单张照片：缩小靠右，左边竖排拍摄日期（灰色）和一条红色短线
       sec.querySelectorAll('figure').forEach((f) => {
-        if (!f.querySelector('img') || f.querySelector('.s-stamp')) return
-        f.append(Object.assign(el('span', 's-stamp', `'${yy} ${String(mo).padStart(2, '0')} ${String(d).padStart(2, '0')}`), { ariaHidden: 'true' }))
+        if (f.querySelectorAll('img').length !== 1 || f.parentElement.closest('figure') || f.querySelector('.s-pdate')) return
+        f.classList.add('s-snap')
+        const dt = el('span', 's-pdate'); dt.setAttribute('aria-hidden', 'true')
+        dt.append(el('b', null, `${year}.${String(mo).padStart(2, '0')}.${String(d).padStart(2, '0')}`), el('i'))
+        f.prepend(dt)
       })
       // 每天最后一段（如果最后是文字）后面加一个红色小菱形，表示这一天写完了
       const last = sec.lastElementChild
