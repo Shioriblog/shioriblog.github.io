@@ -14,6 +14,17 @@
   if (!prose) return
   const type = prose.dataset.type
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n }
+
+  // 分割线：正文里单独一行的 *（Markdown 写 \*）或 ---，换成一条红色的花饰线
+  if (prose) {
+    const ORN = '<svg viewBox="0 0 400 40" aria-hidden="true" focusable="false"><path vector-effect="non-scaling-stroke" d="M10 20 C45 15 80 14 112 19 C118 20 121 18 121 16 C121 13.5 117.5 13.5 117.5 16.2 C117.5 19 121 21 126 21 C145 21 158 16 172 17 C183 17.5 193 20 199 23.5 C205 27 204 32 192 32.5 C181 33 174 29 177 25.5 C180 22 194 22 201 25.5 C206 22.5 220 21.5 223 26 C226 31 213 33.5 206 31.5 C199 29.5 198 25 204 21.5 C211 17.5 220 17 228 17 C242 16 255 21 274 21 C279 21 282.5 19 282.5 16.2 C282.5 13.5 279 13.5 279 16 C279 18 282 20 288 19 C320 14 355 15 390 20"/></svg>'
+    prose.querySelectorAll('p, hr').forEach((n) => {
+      if (n.tagName === 'P' && !/^[*＊](\s*[*＊]){0,2}$/.test(n.textContent.trim())) return
+      if (n.tagName === 'P' && n.querySelector('img')) return
+      const d = el('div', 's-orn'); d.setAttribute('role', 'separator'); d.innerHTML = ORN
+      n.replaceWith(d)
+    })
+  }
   const WD = ['日', '月', '火', '水', '木', '金', '土']
   const KN = ['〇', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十']
   const kanji = (n) => { if (n <= 10) return KN[n]; const t = Math.floor(n / 10), o = n % 10; return (t > 1 ? KN[t] : '') + '十' + (o ? KN[o] : '') }
