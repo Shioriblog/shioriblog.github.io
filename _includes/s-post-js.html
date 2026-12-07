@@ -33,7 +33,7 @@
 
   // 书眉
   const run = document.getElementById('s-runhead')
-  if (run && type !== 'travel') {
+  if (run && type !== 'travel' && type !== 'diary') {  // 游记和日记有自己固定在顶部的路线 / 日期条，不用书眉
     const onScroll = () => run.classList.toggle('is-on', (window.scrollY || 0) > 520)
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll()
   }

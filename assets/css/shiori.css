@@ -525,7 +525,7 @@ body.s-page .cx-page .s-kicker { color: #666; }
 .s-lede.is-diary { margin: 0; font-size: 17px; line-height: 1.8; letter-spacing: .12em; color: #333; }
 .s-lede.is-diary i { color: var(--s-red); }
 .s-diary-top .s-epi-h { margin: 18px 0 0; max-width: 460px; font-size: 13px; color: #666; }
-.s-dbar { position: sticky; top: 0; z-index: 20; margin: 36px 0 12px var(--s-gut); padding: 10px 0; display: flex; align-items: center; gap: 14px; background: #fff; border-top: 1px solid var(--s-line); border-bottom: 1px solid var(--s-line); font-family: var(--s-mono); font-size: 10.5px; letter-spacing: .08em; color: #888; }
+.s-dbar { position: sticky; top: 0; z-index: 20; margin: 32px 0 0 var(--s-gut); padding: 10px 0; display: flex; align-items: center; gap: 14px; background: #fff; border-top: 1px solid var(--s-line); border-bottom: 1px solid var(--s-line); font-family: var(--s-mono); font-size: 10.5px; letter-spacing: .08em; color: #888; }
 .s-dbar::before { content: ""; position: absolute; z-index: -1; top: -1px; bottom: -1px; left: calc(-1 * var(--s-gut) - 60px); right: -60px; background: #fff; }
 .s-dbar .rg { color: #555; white-space: nowrap; }
 .s-dbar .ds { display: flex; align-items: center; gap: 2px; }
