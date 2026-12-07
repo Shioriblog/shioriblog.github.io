@@ -29,9 +29,14 @@
         {%- if head8 == '<blockquote' %}{% assign body = body | split: '</blockquote>' | shift | join: '</blockquote>' %}{% endif -%}
         {%- assign p_parts = body | split: '<p' -%}
         {%- for part in p_parts offset: 1 -%}
-          {%- assign ptext = part | split: '</p>' | first | split: '>' | shift | join: '>' | strip_html | strip -%}
+          {%- assign phead = part | slice: 0, 30 -%}
+          {%- if phead contains 'conversation-date' %}{% continue %}{% endif -%}
+          {%- assign ptext = part | split: '</p>' | first | prepend: '<p' | strip_html | strip -%}
           {%- if ptext != '' %}{% assign excerpt = ptext %}{% break %}{% endif -%}
         {%- endfor -%}
+        {%- if excerpt == '' and include.post.content contains 'class="conversation-line"' -%}
+          {%- assign excerpt = include.post.content | split: 'class="conversation-line">' | slice: 1, 1 | first | split: '</span></li>' | first | strip_html | strip -%}
+        {%- endif -%}
         {%- if excerpt.size > 50 and excerpt contains '。' %}{% assign excerpt = excerpt | split: '。' | first | append: '。' %}{% endif -%}
         {%- if excerpt.size > 60 %}{% assign excerpt = excerpt | truncate: 60, '…' %}{% endif -%}
       {%- endif -%}
