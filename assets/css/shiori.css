@@ -549,6 +549,7 @@ body.s-page .cx-page .s-kicker { color: #666; }
 
 /* 文章开头 · 游记和日记 */
 .s-type-travel .tb-route { justify-content: flex-start; margin-left: var(--s-gut); }
+.s-diary-top { margin: 48px 0 0 var(--s-gut); justify-content: flex-start; }
 @media (max-width: 600px) {
   .s-art-head { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
   .s-dcard { flex-direction: row; align-items: baseline; gap: 10px; justify-self: start; margin: 0; padding: 6px 12px; border-top: 0; border-left: 3px solid var(--s-red); }
