@@ -4,7 +4,7 @@
   - 字数（中日韩文字一个算一字，英文一个词算一字）；阅读时间和主页卡片一样，在 _includes/s-minutes.html 里算
   - 开头的 diary-lede → 标题下面「」里的一句；题辞（diary-epigraph）→ 日记：月历旁边竖排；普通文章：居中
   - 日记：h3.diary-entry-date → 十一月十四日 + 星期（周末画圈），照片右下角印日期；上面的月历点日期跳到那一天
-  - 普通文章：第一段首字下沉，图片说明前面加 FIG. 01
+  - 普通文章：第一段首字下沉，图片说明前面加 FIG. 01；单张图片缩小靠左，说明竖排在右下
   - 游记：左边一条细线，每天一个黑点（日期、DAY N、地方）；顶上一条路线，往下滚时固定，读到哪一天那一站变红。照片一组一组排（一张按原比例，两张一排，更多的排成方块），照片说明（figcaption，或者写得像说明的 alt）写在下面
   - 点图片看大图
 {% endcomment %}
@@ -318,6 +318,13 @@
     // 第一段首字下沉（序言、对话之外的第一段文字）
     const firstP = Array.from(prose.children).find((n) => n.matches('p') && !n.classList.length && /^[㐀-鿿぀-ヿA-Za-z]/.test(n.textContent.trim()))
     if (firstP && firstP === prose.firstElementChild) firstP.classList.add('s-dropcap')
+    // 单张图片（不在 gallery 里、也不是并排的几张）：缩小靠左，说明竖排；说明太长就横排
+    prose.querySelectorAll('figure').forEach((f) => {
+      if (f.parentElement.closest('figure') || f.querySelectorAll('img').length !== 1) return
+      f.classList.add('s-fig1')
+      const cap = f.querySelector(':scope > figcaption')
+      if (cap && cap.textContent.trim().length > 14) f.classList.add('is-long')
+    })
     // 图片说明：FIG. 01 —— 说明
     let fig = 0
     prose.querySelectorAll('figure > figcaption').forEach((c) => {

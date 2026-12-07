@@ -101,18 +101,27 @@ body.s-page .s-pager a { font-family: var(--s-sans); font-size: 12px; letter-spa
 .s-empty { margin: 0; text-align: center; font-size: 13px; letter-spacing: .2em; color: #666; }
 
 /* ---------- 文章页 ---------- */
-.s-main { width: 100%; max-width: 640px; margin-top: 88px; }
-.s-art-head { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.s-main { width: 100%; max-width: 640px; margin-top: 56px; }
+/* 文章开头：左边一张日历页，右边分类、标题、一句话、阅读时间（--s-gut = 日历页宽 + 间距，下面的引文、短横跟着对齐） */
+.s-main { --s-gut: 108px; }
+.s-art-head { display: grid; grid-template-columns: 78px minmax(0, 1fr); column-gap: 30px; align-items: start; text-align: left; }
+.s-art-col { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.s-dcard { display: flex; flex-direction: column; align-items: center; margin-top: 4px; padding: 10px 0 9px; background: #faf9f6; border-top: 3px solid var(--s-red); }
+.s-dcard .mo { font-family: var(--s-mono); font-size: 11px; letter-spacing: .28em; padding-left: .28em; color: var(--s-red); }
+.s-dcard b { margin-top: 4px; font-family: var(--s-en); font-weight: 500; font-size: 46px; line-height: 1; color: var(--s-title); }
+.s-dcard .wj { margin-top: 4px; font-family: var(--s-jp); font-size: 11px; letter-spacing: .2em; padding-left: .2em; color: #555; }
+.s-dcard.is-weekend .wj { color: var(--s-red); }
+.s-dcard .yr { width: 52px; margin-top: 6px; padding-top: 6px; border-top: 1px dashed #d8d5ce; text-align: center; font-family: var(--s-mono); font-size: 10px; letter-spacing: .2em; color: #999; }
 .s-kicker { margin: 0; display: flex; align-items: center; gap: 12px; font-family: var(--s-jp); font-size: 12px; letter-spacing: .12em; color: #666; }
 body.s-page .s-kicker a { color: #666; }
 .s-kicker .dash { width: 16px; height: 1px; background: #bdb9b1; }
-.s-art-head h1 { margin: 20px 0 0; font-size: 38px; line-height: 1.35; font-weight: 500; letter-spacing: .06em; color: var(--s-title); }
-.s-art-meta { margin: 22px 0 0; display: flex; align-items: center; gap: 10px; color: #444; }
+.s-art-head h1 { margin: 10px 0 0; font-size: 30px; line-height: 1.4; font-weight: 500; letter-spacing: .06em; color: var(--s-title); }
+.s-art-meta { margin: 14px 0 0; display: flex; align-items: center; gap: 10px; color: #444; }
 .s-art-meta .dot { width: 3px; height: 3px; border-radius: 50%; background: #aaa; }
 .s-art-meta .len { font-family: var(--s-mono); font-size: 11px; letter-spacing: .1em; color: #666; }
 .s-art-meta .s-date { font-weight: 300; letter-spacing: .04em; }
-.s-mark { display: block; width: 24px; height: 1px; background: #222; margin: 44px auto 48px; }
-.s-lede { margin: 36px 0 0; text-align: center; font-size: 16px; line-height: 1.9; letter-spacing: .12em; color: #444; }
+.s-mark { display: block; width: 24px; height: 1px; background: #222; margin: 36px 0 44px var(--s-gut); }
+.s-lede { margin: 8px 0 0; text-align: left; font-size: 15px; line-height: 1.8; letter-spacing: .14em; color: #666; }
 .s-lede i { font-style: normal; color: #aaa; }
 
 /* 正文 */
@@ -167,7 +176,7 @@ body.s-page .s-cal-foot a { font-family: var(--s-sans); font-size: 11px; letter-
 .s-epi blockquote { margin: 0 0 0 18px; font-family: var(--s-jp); font-size: 17px; line-height: 1.6; letter-spacing: .28em; }
 .s-epi p { margin: 3.2em 0 0 10px; font-size: 12px; line-height: 1.6; letter-spacing: .24em; color: #666; }
 .s-epi figcaption { margin: 0; text-align: end; font-family: var(--s-jp); font-size: 12px; line-height: 1.6; letter-spacing: .3em; color: #444; }
-.s-epi-h { margin: 3em auto 0; max-width: 520px; text-align: center; font-size: 14px; line-height: 1.9; color: #444; }
+.s-epi-h { margin: 40px 0 0 var(--s-gut); padding-left: 18px; border-left: 2px solid var(--s-red); text-align: left; font-size: 14px; line-height: 1.9; color: #444; }
 .s-epi-h p { margin: 0; }
 .s-epi-h .src { margin-top: 6px; font-size: 12px; letter-spacing: .1em; color: #666; }
 
@@ -230,8 +239,8 @@ body.s-page .s-pn a:hover .pt { text-decoration: underline; text-underline-offse
   .s-card-body { margin-left: 0; }
   .s-card-top .cat { display: none; }
   .s-card .rt { opacity: 1; transform: none; }
-  .s-main { margin-top: 56px; }
-  .s-art-head h1 { font-size: 28px; }
+  .s-main { margin-top: 40px; }
+  .s-art-head h1 { font-size: 26px; }
   .s-prose { font-size: 16px; }
   .s-prose blockquote { margin-left: 1.2em; }
   .s-diary-top { gap: 28px 32px; }
@@ -524,4 +533,29 @@ body.s-page .cx-page .s-kicker { color: #666; }
   .cl-year h2 { position: static; display: flex; align-items: baseline; gap: 14px; }
   .cl-year .n { margin: 0; }
   .cl-list { gap: 20px; }
+}
+
+/* ---------- 普通文章：单张图片缩小靠左，说明竖排在图片右下（gallery 和并排的图不变） ---------- */
+.s-type-essay .s-prose figure.s-fig1 { display: flex; align-items: flex-end; gap: 18px; }
+.s-type-essay .s-prose figure.s-fig1 > :not(figcaption) { flex: 0 1 430px; min-width: 0; margin: 0; }
+.s-type-essay .s-prose figure.s-fig1 img { width: 100%; }
+.s-type-essay .s-prose figure.s-fig1 > figcaption { margin: 0; writing-mode: vertical-rl; flex-direction: row; align-items: center; gap: 12px; font-family: var(--s-jp); font-size: 13px; letter-spacing: .3em; color: #444; }
+.s-type-essay .s-prose figure.s-fig1 > figcaption .fig { font-size: 10px; letter-spacing: .18em; color: #999; }
+.s-type-essay .s-prose figure.s-fig1 > figcaption .bar { width: 1px; height: 14px; }
+/* 说明太长竖排放不下：改回图片下面横排 */
+.s-type-essay .s-prose figure.s-fig1.is-long { display: block; max-width: 430px; }
+.s-type-essay .s-prose figure.s-fig1.is-long > figcaption { margin-top: 12px; writing-mode: horizontal-tb; letter-spacing: .06em; font-size: 12px; color: #666; }
+.s-type-essay .s-prose figure.s-fig1.is-long > figcaption .bar { width: 16px; height: 1px; }
+
+/* 文章开头 · 游记和日记 */
+.s-type-travel .tb-route { justify-content: flex-start; margin-left: var(--s-gut); }
+@media (max-width: 600px) {
+  .s-art-head { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
+  .s-dcard { flex-direction: row; align-items: baseline; gap: 10px; justify-self: start; margin: 0; padding: 6px 12px; border-top: 0; border-left: 3px solid var(--s-red); }
+  .s-dcard b { margin: 0; font-size: 26px; }
+  .s-dcard .wj { margin: 0; }
+  .s-dcard .yr { width: auto; margin: 0; padding: 0; border: 0; }
+  .s-art-head h1 { margin-top: 8px; }
+  .s-main { --s-gut: 0px; }
+  .s-type-essay .s-prose figure.s-fig1 > :not(figcaption) { flex-basis: calc(100% - 32px); }
 }

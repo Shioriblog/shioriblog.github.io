@@ -25,10 +25,15 @@ layout: default
 <main class="s-main s-type-{{ post_type }}" id="content">
   <article>
     <header class="s-art-head">
-      <p class="s-kicker" lang="ja">{% if primary_category %}<a href="{{ cat_url | relative_url }}">{% if primary_category == 'zine' %}ZINE{% else %}{{ primary_category }}{% endif %}</a>{% endif %}{% for tag in visible_tags %}<span class="dash" aria-hidden="true"></span><a href="{{ cat_url | relative_url }}?tag={{ tag | url_encode }}">{{ tag }}</a>{% endfor %}</p>
-      <h1>{{ page.title }}</h1>
-      {% if post_type == 'travel' and page.travel_city %}<p class="s-art-en">{{ page.travel_city }}</p>{% endif %}
-      <p class="s-art-meta"><time class="s-date" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time><span class="s-wd{% if wd == 0 or wd == 6 %} is-weekend{% endif %}" lang="ja">{{ wd_names[wd] }}</span><span class="dot" aria-hidden="true"></span>{% capture s_minutes %}{% include s-minutes.html content=content %}{% endcapture %}<span class="len" id="s-len" data-min="{{ s_minutes | strip }}">约 {{ s_minutes | strip }} 分钟</span></p>
+      {% comment %} 左边一张日历页：月份、日期、星期、年份 {% endcomment %}
+      <time class="s-dcard{% if wd == 0 or wd == 6 %} is-weekend{% endif %}" datetime="{{ page.date | date_to_xmlschema }}"><span class="mo">{{ page.date | date: '%b' | upcase }}</span><b>{{ page.date | date: '%-d' }}</b><span class="wj" lang="ja">{{ wd_names[wd] }}曜日</span><span class="yr">{{ page.date | date: '%Y' }}</span></time>
+      <div class="s-art-col">
+        <p class="s-kicker" lang="ja">{% if primary_category %}<a href="{{ cat_url | relative_url }}">{% if primary_category == 'zine' %}ZINE{% else %}{{ primary_category }}{% endif %}</a>{% endif %}{% for tag in visible_tags %}<span class="dash" aria-hidden="true"></span><a href="{{ cat_url | relative_url }}?tag={{ tag | url_encode }}">{{ tag }}</a>{% endfor %}</p>
+        <h1>{{ page.title }}</h1>
+        {% if post_type == 'travel' and page.travel_city %}<p class="s-art-en">{{ page.travel_city }}</p>{% endif %}
+        {% unless post_type == 'travel' %}<p class="s-lede" id="s-lede" hidden></p>{% endunless %}
+        {% capture s_minutes %}{% include s-minutes.html content=content %}{% endcapture %}<p class="s-art-meta"><span class="len" id="s-len" data-min="{{ s_minutes | strip }}">约 {{ s_minutes | strip }} 分钟</span></p>
+      </div>
     </header>
 
     {% if post_type == 'travel' %}
@@ -44,10 +49,8 @@ layout: default
       {% elsif page.title contains '（上）' %}
         {% assign half = 'first' %}{% assign pair_title = page.title | replace: '（上）', '（下）' %}{% assign pair = site.posts | where: 'title', pair_title | first %}{% assign pair_label = '下半月 →' %}
       {% endif %}
-      <p class="s-lede" id="s-lede" hidden></p>
       <div class="s-diary-top" id="s-diary-top" data-year="{{ page.date | date: '%Y' }}" data-half="{{ half }}"{% if pair %} data-pair-url="{{ pair.url | relative_url }}" data-pair-label="{{ pair_label }}"{% endif %}></div>
     {% else %}
-      <p class="s-lede" id="s-lede" hidden></p>
       <div id="s-epi-slot"></div>
       <span class="s-mark" aria-hidden="true"></span>
     {% endif %}
