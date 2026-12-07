@@ -3,8 +3,6 @@ layout: default
 title: About
 permalink: /about/
 nav: about
-footer_subscribe: false
-subscription: false
 ---
 
 <main class="s-main ab-page" id="content">
@@ -14,7 +12,7 @@ subscription: false
 
   {% comment %}
     一张像海报的页面：左上角错落的三行自我介绍；中间是头像，后面一个细线圆圈，图的左下压着「Shiori 栞」；
-    右边一栏：播客、支持、这个 blog 的历史、问卷、订阅。
+    右边一栏：播客、支持、这个 blog 的历史、问卷。订阅在页脚（和其他页面一样）。
   {% endcomment %}
   <article class="ab-sheet">
     <p class="ab-intro" aria-label="坐标北美，平成废物。一般读者，又宅又腐。好好吃饭，随时摆烂。">
@@ -51,21 +49,6 @@ subscription: false
         <h2>SURVEY</h2>
         <p>如果你偶尔会来这里读东西，我很好奇你是怎么来到这里、喜欢看什么。愿意的话，可以花几分钟填写一份小问卷。<a href="https://docs.google.com/forms/d/e/1FAIpQLSfvrh7kUD01h4HPE1ecbRLPFcDISm2tCY-r0zif0h6fe-2COA/viewform" target="_blank" rel="noopener">填写问卷 →</a></p>
       </section>
-      <section class="ab-blk ab-sub" id="subscribe">
-        <h2><label for="about-brevo-email">SUBSCRIBE</label></h2>
-        <p>通过 Email 订阅更新，或使用 <a href="{{ '/newsletter.xml' | relative_url }}">RSS</a>。</p>
-        <form id="about-subscribe-form" action="https://3693b1ad.sibforms.com/serve/MUIFAJi0O7F8qH7agDpwSWg6oAHlzhb-LHTu98WhY3r3yl4pYcWiAApt44BkjoJrBlTeQHIAJRBKyCJLlhjq-y0oURNC0TfTIjtSMN0A_Ft5ATNSyb3dfEkz3_sxQ9YSL7eF-0Q37f-Mm-WN_-Aq0HFa6-1qqdu-e6LoV3T2ivgpGah7gtKfxP7jitbT8coO_FQfJm_yvkHp_6SzIQ==" method="POST" target="about-brevo-subscribe-target">
-          <input id="about-brevo-email" type="email" name="EMAIL" placeholder="你的邮箱" autocomplete="email" required>
-          <button id="about-subscribe-button" type="submit">订阅 →</button>
-          <a class="rss" href="{{ '/newsletter.xml' | relative_url }}">RSS</a>
-          <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;">
-          <input type="hidden" name="locale" value="en">
-        </form>
-        <iframe id="about-brevo-subscribe-target" name="about-brevo-subscribe-target" title="订阅提交结果" hidden></iframe>
-        <p id="about-subscribe-success" class="ab-status" role="status" hidden>感谢订阅！更新时会收到邮件 ^_^</p>
-        <p class="ab-small">仅用于博客更新通知 · <a href="{{ '/privacy/' | relative_url }}">Privacy</a></p>
-      </section>
     </div>
   </article>
 </main>
-{% include subscribe-script.html form="about-subscribe-form" frame="about-brevo-subscribe-target" success="about-subscribe-success" button="about-subscribe-button" label="订阅 →" %}
