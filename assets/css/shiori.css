@@ -360,8 +360,8 @@ body.s-page .ct-col { display: flex; flex-direction: column; min-width: 0; color
 .ct-ph.is-text .vt { position: absolute; top: 22px; right: 22px; bottom: 60px; writing-mode: vertical-rl; font-size: 15px; font-weight: 500; letter-spacing: .2em; line-height: 1.8; color: #222; }
 .ct-ph.is-text .ln { position: absolute; left: 18px; top: 24px; width: 18px; height: 1px; background: #222; }
 .ct-ph.is-text .dt { position: absolute; left: 18px; bottom: 18px; font-family: var(--s-mono); font-size: 10px; line-height: 1.8; letter-spacing: .16em; color: #888; }
-.ct-no { margin-top: 18px; font-family: var(--s-en); font-style: italic; font-size: 34px; line-height: 1; }
-.ct-jp { margin-top: 14px; font-family: var(--s-jp); font-size: 16px; letter-spacing: .12em; line-height: 1.4; white-space: nowrap; }
+.ct-no { position: absolute; right: 0; bottom: 0; padding: 8px 10px 4px 12px; background: #fff; font-family: var(--s-en); font-style: italic; font-size: 30px; line-height: 1; color: var(--s-title); }
+.ct-jp { margin-top: 18px; font-family: var(--s-jp); font-size: 16px; letter-spacing: .12em; line-height: 1.4; white-space: nowrap; }
 .ct-cn { margin-top: 6px; font-size: 12px; letter-spacing: .2em; color: #777; }
 .ct-n { margin-top: 34px; padding-top: 8px; border-top: 1px solid #222; text-align: right; font-size: 11px; letter-spacing: .1em; color: #666; }
 .ct-n b { margin-right: 2px; font-family: var(--s-mono); font-size: 13px; font-weight: 400; color: var(--s-title); }
