@@ -597,8 +597,7 @@ body.s-page .cx-back:hover { color: #222; }
 .cl-item .tx { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .cl-item .t { margin: 0; font-size: 16px; font-weight: 500; letter-spacing: .14em; line-height: 1.6; color: var(--s-title); }
 .cl-item:hover .t { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.cl-item .sub { display: flex; align-items: center; gap: 10px; font-family: var(--s-jp); font-size: 12px; letter-spacing: .14em; color: #888; }
-.cl-item .sub .s-wd { width: 15px; height: 15px; font-size: 9px; color: #888; }
+.cl-item .sub { font-family: var(--s-jp); font-size: 12px; letter-spacing: .14em; color: #888; }
 .cl-item .d { align-self: center; font-family: var(--s-mono); font-size: 13px; letter-spacing: .04em; color: var(--s-title); }
 @media (max-width: 720px) {
   .s-main.cx-page { --cx-l: 0px; --cx-gap: 0px; }

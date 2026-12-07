@@ -3,11 +3,10 @@ layout: default
 ---
 {% comment %}
   分类页（日記の本番 等）：左上「← 分类」；像书的目录（Contents）：右栏分类名（字距拉开）、副标题和篇数、一行标签（点一个只看那个标签的文章，网址会带上 ?tag=…）。
-  下面按年份：年份一行（右边篇数）；每篇一行，左边横长的图（没有图就浅底一行摘要），右边标题、标签和星期，最右日期。
+  下面按年份：年份一行（右边篇数）；每篇一行，左边横长的图（没有图就浅底一行摘要），右边标题和标签，最右日期。
 {% endcomment %}
 <main class="s-main cx-page" id="content">
   {% assign category_posts = site.categories[page.category_name] %}
-  {% assign wd_names = '日,月,火,水,木,金,土' | split: ',' %}
   <a class="cx-back" href="{{ '/categories/' | relative_url }}">← 分类</a>
   <header class="cx-head">
     <h1 class="cx-title" lang="ja">{{ page.category_name }}</h1>
@@ -54,14 +53,16 @@ layout: default
     <section class="cl-year" aria-label="{{ year.name }} 年">
       <h2><span class="y">{{ year.name }}</span><span class="n"><b>{{ year.items | size }}</b> 篇</span></h2>
       {% for post in year.items %}
-        {% assign wd = post.date | date: '%w' | plus: 0 %}
         {% assign tag_label = '' %}{% for tg in post.tags %}{% unless tg == 'featured' %}{% assign tag_label = tg %}{% break %}{% endunless %}{% endfor %}
         {% include s-card-data.html post=post %}
+        {% comment %} 横长小图（assets/images/strips/，900×300）有就用，没有就用原图 {% endcomment %}
+        {% assign strip = cover %}
+        {% if cover contains '/assets/images/posts/' %}{% assign strip_path = cover | replace: '/assets/images/posts/', '/assets/images/strips/' %}{% assign strip_file = site.static_files | where: 'path', strip_path | first %}{% if strip_file %}{% assign strip = strip_path %}{% endif %}{% endif %}
         <a class="cl-item" href="{{ post.url | relative_url }}" data-post-tags="{{ post.tags | join: '|' | escape }}">
-          {% if cover != '' %}<span class="ph"><img src="{{ cover | relative_url }}" alt="" loading="lazy" decoding="async"></span>{% else %}<span class="ph is-text" aria-hidden="true"><span>{{ excerpt | default: post.title | escape }}</span></span>{% endif %}
+          {% if cover != '' %}<span class="ph"><img src="{{ strip | relative_url }}" alt="" loading="lazy" decoding="async"></span>{% else %}<span class="ph is-text" aria-hidden="true"><span>{{ excerpt | default: post.title | escape }}</span></span>{% endif %}
           <span class="tx">
             <span class="t">{{ post.title }}</span>
-            <span class="sub">{% if tag_label != '' %}<span lang="ja">{{ tag_label }}</span>{% endif %}<span class="s-wd{% if wd == 0 or wd == 6 %} is-weekend{% endif %}" lang="ja">{{ wd_names[wd] }}</span></span>
+            {% if tag_label != '' %}<span class="sub" lang="ja">{{ tag_label }}</span>{% endif %}
           </span>
           <time class="d" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m.%d' }}</time>
         </a>
