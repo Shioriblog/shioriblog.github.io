@@ -137,6 +137,11 @@
         if (written.has(d)) { const a = el('a', null, String(d)); a.href = '#d' + d; a.dataset.d = d; a.setAttribute('aria-label', `${mo}月${d}日`); ds.append(a) }
         else { const sp = el('span', null, String(d)); sp.setAttribute('aria-hidden', 'true'); ds.append(sp) }
       }
+      // 超过 14 天：数字换成小圆点（写了的黑点、没写的空心点），正在读或鼠标移上去时显示日期
+      if (lastWritten - first + 1 > 14) {
+        bar.classList.add('is-dots')
+        ds.querySelectorAll('a, span').forEach((n) => { n.dataset.n = n.textContent; n.textContent = '' })
+      }
       bar.append(el('span', 'rg', `${pad(mo)}.${pad(first)} — ${pad(mo)}.${pad(lastWritten)}`), ds, el('span', 'cnt', `${written.size} / ${lastWritten - first + 1} DAYS`))
       if (top.dataset.pairUrl) { const a = el('a', 'pr', top.dataset.pairLabel); a.href = top.dataset.pairUrl; bar.append(a) }
       top.after(bar)
