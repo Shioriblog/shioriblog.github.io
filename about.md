@@ -12,7 +12,7 @@ nav: about
 
   {% comment %}
     一张像海报的页面：左上角错落的三行自我介绍；中间是头像，后面一个细线圆圈，图的左下压着「Shiori 栞」；
-    右边一栏：播客、支持、这个 blog 的历史、问卷。订阅在页脚（和其他页面一样）。
+    右边一栏：这个 blog 的历史、问卷。订阅在页脚（和其他页面一样）。
   {% endcomment %}
   <article class="ab-sheet">
     <p class="ab-intro" aria-label="坐标北美，平成废物。一般读者，又宅又腐。好好吃饭，随时摆烂。">
@@ -28,14 +28,6 @@ nav: about
     </figure>
 
     <div class="ab-side">
-      <section class="ab-blk">
-        <h2>PODCAST</h2>
-        <p>「普通读者」<a href="https://open.spotify.com/show/6hUUlQ8zkJkx2CzdLXiI0F" target="_blank" rel="noopener">Spotify →</a></p>
-      </section>
-      <section class="ab-blk">
-        <h2>SUPPORT</h2>
-        <p>如果喜欢这里的文字，可以请我喝一杯咖啡。<a href="https://ko-fi.com/shioriblog" target="_blank" rel="noopener">Buy me a coffee →</a></p>
-      </section>
       <section class="ab-blk ab-history" aria-labelledby="ab-history">
         <h2 id="ab-history">BLOG HISTORY</h2>
         <ol>
