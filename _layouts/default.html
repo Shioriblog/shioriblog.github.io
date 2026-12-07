@@ -9,8 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600&family=Noto+Serif+JP:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=IBM+Plex+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
-    {%- comment -%} 页首大标题「独居日記」用的手写钢笔体 Klee One，只下载这四个字 {%- endcomment -%}
-    <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&text={{ site.brand_title | default: site.title | url_encode }}&display=swap" rel="stylesheet">
+    {%- comment -%} 页首大标题「独居日記」和文章开头竖排日期用的手写钢笔体 Klee One，只下载用到的这些字 {%- endcomment -%}
+    <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&text={{ site.brand_title | default: site.title | append: '〇一二三四五六七八九十月日' | url_encode }}&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="{{ '/assets/images/shiori-icon.png' | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
     <link rel="stylesheet" href="{{ '/assets/css/fonts.css' | relative_url }}?v={{ site.time | date: '%s' }}">

@@ -25,8 +25,10 @@ layout: default
 <main class="s-main s-post s-type-{{ post_type }}" id="content">
   <article>
     <header class="s-art-head is-post">
-      {% comment %} 左边一张日历页：月份、日期、星期、年份 {% endcomment %}
-      <time class="s-dcard{% if wd == 0 or wd == 6 %} is-weekend{% endif %}" datetime="{{ page.date | date_to_xmlschema }}"><span class="mo">{{ page.date | date: '%b' | upcase }}</span><b>{{ page.date | date: '%-d' }}</b><span class="wj" lang="ja">{{ wd_names[wd] }}曜日</span><span class="yr">{{ page.date | date: '%Y' }}</span></time>
+      {% comment %} 左边竖排的日期：钢笔字「十二月七日」，旁边红色的星期和竖排年份 {% endcomment %}
+      {%- assign kn = '〇,一,二,三,四,五,六,七,八,九,十,十一,十二,十三,十四,十五,十六,十七,十八,十九,二十,二十一,二十二,二十三,二十四,二十五,二十六,二十七,二十八,二十九,三十,三十一' | split: ',' -%}
+      {%- assign pm = page.date | date: '%-m' | plus: 0 -%}{%- assign pd = page.date | date: '%-d' | plus: 0 -%}
+      <time class="s-vdate{% if wd == 0 or wd == 6 %} is-weekend{% endif %}" datetime="{{ page.date | date_to_xmlschema }}"><span class="v" lang="ja">{{ kn[pm] }}月{{ kn[pd] }}日</span><span class="side"><span class="wj" lang="ja">{{ wd_names[wd] }}</span><span class="yr">{{ page.date | date: '%Y' }}</span></span></time>
       <div class="s-art-col">
         <p class="s-kicker" lang="ja">{% if primary_category %}<a href="{{ cat_url | relative_url }}">{% if primary_category == 'zine' %}ZINE{% else %}{{ primary_category }}{% endif %}</a>{% endif %}{% for tag in visible_tags %}<span class="dash" aria-hidden="true"></span><a href="{{ cat_url | relative_url }}?tag={{ tag | url_encode }}">{{ tag }}</a>{% endfor %}</p>
         <h1>{{ page.title }}</h1>
