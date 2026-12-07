@@ -668,6 +668,7 @@ body.s-page .ar-col { position: relative; display: flex; flex-direction: column;
 body.s-page .ar-page .ar-year[hidden] { display: none; }
 /* 某一年：像书的目录 */
 body.s-page .ar-page .ar-year { display: block; margin-top: 40px; }
+.ar-ystick { position: sticky; top: 0; z-index: 5; margin: 0 -12px; padding: 14px 12px 14px; background: #fff; }
 .ar-ytop { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; border-bottom: 1px solid var(--s-line2); font-size: 12px; letter-spacing: .1em; color: #666; }
 body.s-page .ar-bk { font-family: var(--s-sans); letter-spacing: .2em; color: #666; }
 body.s-page .ar-bk:hover { color: var(--s-title); }
@@ -675,7 +676,7 @@ body.s-page .ar-bk:hover { color: var(--s-title); }
 .ar-yt { margin: 10px 0 0; font-family: var(--s-mono); font-size: 30px; font-weight: 500; letter-spacing: .5em; line-height: 1; color: #9a968e; }
 .ar-yt .is-first { color: var(--s-title); }
 .ar-page .ar-month { display: grid; grid-template-columns: 1fr 420px; column-gap: 0; margin: 0; }
-.ar-page .ar-yt + .ar-month { margin-top: 56px; }
+.ar-page .ar-ystick + .ar-month { margin-top: 56px; }
 .ar-page .ar-month + .ar-month { margin-top: 40px; }
 .ar-month .mn { justify-self: end; margin-right: 18px; padding-top: 2px; font-family: var(--s-en); font-style: italic; font-size: 44px; line-height: .9; color: var(--s-title); }
 .ar-month .mb { padding-left: 16px; border-left: 1px solid var(--s-line2); min-width: 0; }

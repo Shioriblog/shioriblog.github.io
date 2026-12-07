@@ -6,12 +6,9 @@ nav: archive
 ---
 <main class="s-main ar-page" id="content">
   {% assign posts_by_year = site.posts | group_by_exp: 'post', 'post.date | date: "%Y"' %}
-  {% assign oldest = posts_by_year | last %}{% assign newest = posts_by_year | first %}
   <header class="ar-head">
     <p class="s-kicker is-mono">ARCHIVE</p>
     <h1 class="sr-only">归档</h1>
-    {% comment %} 年份范围：最早一篇的年份 — 最新一篇的年份（明年发了文章就自动变成 2027） {% endcomment %}
-    <p class="ar-title">{{ oldest.name }} — {{ newest.name }}</p>
   </header>
 
   {% comment %}
@@ -44,9 +41,12 @@ nav: archive
   {% for year in posts_by_year %}
     {% assign posts_by_month = year.items | group_by_exp: 'post', 'post.date | date: "%-m"' %}
     <section class="ar-year" id="y{{ year.name }}" aria-label="{{ year.name }} 年">
-      <div class="ar-ytop"><a class="ar-bk" href="{{ '/archive/' | relative_url }}">← 全部年份</a><span class="n"><b>{{ year.items | size }}</b> 篇</span></div>
-      {% assign ych = year.name | split: '' %}
-      <h2 class="ar-yt" aria-label="{{ year.name }}">{% for c in ych %}<span{% if forloop.first %} class="is-first"{% endif %}>{{ c }}</span>{% endfor %}</h2>
+      {% comment %} 「← 全部年份」、篇数和年份：往下滚时固定在最上面 {% endcomment %}
+      <div class="ar-ystick">
+        <div class="ar-ytop"><a class="ar-bk" href="{{ '/archive/' | relative_url }}">← 全部年份</a><span class="n"><b>{{ year.items | size }}</b> 篇</span></div>
+        {% assign ych = year.name | split: '' %}
+        <h2 class="ar-yt" aria-label="{{ year.name }}">{% for c in ych %}<span{% if forloop.first %} class="is-first"{% endif %}>{{ c }}</span>{% endfor %}</h2>
+      </div>
       {% for month in posts_by_month %}
         {% assign mi = month.name | plus: 0 | minus: 1 %}
         <div class="ar-month" id="y{{ year.name }}-{{ month.name }}">
