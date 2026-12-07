@@ -3,8 +3,8 @@ layout: default
 ---
 {% comment %}
   分类页（日記の本番 等）：小字 CATEGORIES、分类名、副标题和篇数；一行标签（点一个只看那个标签的文章，网址会带上 ?tag=…）。
-  最新的一篇放大（横长的照片、日期、标题、「」里的一句话），其余的四个一排方形小图，标题在下面；换年份的地方写一个小小的年份。
-  照片和摘要的取法和主页卡片一样（_includes/s-card-data.html）：大图用原图，小图用 4:5 小图（assets/images/covers45/）；没有图的文章是浅灰底竖排标题。
+  下面按年份，左边年份和篇数，右边一篇一块：日期、星期、标签，标题，一句摘要，阅读时间。不放图，也没有横线。
+  摘要的取法和主页卡片一样（_includes/s-card-data.html）。
 {% endcomment %}
 <main class="s-main cx-page" id="content">
   {% assign category_posts = site.categories[page.category_name] %}
@@ -50,56 +50,45 @@ layout: default
           {% endfor %}
   </div>
 
-  <div class="cx-grid" id="cx-grid">
-    {% assign last_year = '' %}
-    {% for post in category_posts %}
-      {% include s-card-data.html post=post %}
-      {% capture minutes %}{% include s-minutes.html content=post.content %}{% endcapture %}
-      {% assign wd = post.date | date: '%w' | plus: 0 %}
-      {% assign y = post.date | date: '%Y' %}
-      {% assign tag_label = '' %}{% for tg in post.tags %}{% unless tg == 'featured' %}{% assign tag_label = tg %}{% break %}{% endunless %}{% endfor %}
-      {% unless forloop.first %}{% if y != last_year %}<p class="cx-year" data-year="{{ y }}">{{ y }}</p>{% endif %}{% endunless %}
-      {% assign last_year = y %}
-      <a class="cx-item{% if forloop.first %} is-hero{% endif %}" href="{{ post.url | relative_url }}" data-post-tags="{{ post.tags | join: '|' | escape }}" data-year="{{ y }}">
-        {% if cover != '' %}
-        <span class="ph"><img src="{% if forloop.first %}{{ cover | relative_url }}{% else %}{{ cover_src | relative_url }}{% endif %}" data-hero-src="{{ cover | relative_url }}" data-small-src="{{ cover_src | relative_url }}" alt="" loading="lazy" decoding="async"></span>
-        {% else %}
-        <span class="ph is-text"><span class="vt">{{ post.title }}</span>{% if tag_label != '' %}<span class="tg" lang="ja">{{ tag_label }}</span>{% endif %}<span class="ln"></span></span>
-        {% endif %}
-        <span class="tx">
-          <span class="k">LATEST</span>
-          <span class="when"><time class="s-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time><span class="s-wd{% if wd == 0 or wd == 6 %} is-weekend{% endif %}" lang="ja">{{ wd_names[wd] }}</span></span>
-          <span class="t">{{ post.title }}</span>
-          {% if excerpt != '' %}<span class="ex">「{{ excerpt | escape }}」</span>{% endif %}
-          <span class="go">约 {{ minutes | strip }} 分钟 · 读下去 →</span>
-        </span>
-      </a>
-    {% else %}
-      <p>这里还没有文章。</p>
-    {% endfor %}
-  </div>
+  {% assign category_years = category_posts | group_by_exp: 'post', "post.date | date: '%Y'" %}
+  {% for year in category_years %}
+    <section class="cl-year" aria-label="{{ year.name }} 年">
+      <h2><span class="y">{{ year.name }}</span><span class="n"><b>{{ year.items | size }}</b> POSTS</span></h2>
+      <div class="cl-list">
+        {% for post in year.items %}
+          {% include s-card-data.html post=post %}
+          {% capture minutes %}{% include s-minutes.html content=post.content %}{% endcapture %}
+          {% assign wd = post.date | date: '%w' | plus: 0 %}
+          {% assign tag_label = '' %}{% for tg in post.tags %}{% unless tg == 'featured' %}{% assign tag_label = tg %}{% break %}{% endunless %}{% endfor %}
+          <a class="cl-item" href="{{ post.url | relative_url }}" data-post-tags="{{ post.tags | join: '|' | escape }}">
+            <span class="when"><time class="s-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m.%d' }}</time><span class="s-wd{% if wd == 0 or wd == 6 %} is-weekend{% endif %}" lang="ja">{{ wd_names[wd] }}</span>{% if tag_label != '' %}<span class="tg" lang="ja">{{ tag_label }}</span>{% endif %}</span>
+            <span class="t">{{ post.title }}</span>
+            {% if excerpt != '' %}<span class="ex">{{ excerpt | escape }}</span>{% endif %}
+            <span class="go">约 {{ minutes | strip }} 分钟 · 读下去 →</span>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+  {% else %}
+    <p>这里还没有文章。</p>
+  {% endfor %}
 
   <script>
     (() => {
       const filters = Array.from(document.querySelectorAll('.category-archive-tag'))
-      const items = Array.from(document.querySelectorAll('.cx-item'))
-      const years = Array.from(document.querySelectorAll('.cx-year'))
+      const items = Array.from(document.querySelectorAll('.cl-item'))
+      const years = Array.from(document.querySelectorAll('.cl-year'))
       if (!items.length) return
       const params = new URLSearchParams(window.location.search)
       const req = params.get('tag')
       let active = req && filters.some((b) => b.dataset.tagFilter === req) ? req : 'all'
       const match = (el, tag) => tag === 'all' || (el.dataset.postTags || '').split('|').includes(tag)
-      const setSrc = (it, hero) => { const img = it.querySelector('img'); if (!img) return; const src = hero ? img.dataset.heroSrc : img.dataset.smallSrc; if (src && img.getAttribute('src') !== src) img.setAttribute('src', src) }
       const render = (updateUrl) => {
         items.forEach((it) => { it.hidden = !match(it, active) })
-        // 第一篇看得到的文章放大
-        let hero = null
-        items.forEach((it) => { const on = !hero && !it.hidden; if (on) hero = it; it.classList.toggle('is-hero', on); setSrc(it, on) })
-        // 年份：这一年后面还有看得到的文章，而且不是紧跟着大图的第一年，才显示
         years.forEach((y) => {
-          let n = y.nextElementSibling, any = false
-          while (n && !n.classList.contains('cx-year')) { if (!n.hidden && !n.classList.contains('is-hero')) { any = true; break } n = n.nextElementSibling }
-          y.hidden = !any || (hero && hero.dataset.year === y.dataset.year)
+          const n = y.querySelectorAll('.cl-item:not([hidden])').length
+          y.hidden = n === 0
+          const b = y.querySelector('.n b'); if (b) b.textContent = n
         })
         filters.forEach((b) => { const on = b.dataset.tagFilter === active; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)) })
         if (updateUrl) {

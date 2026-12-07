@@ -508,3 +508,28 @@ body.s-page .cx-page .s-kicker { color: #666; }
   .cx-item.is-hero .t { font-size: 20px; }
   .cx-year { margin-bottom: -12px; }
 }
+
+/* 分类内页（列表，不放图） */
+.cl-year { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 30px; margin-top: 64px; }
+.cl-year[hidden], .cl-item[hidden] { display: none; }
+.cl-year h2 { margin: 0; font-weight: 400; align-self: start; position: sticky; top: 64px; }
+.cl-year .y { display: block; font-family: var(--s-mono); font-size: 30px; font-weight: 300; line-height: 1; color: var(--s-title); }
+.cl-year .n { display: block; margin-top: 10px; font-family: var(--s-mono); font-size: 10px; letter-spacing: .2em; color: #666; }
+.cl-year .n b { font-weight: 400; }
+.cl-list { display: flex; flex-direction: column; gap: 40px; }
+.cl-item { display: block; color: inherit; }
+.cl-item .when { display: flex; align-items: center; gap: 8px; }
+.cl-item .when .s-date { font-size: 12px; color: #555; }
+.cl-item .when .s-wd { width: 16px; height: 16px; font-size: 9px; }
+.cl-item .tg { margin-left: 6px; font-family: var(--s-jp); font-size: 11px; color: #888; }
+.cl-item .t { display: block; margin-top: 8px; font-size: 18px; font-weight: 500; line-height: 1.6; color: var(--s-title); }
+.cl-item:hover .t { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.cl-item .ex { display: block; margin-top: 6px; font-size: 13.5px; line-height: 1.9; color: var(--s-mute2); }
+.cl-item .go { display: block; margin-top: 8px; font-family: var(--s-mono); font-size: 10px; letter-spacing: .12em; color: #888; }
+.cl-item:hover .go { color: #222; }
+@media (max-width: 720px) {
+  .cl-year { grid-template-columns: 1fr; gap: 20px; margin-top: 48px; }
+  .cl-year h2 { position: static; display: flex; align-items: baseline; gap: 14px; }
+  .cl-year .n { margin: 0; }
+  .cl-list { gap: 32px; }
+}
