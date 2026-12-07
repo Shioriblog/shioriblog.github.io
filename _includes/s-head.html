@@ -4,9 +4,9 @@
 <a class="skip-link" href="#content">跳到正文</a>
 <header class="s-brand">
   {%- if include.home %}
-  <div class="s-brand-name"><h1>{{ site.title }}</h1><span class="s-seal" lang="ja" aria-hidden="true">栞</span></div>
+  <div class="s-brand-name"><h1 lang="ja" aria-label="{{ site.title }}">{{ site.brand_title | default: site.title }}</h1><span class="s-seal" lang="ja" aria-hidden="true">栞</span></div>
   {%- else %}
-  <a class="s-brand-name" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}首页"><span>{{ site.title }}</span><span class="s-seal" lang="ja" aria-hidden="true">栞</span></a>
+  <a class="s-brand-name" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}首页"><span lang="ja">{{ site.brand_title | default: site.title }}</span><span class="s-seal" lang="ja" aria-hidden="true">栞</span></a>
   {%- endif %}
   <p class="s-tagline">{{ site.tagline }}</p>
 </header>

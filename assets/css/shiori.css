@@ -32,7 +32,7 @@ body.s-page a:hover { color: #000; }
 /* ---------- 刊名 + 印章、导航：主页和其他页面一样大 ---------- */
 .s-brand { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 680px; }
 .s-brand-name { position: relative; display: block; margin: 0; color: var(--s-title) !important; }
-.s-brand-name > span:first-child, .s-brand-name h1 { display: block; margin: 0; font-size: 46px; line-height: 1; font-weight: 600; letter-spacing: .08em; padding-left: .08em; color: var(--s-title); }
+.s-brand-name > span:first-child, .s-brand-name h1 { display: block; margin: 0; font-size: 46px; line-height: 1; font-family: 'Klee One', var(--s-serif); font-weight: 600; letter-spacing: .08em; padding-left: .08em; color: var(--s-title); }
 .s-seal { position: absolute; right: -27px; bottom: -5px; width: 19px; height: 19px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: var(--s-red); border-radius: 2px; box-shadow: inset 0 0 0 1.5px var(--s-red), inset 0 0 0 2.5px #f2d9cf; transform: rotate(-3deg); font-family: var(--s-jp); font-size: 10px; font-weight: 500; line-height: 1; color: #fff; }
 .s-tagline { margin: 16px 0 0; font-size: 13px; letter-spacing: .42em; padding-left: .42em; color: #555; }
 .s-wrap.is-home { padding-top: 56px; }
