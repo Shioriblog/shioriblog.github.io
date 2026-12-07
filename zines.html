@@ -28,16 +28,16 @@ sitemap: false
     {% assign pdf_url = zine.pdf %}{% unless pdf_url contains '://' %}{% assign pdf_url = pdf_url | relative_url %}{% endunless %}
     {% assign parts = zine.collection | split: ' · ' %}
     <article class="zn-card{% unless has_pdf %} is-coming{% endunless %}" aria-labelledby="zn-title-{{ forloop.index }}">
-      <p class="zn-side" aria-hidden="true"><span>独 居 日 记 —</span><span>ZINE ISSUE {{ zine.issue }}</span></p>
+      <p class="zn-side" aria-hidden="true"><span class="jp">独居日记 —</span><span class="en">ZINE ISSUE {{ zine.issue }}</span></p>
       {% if has_pdf and cover %}
         {% if zine.reader_url and zine.reader_url != '' %}<a class="zn-cover" href="{{ reader_url | escape }}" aria-label="在线阅读《{{ zine.title | escape }}》">{% else %}<span class="zn-cover">{% endif %}<img src="{{ cover | relative_url }}" alt="《{{ zine.title | escape }}》封面" decoding="async">{% if zine.reader_url and zine.reader_url != '' %}</a>{% else %}</span>{% endif %}
       {% else %}
         <span class="zn-cover is-blank" aria-hidden="true"><i>IN PROGRESS · 编辑中</i></span>
       {% endif %}
       <div class="zn-when">
-        <b>{{ parts[0] | replace: ' 年', '' }}</b><span class="dash" aria-hidden="true">—</span>
+        <b>{{ parts[0] | replace: ' 年', '' }} —</b>
         <span>{{ parts[1] }}</span>
-        {% if has_pdf %}<small>PDF{% if zine.file_size and zine.file_size != '' %} · {{ zine.file_size }}{% endif %}</small>{% endif %}
+        {% if has_pdf %}<small>PDF</small>{% if zine.file_size and zine.file_size != '' %}<small class="sz">{{ zine.file_size }}</small>{% endif %}{% endif %}
       </div>
       <div class="zn-info">
         <h2 id="zn-title-{{ forloop.index }}">{{ zine.title | escape }}</h2>

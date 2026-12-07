@@ -651,11 +651,9 @@ body.s-page .tl-place a:hover { text-decoration: underline; text-underline-offse
 .zn-intro { margin: 12px 0 0; font-size: 13px; letter-spacing: .12em; color: #666; }
 .zn-list { margin-top: 56px; display: flex; flex-direction: column; align-items: center; gap: 72px; }
 .zn-card { box-sizing: border-box; width: 100%; max-width: 460px; padding: 30px 30px 22px; background: #fff; display: grid; grid-template-columns: 74px minmax(0, 1fr); column-gap: 22px; box-shadow: 0 1px 2px rgba(29, 28, 26, .06), 0 10px 30px rgba(29, 28, 26, .10), 0 30px 60px -30px rgba(29, 28, 26, .18); }
-.zn-side { grid-row: 1; margin: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; }
-.zn-side span { writing-mode: vertical-rl; transform: rotate(180deg); }
-.zn-side { flex-direction: row-reverse; justify-content: flex-end; gap: 6px; height: fit-content; }
-.zn-side span:first-child { font-family: var(--s-jp); font-size: 17px; letter-spacing: .3em; color: var(--s-title); }
-.zn-side span:last-child { font-family: var(--s-mono); font-size: 11px; letter-spacing: .3em; color: #666; }
+.zn-side { grid-row: 1; margin: 0; writing-mode: vertical-rl; display: flex; gap: 8px; }
+.zn-side .jp { font-family: var(--s-jp); font-size: 18px; letter-spacing: .32em; color: var(--s-title); }
+.zn-side .en { font-family: var(--s-mono); font-size: 11px; letter-spacing: .3em; color: #666; }
 .zn-cover { grid-row: 1; display: block; background: var(--s-pale); overflow: hidden; }
 .zn-cover img { display: block; width: 100%; height: auto; transition: transform .6s ease; }
 a.zn-cover:hover img { transform: scale(1.02); }
@@ -663,8 +661,8 @@ a.zn-cover:hover img { transform: scale(1.02); }
 .zn-cover.is-blank i { font-style: normal; font-family: var(--s-mono); font-size: 10px; letter-spacing: .2em; color: #999; }
 .zn-when { grid-row: 2; margin-top: 26px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; font-size: 12px; color: var(--s-title); }
 .zn-when b { font-family: var(--s-mono); font-size: 15px; font-weight: 500; letter-spacing: .04em; }
-.zn-when .dash { margin: -2px 0 0 44px; font-size: 12px; }
-.zn-when span:not(.dash) { font-weight: 500; letter-spacing: .1em; }
+.zn-when span { font-weight: 500; letter-spacing: .1em; }
+.zn-when small.sz { margin-top: 0; }
 .zn-when small { margin-top: 14px; font-family: var(--s-mono); font-size: 10px; letter-spacing: .12em; color: #666; }
 .zn-info { grid-row: 2; margin-top: 26px; min-width: 0; }
 .zn-info h2 { margin: 0; font-size: 17px; font-weight: 500; letter-spacing: .1em; line-height: 1.5; color: var(--s-title); }
@@ -679,5 +677,5 @@ body.s-page .zn-foot a:hover { color: var(--s-title); text-decoration: underline
 @media (max-width: 520px) {
   .s-main.zn-page { margin-top: 36px; }
   .zn-card { padding: 22px 20px 18px; grid-template-columns: 52px minmax(0, 1fr); column-gap: 16px; }
-  .zn-side span:first-child { font-size: 15px; }
+  .zn-side .jp { font-size: 15px; }
 }
