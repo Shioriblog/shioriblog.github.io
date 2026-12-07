@@ -178,19 +178,6 @@ body.s-page .s-kicker a { color: #666; }
 .s-prose .conversation-quote { display: block; margin: .3em 0; padding-left: 1em; border-left: 1px solid #d6d3cc; font-size: 14px; color: #555; }
 
 /* 日记：月历 + 竖排题辞 */
-.s-diary-top { margin-top: 64px; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 32px 72px; }
-.s-cal { flex: 0 0 252px; display: flex; flex-direction: column; gap: 8px; }
-.s-cal-head { display: flex; justify-content: space-between; padding-bottom: 6px; border-bottom: 1px solid #222; font-family: var(--s-mono); font-size: 11px; letter-spacing: .2em; color: #555; }
-.s-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 2px; text-align: center; font-family: var(--s-mono); font-size: 11px; }
-.s-cal-grid .wd { font-family: var(--s-jp); font-size: 10px; line-height: 1.4; padding-bottom: 6px; color: #666; }
-.s-cal-grid .d { height: 30px; line-height: 20px; color: #cfccc4; }
-.s-cal-grid .d.in { color: #8f8b83; }
-body.s-page .s-cal-grid a { display: flex; flex-direction: column; align-items: center; height: 30px; color: var(--s-title); }
-.s-cal-grid a span { line-height: 20px; font-weight: 500; }
-.s-cal-grid a i { width: 4px; height: 4px; border-radius: 50%; background: var(--s-red); }
-body.s-page .s-cal-grid a:hover span { color: var(--s-red); }
-.s-cal-foot { display: flex; justify-content: space-between; padding-top: 4px; font-family: var(--s-mono); font-size: 10px; letter-spacing: .12em; color: #666; }
-body.s-page .s-cal-foot a { font-family: var(--s-sans); font-size: 11px; letter-spacing: .16em; color: #444; }
 .s-epi { flex: none; margin: 0; height: fit-content; min-height: 276px; writing-mode: vertical-rl; color: var(--s-title); }
 .s-epi blockquote { margin: 0 0 0 18px; font-family: var(--s-jp); font-size: 17px; line-height: 1.6; letter-spacing: .28em; }
 .s-epi p { margin: 3.2em 0 0 10px; font-size: 12px; line-height: 1.6; letter-spacing: .24em; color: #666; }
@@ -272,8 +259,6 @@ body.s-page .s-pn a:hover .pt { text-decoration: underline; text-underline-offse
   .s-art-head.is-post h1 { font-size: 26px; }
   .s-prose { font-size: 16px; }
   .s-prose blockquote { margin-left: 1.2em; }
-  .s-diary-top { gap: 28px 32px; }
-  .s-cal { flex-basis: 100%; max-width: 300px; }
   .s-epi { min-height: 230px; }
   .s-pn { grid-template-columns: 1fr; }
   .s-pn > *:last-child { text-align: left; }
@@ -535,9 +520,26 @@ body.s-page .cx-page .s-kicker { color: #666; }
 
 /* 文章开头 · 游记和日记 */
 .s-type-travel .tb-route { justify-content: flex-start; margin-left: var(--s-gut); }
-.s-diary-top { margin: 48px 0 0 var(--s-gut); justify-content: flex-start; }
-.s-diary-top .s-epi-h { margin: 0; flex: 1 1 240px; min-width: 0; }
-@media (min-width: 721px) { .s-diary-top { flex-wrap: nowrap; align-items: center; gap: 40px; } }
+/* 日记开头：副标题和题辞靠左放在一起；下面一行日期条（往下读时固定在顶部） */
+.s-diary-top { margin: 40px 0 0 var(--s-gut); }
+.s-lede.is-diary { margin: 0; font-size: 17px; line-height: 1.8; letter-spacing: .12em; color: #333; }
+.s-lede.is-diary i { color: var(--s-red); }
+.s-diary-top .s-epi-h { margin: 18px 0 0; max-width: 460px; font-size: 13px; color: #666; }
+.s-dbar { position: sticky; top: 0; z-index: 20; margin: 36px 0 12px var(--s-gut); padding: 10px 0; display: flex; align-items: center; gap: 14px; background: #fff; border-top: 1px solid var(--s-line); border-bottom: 1px solid var(--s-line); font-family: var(--s-mono); font-size: 10.5px; letter-spacing: .08em; color: #888; }
+.s-dbar::before { content: ""; position: absolute; z-index: -1; top: -1px; bottom: -1px; left: calc(-1 * var(--s-gut) - 60px); right: -60px; background: #fff; }
+.s-dbar .rg { color: #555; white-space: nowrap; }
+.s-dbar .ds { display: flex; align-items: center; gap: 2px; }
+.s-dbar .ds > * { min-width: 19px; padding: 2px 0; text-align: center; font-size: 11px; border-radius: 2px; }
+.s-dbar .ds span { color: #d3d0c9; }
+body.s-page .s-dbar .ds a { color: var(--s-title); }
+body.s-page .s-dbar .ds a:hover { color: var(--s-red); }
+body.s-page .s-dbar .ds a.is-on { background: var(--s-red); color: #fff; }
+.s-dbar .cnt { margin-left: auto; white-space: nowrap; }
+body.s-page .s-dbar .pr { font-family: var(--s-sans); font-size: 11px; letter-spacing: .14em; color: #444; white-space: nowrap; }
+@media (max-width: 600px) {
+  .s-dbar { flex-wrap: wrap; gap: 8px 14px; }
+  .s-dbar .ds { order: 3; flex-basis: 100%; overflow-x: auto; }
+}
 /* 日记里每天的日期：红色 */
 .s-dday .k, .s-dday .s-wd { color: var(--s-red); }
 .s-dday .s-wd.is-weekend { border-color: var(--s-red); }
