@@ -2,7 +2,7 @@
   文章页（2026.12 新版）在浏览器里重新排版：正文的 Markdown 不用改。
   - 书眉：往下滚 520px 以后出现
   - 字数（中日韩文字一个算一字，英文一个词算一字）；阅读时间和主页卡片一样，在 _includes/s-minutes.html 里算
-  - 开头的 diary-lede → 标题下面「」里的一句；题辞（diary-epigraph）→ 日记：月历旁边竖排；普通文章：居中
+  - 开头的 diary-lede → 标题下面「」里的一句；题辞（diary-epigraph）→ 日记：月历旁边横排；普通文章：标题下面，左边红线
   - 日记：h3.diary-entry-date → 十一月十四日 + 星期（周末画圈），照片右下角印日期；上面的月历点日期跳到那一天
   - 普通文章：第一段首字下沉，图片说明前面加 FIG. 01；单张图片缩小靠左，说明竖排在右下
   - 游记：左边一条细线，每天一个黑点（日期、DAY N、地方）；顶上一条路线，往下滚时固定，读到哪一天那一站变红。照片一组一组排（一张按原比例，两张一排，更多的排成方块），照片说明（figcaption，或者写得像说明的 alt）写在下面
@@ -126,14 +126,14 @@
       const pad = (n) => String(n).padStart(2, '0')
       top.dataset.range = `${pad(mo)}.${pad(first)} — ${pad(mo)}.${pad(lastWritten)}`
     }
+    // 题辞：月历右边横排，左边一条红线（和普通文章的引文一样）
     if (epi) {
       const { main, trans, src } = epiParts()
-      const fig = el('figure', 's-epi')
-      const bq = el('blockquote', null, main); bq.lang = 'ja'
-      fig.append(bq)
-      if (trans) fig.append(el('p', null, trans))
-      if (src) { const c = el('figcaption', null, src); c.lang = 'ja'; fig.append(c) }
-      top.append(fig)
+      const box = el('div', 's-epi-h')
+      main.split('\n').forEach((line) => { const p = el('p', null, line); p.lang = 'ja'; box.append(p) })
+      if (trans) box.append(el('p', null, trans))
+      if (src) box.append(el('p', 'src', '—— ' + src))
+      top.append(box)
       epi.remove()
     }
     if (!top.children.length) top.remove()

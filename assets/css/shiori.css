@@ -561,6 +561,11 @@ body.s-page .cx-page .s-kicker { color: #666; }
 /* 文章开头 · 游记和日记 */
 .s-type-travel .tb-route { justify-content: flex-start; margin-left: var(--s-gut); }
 .s-diary-top { margin: 48px 0 0 var(--s-gut); justify-content: flex-start; }
+.s-diary-top .s-epi-h { margin: 0; flex: 1 1 240px; min-width: 0; }
+@media (min-width: 721px) { .s-diary-top { flex-wrap: nowrap; align-items: center; gap: 40px; } }
+/* 日记里每天的日期：红色 */
+.s-dday .k, .s-dday .s-wd { color: var(--s-red); }
+.s-dday .s-wd.is-weekend { border-color: var(--s-red); }
 @media (max-width: 600px) {
   .s-art-head.is-post { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
   .s-dcard { flex-direction: row; align-items: baseline; gap: 10px; justify-self: start; margin: 0; padding: 6px 12px; border-top: 0; border-left: 3px solid var(--s-red); }
