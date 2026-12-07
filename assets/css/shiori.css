@@ -574,3 +574,35 @@ body.s-page .cx-page .s-kicker { color: #666; }
   .s-type-essay .s-prose figure.s-fig1.is-long > figcaption { position: static; height: auto; margin-top: 12px; writing-mode: horizontal-tb; text-align: left; font-size: 12px; letter-spacing: .06em; color: #666; }
   .s-type-essay .s-prose figure.s-fig1.is-long > figcaption .bar { width: 16px; height: 1px; margin: 0 10px; }
 }
+
+/* ---------- 分类内页：像书的目录 ---------- */
+.s-main.cx-page { max-width: 760px; margin-top: 40px; --cx-l: 320px; --cx-gap: 48px; }
+body.s-page .cx-back { display: inline-block; font-family: var(--s-sans); font-size: 12px; letter-spacing: .2em; color: #666; }
+body.s-page .cx-back:hover { color: #222; }
+.cx-head { margin: 28px 0 0 calc(var(--cx-l) + var(--cx-gap)); }
+.cx-page .cx-title { margin: 0 !important; font-size: 26px; font-weight: 400 !important; letter-spacing: .36em !important; line-height: 1.4; }
+.cx-page .cx-desc { margin-top: 10px; font-size: 12px; }
+.cx-page .cx-tags { margin: 22px 0 0 calc(var(--cx-l) + var(--cx-gap)); justify-content: flex-start; gap: 8px 20px; }
+.cl-year { display: block; margin-top: 64px; }
+.cl-year h2 { position: static; margin: 0 0 28px calc(var(--cx-l) + var(--cx-gap)); display: flex; align-items: baseline; justify-content: space-between; font-weight: 500; }
+.cl-year .y { display: inline; font-family: var(--s-jp); font-size: 17px; font-weight: 500; letter-spacing: .4em; color: var(--s-title); }
+.cl-year .n { display: inline; margin: 0; font-family: var(--s-sans); font-size: 12px; letter-spacing: .1em; color: #666; }
+.cl-year .n b { font-family: var(--s-mono); font-size: 14px; font-weight: 400; color: var(--s-title); }
+.cl-item { display: grid; grid-template-columns: var(--cx-l) minmax(0, 1fr) auto; column-gap: var(--cx-gap); align-items: center; margin-top: 26px; color: inherit; }
+.cl-item .ph { display: block; aspect-ratio: 4.4 / 1; overflow: hidden; background: var(--s-pale); }
+.cl-item .ph img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.cl-item:hover .ph img { transform: scale(1.04); }
+.cl-item .ph.is-text { display: flex; align-items: center; padding: 0 18px; box-sizing: border-box; }
+.cl-item .ph.is-text span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; letter-spacing: .08em; color: #888; }
+.cl-item .tx { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.cl-item .t { margin: 0; font-size: 16px; font-weight: 500; letter-spacing: .14em; line-height: 1.6; color: var(--s-title); }
+.cl-item:hover .t { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.cl-item .sub { display: flex; align-items: center; gap: 10px; font-family: var(--s-jp); font-size: 12px; letter-spacing: .14em; color: #888; }
+.cl-item .sub .s-wd { width: 15px; height: 15px; font-size: 9px; color: #888; }
+.cl-item .d { align-self: center; font-family: var(--s-mono); font-size: 13px; letter-spacing: .04em; color: var(--s-title); }
+@media (max-width: 720px) {
+  .s-main.cx-page { --cx-l: 0px; --cx-gap: 0px; }
+  .cx-head, .cx-page .cx-tags, .cl-year h2 { margin-left: 0; }
+  .cl-item { grid-template-columns: minmax(0, 1fr) auto; row-gap: 12px; column-gap: 16px; }
+  .cl-item .ph { grid-column: 1 / -1; aspect-ratio: 3 / 1; }
+}
