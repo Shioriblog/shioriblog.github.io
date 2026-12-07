@@ -30,11 +30,11 @@ nav: home
       {%- capture minutes %}{% include s-minutes.html content=post.content %}{% endcapture -%}
       {%- assign tag_label = '' -%}{%- for tg in post.tags -%}{%- unless tg == 'featured' %}{% assign tag_label = tg %}{% break %}{% endunless -%}{%- endfor -%}
     <article class="s-card">
-      <p class="s-card-top"><time class="s-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time><span class="s-wd{% if wd == 0 or wd == 6 %} is-weekend{% endif %}" lang="ja">{{ wd_names[wd] }}</span><span class="rule" aria-hidden="true"></span>{% if first_category %}<span class="cat" lang="ja">{{ first_category }}</span>{% endif %}</p>
+      <p class="s-card-top"><time class="s-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time><span class="s-wd{% if wd == 0 or wd == 6 %} is-weekend{% endif %}" lang="ja">{{ wd_names[wd] }}</span></p>
       {%- if cover_src != '' %}
-      <a class="ph" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ cover_src | relative_url }}" alt="" loading="lazy" decoding="async"></a>
+      <a class="ph" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ cover_src | relative_url }}" alt="" loading="lazy" decoding="async">{% if first_category %}<span class="cat" lang="ja">{{ first_category }}</span>{% endif %}</a>
       {%- else %}
-      <a class="ph is-text" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><span class="vt">{{ post.title }}</span>{% if tag_label != '' %}<span class="tg" lang="ja">{{ tag_label }}</span>{% endif %}<span class="ln"></span></a>
+      <a class="ph is-text" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><span class="vt">{{ post.title }}</span>{% if tag_label != '' %}<span class="tg" lang="ja">{{ tag_label }}</span>{% endif %}<span class="ln"></span>{% if first_category %}<span class="cat" lang="ja">{{ first_category }}</span>{% endif %}</a>
       {%- endif %}
       <div class="s-card-body">
         <a class="t" href="{{ post.url | relative_url }}">{{ post.title }}</a>

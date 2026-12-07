@@ -77,8 +77,6 @@ body.s-page .s-colophon-links a { color: #666; }
 .s-date { font-family: var(--s-mono); font-size: 13px; font-weight: 300; letter-spacing: .02em; }
 .s-wd { display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; box-sizing: border-box; font-family: var(--s-jp); font-size: 10px; line-height: 1; color: #555; flex: none; }
 .s-wd.is-weekend { border: 1px solid #777; border-radius: 50%; }
-.s-card-top .rule { flex: 1; min-width: 12px; height: 1px; background: var(--s-line2); }
-.s-card-top .cat { font-family: var(--s-jp); font-size: 10px; letter-spacing: .04em; color: #666; white-space: nowrap; }
 .s-card .ph { display: block; margin-left: 14px; transition: transform .3s ease; }
 .s-card:hover .ph { transform: translateY(-3px); }
 .s-card .ph img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
@@ -101,6 +99,10 @@ body.s-page .s-card .t:hover { text-decoration: underline; text-underline-offset
   .s-card-body { width: 150px; margin: 16px 0 0 24px; }
   body.s-page .s-card .t { font-size: 13px; }
 }
+/* 分类：白底小标签，压在图片右下角、探出图外 */
+.s-card .ph { position: relative; }
+.s-card .ph .cat { position: absolute; right: -24px; bottom: -10px; padding: 5px 9px; background: #fff; font-family: var(--s-jp); font-size: 10px; line-height: 1; letter-spacing: .08em; color: #555; white-space: nowrap; }
+@media (max-width: 720px) { .s-card .ph .cat { right: -12px; } }
 .s-card .ex { font-size: 11.5px; line-height: 1.75; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .s-pager { margin-top: 56px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; border-top: 1px solid var(--s-line); padding-top: 18px; }
 .s-pager .n { font-size: 13px; letter-spacing: .3em; color: #444; }
@@ -250,7 +252,6 @@ body.s-page .s-pn a:hover .pt { text-decoration: underline; text-underline-offse
   .s-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 18px; }
   .s-card .ph { margin-left: 0; }
   .s-card-body { margin-left: 0; }
-  .s-card-top .cat { display: none; }
   .s-card .rt { opacity: 1; transform: none; }
   .s-main { margin-top: 56px; }
   .s-main.s-post { margin-top: 40px; }
