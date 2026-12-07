@@ -535,17 +535,13 @@ body.s-page .cx-page .s-kicker { color: #666; }
   .cl-list { gap: 20px; }
 }
 
-/* ---------- 普通文章：单张图片缩小靠左，说明竖排在图片右下（gallery 和并排的图不变） ---------- */
-.s-type-essay .s-prose figure.s-fig1 { display: flex; align-items: flex-end; gap: 18px; }
-.s-type-essay .s-prose figure.s-fig1 > :not(figcaption) { flex: 0 1 430px; min-width: 0; margin: 0; }
-.s-type-essay .s-prose figure.s-fig1 img { width: 100%; }
-.s-type-essay .s-prose figure.s-fig1 > figcaption { margin: 0; writing-mode: vertical-rl; flex-direction: row; align-items: center; gap: 12px; font-family: var(--s-jp); font-size: 13px; letter-spacing: .3em; color: #444; }
+/* ---------- 普通文章：单张图片缩小靠左，说明竖排在图片右边、从下往上对齐；说明长就折成两三行竖排（gallery 和并排的图不变） ---------- */
+.s-type-essay .s-prose figure.s-fig1 { --w: min(430px, calc(100% - 40px)); position: relative; }
+.s-type-essay .s-prose figure.s-fig1 > :not(figcaption) { display: block; width: var(--w); margin: 0; }
+.s-type-essay .s-prose figure.s-fig1 > :not(figcaption) img { width: 100%; }
+.s-type-essay .s-prose figure.s-fig1 > figcaption { position: absolute; left: calc(var(--w) + 18px); bottom: 0; height: 100%; margin: 0; display: block; writing-mode: vertical-rl; text-align: end; font-family: var(--s-jp); font-size: 13px; line-height: 1.8; letter-spacing: .3em; color: #444; }
 .s-type-essay .s-prose figure.s-fig1 > figcaption .fig { font-size: 10px; letter-spacing: .18em; color: #999; }
-.s-type-essay .s-prose figure.s-fig1 > figcaption .bar { width: 1px; height: 14px; }
-/* 说明太长竖排放不下：改回图片下面横排 */
-.s-type-essay .s-prose figure.s-fig1.is-long { display: block; max-width: 430px; }
-.s-type-essay .s-prose figure.s-fig1.is-long > figcaption { margin-top: 12px; writing-mode: horizontal-tb; letter-spacing: .06em; font-size: 12px; color: #666; }
-.s-type-essay .s-prose figure.s-fig1.is-long > figcaption .bar { width: 16px; height: 1px; }
+.s-type-essay .s-prose figure.s-fig1 > figcaption .bar { display: inline-block; width: 1px; height: 14px; margin: 10px 0; vertical-align: middle; }
 
 /* 文章开头 · 游记和日记 */
 .s-type-travel .tb-route { justify-content: flex-start; margin-left: var(--s-gut); }
@@ -558,5 +554,10 @@ body.s-page .cx-page .s-kicker { color: #666; }
   .s-dcard .yr { width: auto; margin: 0; padding: 0; border: 0; }
   .s-art-head h1 { margin-top: 8px; }
   .s-main { --s-gut: 0px; }
-  .s-type-essay .s-prose figure.s-fig1 > :not(figcaption) { flex-basis: calc(100% - 32px); }
+  .s-type-essay .s-prose figure.s-fig1 { --w: calc(100% - 30px); }
+  .s-type-essay .s-prose figure.s-fig1 > figcaption { left: calc(var(--w) + 10px); }
+  /* 手机上说明长的放不下竖排，改回图片下面横排 */
+  .s-type-essay .s-prose figure.s-fig1.is-long { --w: 100%; }
+  .s-type-essay .s-prose figure.s-fig1.is-long > figcaption { position: static; height: auto; margin-top: 12px; writing-mode: horizontal-tb; text-align: left; font-size: 12px; letter-spacing: .06em; color: #666; }
+  .s-type-essay .s-prose figure.s-fig1.is-long > figcaption .bar { width: 16px; height: 1px; margin: 0 10px; }
 }

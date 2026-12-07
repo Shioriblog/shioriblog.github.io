@@ -318,12 +318,12 @@
     // 第一段首字下沉（序言、对话之外的第一段文字）
     const firstP = Array.from(prose.children).find((n) => n.matches('p') && !n.classList.length && /^[㐀-鿿぀-ヿA-Za-z]/.test(n.textContent.trim()))
     if (firstP && firstP === prose.firstElementChild) firstP.classList.add('s-dropcap')
-    // 单张图片（不在 gallery 里、也不是并排的几张）：缩小靠左，说明竖排；说明太长就横排
+    // 单张图片（不在 gallery 里、也不是并排的几张）：缩小靠左，说明竖排在右边（长的折成几行）；手机上说明长的就横排在下面
     prose.querySelectorAll('figure').forEach((f) => {
       if (f.parentElement.closest('figure') || f.querySelectorAll('img').length !== 1) return
       f.classList.add('s-fig1')
       const cap = f.querySelector(':scope > figcaption')
-      if (cap && cap.textContent.trim().length > 14) f.classList.add('is-long')
+      if (cap && cap.textContent.trim().length > 6) f.classList.add('is-long')
     })
     // 图片说明：FIG. 01 —— 说明
     let fig = 0
