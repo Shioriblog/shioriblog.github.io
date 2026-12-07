@@ -22,9 +22,9 @@ layout: default
   </div>
 </div>
 
-<main class="s-main s-type-{{ post_type }}" id="content">
+<main class="s-main s-post s-type-{{ post_type }}" id="content">
   <article>
-    <header class="s-art-head">
+    <header class="s-art-head is-post">
       {% comment %} 左边一张日历页：月份、日期、星期、年份 {% endcomment %}
       <time class="s-dcard{% if wd == 0 or wd == 6 %} is-weekend{% endif %}" datetime="{{ page.date | date_to_xmlschema }}"><span class="mo">{{ page.date | date: '%b' | upcase }}</span><b>{{ page.date | date: '%-d' }}</b><span class="wj" lang="ja">{{ wd_names[wd] }}曜日</span><span class="yr">{{ page.date | date: '%Y' }}</span></time>
       <div class="s-art-col">
