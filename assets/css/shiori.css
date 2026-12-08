@@ -114,7 +114,7 @@ body.s-page .s-pager a { font-family: var(--s-sans); font-size: 12px; letter-spa
 
 /* ---------- 文章页 ---------- */
 .s-main { width: 100%; max-width: 640px; margin-top: 88px; }
-.s-main.s-post { margin-top: 56px; }
+.s-main.s-post { max-width: 560px; margin-top: 56px; }  /* 正文 16px、字距 .06em，一行约 33 字 */
 /* 文章开头：左边一张日历页，右边分类、标题、一句话、阅读时间（--s-gut = 日历页宽 + 间距，下面的引文、短横跟着对齐） */
 .s-main { --s-gut: 108px; }
 .s-art-head { display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -139,7 +139,7 @@ body.s-page .s-kicker a { color: #666; }
 .s-lede i { font-style: normal; color: #aaa; }
 
 /* 正文 */
-.s-prose { font-size: 17px; line-height: 2.05; color: var(--s-body); text-align: justify; text-autospace: normal; text-spacing-trim: trim-start; hanging-punctuation: allow-end last; }
+.s-prose { font-size: 16px; line-height: 2.1; letter-spacing: .06em; color: var(--s-body); text-align: justify; text-autospace: normal; text-spacing-trim: trim-start; hanging-punctuation: allow-end last; }
 .s-prose p { margin: 0 0 1.15em; }
 .s-prose a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; text-decoration-color: #bbb; }
 .s-prose .s-dropcap::first-letter { float: left; font-size: 62px; line-height: 1; font-weight: 600; color: var(--s-title); margin: 5px 12px 0 0; }
