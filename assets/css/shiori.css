@@ -413,15 +413,16 @@ body.s-page .tj-stop:hover b { color: var(--s-red); }
 .tj-body { margin-top: 26px; text-align: justify; }
 .tj-body h4, .tj-body h5, .tj-intro h4 { margin: 2em 0 .8em; font-size: 16px; font-weight: 500; letter-spacing: .1em; color: var(--s-title); }
 .tj-body h4::before, .tj-body h5::before { content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 10px 3px 0; border-radius: 50%; background: var(--s-red); }
-.tj-ph { display: grid; gap: 8px; margin: 1.8em 0; align-items: start; }
+/* 游记配图：缩小的方格（一行 4 张小方图，点开看大图），留白多一些 */
+.tj-ph { display: grid; gap: 6px; margin: 1.6em 0; align-items: start; justify-content: start; }
 .tj-ph figure { margin: 0; min-width: 0; }
 .tj-ph img { display: block; width: 100%; height: auto; object-fit: cover; cursor: zoom-in; }
-.tj-ph.is-one img { height: auto; max-height: 760px; object-fit: contain; width: auto; max-width: 100%; }
-.tj-ph.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tj-ph.is-one { max-width: 440px; }
+.tj-ph.is-one img { height: auto; max-height: 480px; object-fit: contain; width: auto; max-width: 100%; }
+.tj-ph.is-two { grid-template-columns: repeat(2, 150px); }
 .tj-ph.is-two img { aspect-ratio: 4 / 5; }
-.tj-ph.is-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tj-ph.is-four, .tj-ph.is-many { grid-template-columns: repeat(4, 108px); }
 .tj-ph.is-four img, .tj-ph.is-many img { aspect-ratio: 1 / 1; }
-.tj-ph.is-many { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .tj-cap { margin: -1.2em 0 1.8em !important; font-size: 12px !important; line-height: 1.7 !important; letter-spacing: .06em; color: #888; }
 .tj-end { position: absolute; left: 12px; bottom: 0; width: 9px; height: 9px; box-sizing: border-box; border-radius: 50%; border: 1px solid #222; background: #fff; }
 @media (max-width: 720px) {
@@ -430,7 +431,8 @@ body.s-page .tj-stop:hover b { color: var(--s-red); }
   .tj-day { padding-left: 34px; }
   .tj-day::before { left: -1px; top: 8px; width: 15px; height: 15px; }
   .tj-end { left: 2px; }
-  .tj-ph.is-many { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tj-ph.is-four, .tj-ph.is-many { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tj-ph.is-two { grid-template-columns: repeat(2, minmax(0, 150px)); }
   .tj-route { margin-bottom: 36px; }
 }
 
