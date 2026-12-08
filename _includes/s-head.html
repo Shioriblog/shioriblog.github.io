@@ -1,10 +1,10 @@
 {%- comment -%}
-  页头（2026.12 新版）。主页和其他页面一样大：刊名 + 印章、一句话、导航、一条细线。主页用 include s-head.html home=true（刊名是 h1）。
+  页头（2026.12 新版）。主页和其他页面一样大：刊名 + 印章、一句话、导航、一条细线。主页用 include s-head.html home=true（刊名是 h1）。刊名在每一页都能点回主页。
 {%- endcomment -%}
 <a class="skip-link" href="#content">跳到正文</a>
 <header class="s-brand">
   {%- if include.home %}
-  <div class="s-brand-name"><h1 lang="ja" aria-label="{{ site.title }}">{{ site.brand_title | default: site.title }}</h1><span class="s-seal" lang="ja" aria-hidden="true">栞</span></div>
+  <a class="s-brand-name" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}首页"><h1 lang="ja" aria-label="{{ site.title }}">{{ site.brand_title | default: site.title }}</h1><span class="s-seal" lang="ja" aria-hidden="true">栞</span></a>
   {%- else %}
   <a class="s-brand-name" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}首页"><span lang="ja">{{ site.brand_title | default: site.title }}</span><span class="s-seal" lang="ja" aria-hidden="true">栞</span></a>
   {%- endif %}
