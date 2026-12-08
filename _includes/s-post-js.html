@@ -137,11 +137,13 @@
         if (written.has(d)) { const a = el('a', null, String(d)); a.href = '#d' + d; a.dataset.d = d; a.setAttribute('aria-label', `${mo}月${d}日`); ds.append(a) }
         else { const sp = el('span', null, String(d)); sp.setAttribute('aria-hidden', 'true'); ds.append(sp) }
       }
-      // 像尺子上的刻度：每天一条细竖线，写了的那天长一点、黑色；正在读或鼠标移上去时变红并显示日期
+      // 像尺子上的刻度：每天一条细竖线，写了的那天长一点、黑色；正在读或鼠标指着的那天变红，日期写在刻度右边
       bar.classList.add('is-ticks')
       ds.querySelectorAll('a, span').forEach((n) => { n.dataset.n = n.textContent; n.textContent = '' })
       bar.append(el('span', 'rg', `${pad(mo)}.${pad(first)} — ${pad(mo)}.${pad(lastWritten)}`), ds, el('span', 'cnt', `${written.size} / ${lastWritten - first + 1} DAYS`))
       if (top.dataset.pairUrl) { const a = el('a', 'pr', top.dataset.pairLabel); a.href = top.dataset.pairUrl; bar.append(a) }
+      // 刻度右边：正在读（或鼠标指着）的那天
+      const now = el('span', 'now'); now.setAttribute('aria-hidden', 'true'); ds.after(now)
       top.after(bar)
       // 往下读时：日期条贴在顶部，正在读的那天变红
       const secs = Array.from(prose.querySelectorAll('.s-day'))
@@ -153,8 +155,14 @@
           secs.forEach((sec) => { if (sec.getBoundingClientRect().top < lim) cur = sec.id.slice(1) })
         }
         links.forEach((a) => a.classList.toggle('is-on', a.dataset.d === cur))
+        now.textContent = cur ? `${pad(mo)}.${pad(+cur)}` : ''
       }
       window.addEventListener('scroll', mark, { passive: true }); mark()
+      links.forEach((a) => {
+        a.title = `${mo}月${a.dataset.d}日`
+        a.addEventListener('mouseenter', () => { now.textContent = `${pad(mo)}.${pad(+a.dataset.d)}` })
+        a.addEventListener('mouseleave', mark)
+      })
     }
     if (!top.children.length) top.remove()
   } else if (type === 'travel') {

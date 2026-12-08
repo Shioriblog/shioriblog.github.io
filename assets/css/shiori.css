@@ -535,12 +535,12 @@ body.s-page .s-dbar .ds a { color: var(--s-title); }
 body.s-page .s-dbar .ds a:hover { color: var(--s-red); }
 body.s-page .s-dbar .ds a.is-on { background: var(--s-red); color: #fff; }
 .s-dbar .cnt { margin-left: auto; white-space: nowrap; }
-.s-dbar.is-ticks .ds { gap: 5px; align-items: flex-end; height: 16px; }
+.s-dbar.is-ticks .ds { gap: 5px; align-items: flex-end; height: 14px; }
 .s-dbar.is-ticks .ds > * { position: relative; display: block; width: 1px; min-width: 0; height: 7px; padding: 0; border-radius: 0; background: #dcd9d2; }
 body.s-page .s-dbar.is-ticks .ds a { height: 13px; background: var(--s-title); }
 .s-dbar.is-ticks .ds a::before { content: ""; position: absolute; inset: -4px -3px; }
 body.s-page .s-dbar.is-ticks .ds a:hover, body.s-page .s-dbar.is-ticks .ds a.is-on { width: 2px; background: var(--s-red); }
-.s-dbar.is-ticks .ds a:hover::after, .s-dbar.is-ticks .ds a.is-on::after { content: attr(data-n); position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); font-family: var(--s-mono); font-size: 10px; font-weight: 500; color: var(--s-red); }
+.s-dbar .now { min-width: 40px; font-size: 11px; font-weight: 500; color: var(--s-red); white-space: nowrap; }
 body.s-page .s-dbar .pr { font-family: var(--s-sans); font-size: 11px; letter-spacing: .14em; color: #444; white-space: nowrap; }
 @media (max-width: 600px) {
   .s-dbar { flex-wrap: wrap; gap: 8px 14px; }
