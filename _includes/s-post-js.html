@@ -3,7 +3,7 @@
   - 书眉：往下滚 520px 以后出现
   - 字数（中日韩文字一个算一字，英文一个词算一字）；阅读时间和主页卡片一样，在 _includes/s-minutes.html 里算
   - 开头的 diary-lede → 「」里的一句（普通文章在标题下面；日记放在题辞上面）；题辞（diary-epigraph）→ 左边一条红线
-  - 日记：开头下面一行日期条（每天一个小圆点，写了的实心、没写的空心），往下读时固定在顶部，正在读的那天变红
+  - 日记：开头下面一行日期条（像尺子的刻度，写了的那天长一点、黑色），往下读时固定在顶部，正在读的那天变红
   - 日记：h3.diary-entry-date → 十一月十四日 + 星期（周末画圈），照片右下角印日期；日期条上点日期跳到那一天
   - 普通文章：第一段首字下沉，图片说明前面加 FIG. 01；单张图片缩小靠左，说明竖排在右下
   - 游记：左边一条细线，每天一个黑点（日期、DAY N、地方）；顶上一条路线，往下滚时固定，读到哪一天那一站变红。照片一组一组排（一张按原比例，两张一排，更多的排成方块），照片说明（figcaption，或者写得像说明的 alt）写在下面
@@ -137,8 +137,8 @@
         if (written.has(d)) { const a = el('a', null, String(d)); a.href = '#d' + d; a.dataset.d = d; a.setAttribute('aria-label', `${mo}月${d}日`); ds.append(a) }
         else { const sp = el('span', null, String(d)); sp.setAttribute('aria-hidden', 'true'); ds.append(sp) }
       }
-      // 每天一个小圆点（写了的实心、没写的空心），正在读或鼠标移上去时显示日期
-      bar.classList.add('is-dots')
+      // 像尺子上的刻度：每天一条细竖线，写了的那天长一点、黑色；正在读或鼠标移上去时变红并显示日期
+      bar.classList.add('is-ticks')
       ds.querySelectorAll('a, span').forEach((n) => { n.dataset.n = n.textContent; n.textContent = '' })
       bar.append(el('span', 'rg', `${pad(mo)}.${pad(first)} — ${pad(mo)}.${pad(lastWritten)}`), ds, el('span', 'cnt', `${written.size} / ${lastWritten - first + 1} DAYS`))
       if (top.dataset.pairUrl) { const a = el('a', 'pr', top.dataset.pairLabel); a.href = top.dataset.pairUrl; bar.append(a) }
