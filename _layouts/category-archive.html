@@ -28,6 +28,8 @@ layout: default
                 {% assign tag_meaning = '' %}
                 {% case tag[0] %}
                   {% when '一年の終わり' %}{% assign tag_meaning = 'annual review' %}
+                  {% when '日記の練習' %}{% assign tag_meaning = 'diary' %}
+                  {% when '日記の本番' %}{% assign tag_meaning = 'monthly review' %}
                   {% when 'ライフログ' %}{% assign tag_meaning = 'LifeLog' %}
                   {% when '暮らす' %}{% assign tag_meaning = 'Living' %}
                   {% when '考える' %}{% assign tag_meaning = 'Thinking' %}

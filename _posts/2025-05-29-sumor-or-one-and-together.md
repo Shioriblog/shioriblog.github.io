@@ -6,7 +6,7 @@ permalink: /2025/05/29/sumor-or-one-and-together/
 categories:
 - うたかたの日々
 tags:
-  - 月记
+  - 日記の本番
 wordpress_id: 1698
 comments: true
 excerpt: "5月总结｜5月份的劳模是我的空气炸锅。旅游回来之后，5月初进入初夏的天气，气温升高，加上生病，只想吃一些清淡的简食和海鲜。"

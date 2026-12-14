@@ -5,7 +5,7 @@ date: 2026-10-31 12:00:00 -0500
 categories:
   - うたかたの日々
 tags:
-  - 日記
+  - 日記の練習
 comments: true
 ---
 
