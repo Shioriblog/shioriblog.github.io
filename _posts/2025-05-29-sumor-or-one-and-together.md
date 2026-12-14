@@ -4,7 +4,7 @@ title: '''Sumor'' or One and Together'
 date: '2025-05-29 13:54:57'
 permalink: /2025/05/29/sumor-or-one-and-together/
 categories:
-- 日記の本番
+- うたかたの日々
 tags:
   - 月记
 wordpress_id: 1698
