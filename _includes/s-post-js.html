@@ -141,7 +141,8 @@
       bar.classList.add('is-ticks')
       ds.querySelectorAll('a, span').forEach((n) => { n.dataset.n = n.textContent; n.textContent = '' })
       bar.append(el('span', 'rg', `${pad(mo)}.${pad(first)} — ${pad(mo)}.${pad(lastWritten)}`), ds, el('span', 'cnt', `${written.size} / ${lastWritten - first + 1} DAYS`))
-      if (top.dataset.pairUrl) { const a = el('a', 'pr', top.dataset.pairLabel); a.href = top.dataset.pairUrl; bar.append(a) }
+      // 同月的上 / 中 / 下篇：前一篇、后一篇
+      for (const k of ['prev', 'next']) { const u = top.dataset[k + 'Url']; if (u) { const a = el('a', 'pr', top.dataset[k + 'Label']); a.href = u; bar.append(a) } }
       // 刻度右边：正在读（或鼠标指着）的那天
       const now = el('span', 'now'); now.setAttribute('aria-hidden', 'true'); ds.after(now)
       top.after(bar)

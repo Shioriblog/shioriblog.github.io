@@ -44,14 +44,26 @@ layout: default
       <span class="s-mark" aria-hidden="true"></span>
       <nav class="tj-route" id="tj-route" aria-label="这趟旅行的路线" hidden></nav>
     {% elsif post_type == 'diary' %}
-      {% comment %} 上半月 / 下半月：标题里的（上）（下）互换，找到另一篇就在月历下面放链接 {% endcomment %}
-      {% assign pair = nil %}{% assign pair_label = '' %}{% assign half = '' %}
-      {% if page.title contains '（下）' %}
-        {% assign half = 'second' %}{% assign pair_title = page.title | replace: '（下）', '（上）' %}{% assign pair = site.posts | where: 'title', pair_title | first %}{% assign pair_label = '← 上半月' %}
-      {% elsif page.title contains '（上）' %}
-        {% assign half = 'first' %}{% assign pair_title = page.title | replace: '（上）', '（下）' %}{% assign pair = site.posts | where: 'title', pair_title | first %}{% assign pair_label = '下半月 →' %}
+      {% comment %} 同一个月分（上）（中）（下）几篇：按 上 → 中 → 下 串起来，在日期条右边放「← 前一篇」「后一篇 →」。有（中）就叫上旬/中旬/下旬，只有上下两篇就叫上半月/下半月 {% endcomment %}
+      {% assign part = '' %}
+      {% if page.title contains '（上）' %}{% assign part = '上' %}{% elsif page.title contains '（中）' %}{% assign part = '中' %}{% elsif page.title contains '（下）' %}{% assign part = '下' %}{% endif %}
+      {% assign prev_part = nil %}{% assign next_part = nil %}
+      {% if part != '' %}
+        {% assign part_tag = '（' | append: part | append: '）' %}
+        {% assign t_up = page.title | replace: part_tag, '（上）' %}{% assign p_up = site.posts | where: 'title', t_up | first %}
+        {% assign t_mid = page.title | replace: part_tag, '（中）' %}{% assign p_mid = site.posts | where: 'title', t_mid | first %}
+        {% assign t_down = page.title | replace: part_tag, '（下）' %}{% assign p_down = site.posts | where: 'title', t_down | first %}
+        {% if p_mid %}{% assign n_up = '上旬' %}{% assign n_mid = '中旬' %}{% assign n_down = '下旬' %}{% else %}{% assign n_up = '上半月' %}{% assign n_down = '下半月' %}{% endif %}
+        {% if part == '上' %}
+          {% if p_mid %}{% assign next_part = p_mid %}{% assign next_label = n_mid %}{% elsif p_down %}{% assign next_part = p_down %}{% assign next_label = n_down %}{% endif %}
+        {% elsif part == '中' %}
+          {% if p_up %}{% assign prev_part = p_up %}{% assign prev_label = n_up %}{% endif %}
+          {% if p_down %}{% assign next_part = p_down %}{% assign next_label = n_down %}{% endif %}
+        {% else %}
+          {% if p_mid %}{% assign prev_part = p_mid %}{% assign prev_label = n_mid %}{% elsif p_up %}{% assign prev_part = p_up %}{% assign prev_label = n_up %}{% endif %}
+        {% endif %}
       {% endif %}
-      <div class="s-diary-top" id="s-diary-top" data-year="{{ page.date | date: '%Y' }}" data-half="{{ half }}"{% if pair %} data-pair-url="{{ pair.url | relative_url }}" data-pair-label="{{ pair_label }}"{% endif %}></div>
+      <div class="s-diary-top" id="s-diary-top" data-year="{{ page.date | date: '%Y' }}"{% if prev_part %} data-prev-url="{{ prev_part.url | relative_url }}" data-prev-label="← {{ prev_label }}"{% endif %}{% if next_part %} data-next-url="{{ next_part.url | relative_url }}" data-next-label="{{ next_label }} →"{% endif %}></div>
     {% else %}
       <div id="s-epi-slot"></div>
       <span class="s-mark" aria-hidden="true"></span>
