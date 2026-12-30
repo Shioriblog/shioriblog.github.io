@@ -107,7 +107,7 @@ layout: default
               {% if src contains 'diary-entry-date">' %}
                 {% assign hs = src | split: 'diary-entry-date">' %}
                 {% assign hf = hs[1] | split: '</h3>' | first %}{% assign hl = hs | last | split: '</h3>' | first %}
-                {% assign fd = hf | split: '月' | last | split: '日' | first | plus: 0 %}{% assign ld = hl | split: '月' | last | split: '日' | first | plus: 0 %}
+                {% assign fd = hf | split: '月' | slice: 1 | first | split: '日' | first | plus: 0 %}{% assign ld = hl | split: '月' | slice: 1 | first | split: '日' | first | plus: 0 %}
                 {% assign mm2 = mm | prepend: '0' | slice: -2, 2 %}{% assign fd2 = fd | prepend: '0' | slice: -2, 2 %}{% assign ld2 = ld | prepend: '0' | slice: -2, 2 %}
                 {% assign rg = mm2 | append: '.' | append: fd2 | append: ' — ' | append: mm2 | append: '.' | append: ld2 %}
               {% endif %}
