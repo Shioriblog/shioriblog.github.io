@@ -63,7 +63,14 @@ layout: default
           {% if p_mid %}{% assign prev_part = p_mid %}{% assign prev_label = n_mid %}{% elsif p_up %}{% assign prev_part = p_up %}{% assign prev_label = n_up %}{% endif %}
         {% endif %}
       {% endif %}
-      <div class="s-diary-top" id="s-diary-top" data-year="{{ page.date | date: '%Y' }}"{% if prev_part %} data-prev-url="{{ prev_part.url | relative_url }}" data-prev-label="← {{ prev_label }}"{% endif %}{% if next_part %} data-next-url="{{ next_part.url | relative_url }}" data-next-label="{{ next_label }} →"{% endif %}></div>
+      {% comment %} 当月的月总结（开头写了 month: 的那篇）：日期条右边放「月总结 →」 {% endcomment %}
+      {% assign review = nil %}
+      {% if page.title contains '年' and page.title contains '月日记' %}
+        {% assign ry = page.title | split: '年' | first %}{% assign rm = page.title | split: '年' | last | split: '月' | first | plus: 0 | prepend: '0' | slice: -2, 2 %}
+        {% assign rkey = ry | append: '-' | append: rm %}
+        {% for rp in site.posts %}{% if rp.month == rkey and rp.tags contains '日記の本番' %}{% assign review = rp %}{% break %}{% endif %}{% endfor %}
+      {% endif %}
+      <div class="s-diary-top" id="s-diary-top" data-year="{{ page.date | date: '%Y' }}"{% if review %} data-review-url="{{ review.url | relative_url }}"{% endif %}{% if prev_part %} data-prev-url="{{ prev_part.url | relative_url }}" data-prev-label="← {{ prev_label }}"{% endif %}{% if next_part %} data-next-url="{{ next_part.url | relative_url }}" data-next-label="{{ next_label }} →"{% endif %}></div>
     {% else %}
       <div id="s-epi-slot"></div>
       <span class="s-mark" aria-hidden="true"></span>
@@ -77,6 +84,40 @@ layout: default
     {% endcomment %}
     {% assign article_html = content | replace: '<img ', '<img loading="lazy" decoding="async" ' | replace: '<br /><em>（', '<em class="quote-translation">（' | replace: '<br /><em>(', '<em class="quote-translation">(' | replace: '<br />—— ', '</p><p class="quote-source">—— ' | replace: '<p>—— ', '<p class="quote-source">—— ' | replace: '<span class="conversation-speaker">S</span>', '<span class="conversation-speaker is-self">S</span>' %}
     <div class="s-prose" id="s-prose" data-type="{{ post_type }}">{{ article_html }}</div>
+
+    {% comment %} 月总结（tag 日記の本番，开头写 month: 2026-12）：文末自动列出当月的日记（标题「2026年12月日记（上/中/下）」）。之后再发的日记会自动加进来 {% endcomment %}
+    {% if page.month and page.tags contains '日記の本番' %}
+      {% assign mparts = page.month | split: '-' %}{% assign my = mparts[0] %}{% assign mm = mparts[1] | plus: 0 %}
+      {% assign mbase = my | append: '年' | append: mm | append: '月日记' %}
+      {% assign t1 = mbase | append: '（上）' %}{% assign t2 = mbase | append: '（中）' %}{% assign t3 = mbase | append: '（下）' %}
+      {% assign d1 = site.posts | where: 'title', t1 | first %}{% assign d2 = site.posts | where: 'title', t2 | first %}{% assign d3 = site.posts | where: 'title', t3 | first %}{% assign d0 = site.posts | where: 'title', mbase | first %}
+      {% if d1 or d2 or d3 or d0 %}
+        {% assign kn2 = '〇,一,二,三,四,五,六,七,八,九,十,十一,十二' | split: ',' %}
+        {% if d2 %}{% assign l1 = '上旬' %}{% assign l2 = '中旬' %}{% assign l3 = '下旬' %}{% else %}{% assign l1 = '上半月' %}{% assign l3 = '下半月' %}{% endif %}
+        <aside class="s-mdi" aria-labelledby="s-mdi-h">
+          <div class="s-orn" role="separator"><svg viewBox="0 0 200 10" aria-hidden="true" focusable="false"><path d="M0 5H76M124 5H200"/><rect x="84.5" y="3.5" width="3" height="3"/><rect x="97.5" y="2.5" width="5" height="5"/><rect x="112.5" y="3.5" width="3" height="3"/></svg></div>
+          <p class="h" id="s-mdi-h"><span class="jp" lang="ja">{{ kn2[mm] }}月の日記</span><span class="en">DIARIES OF THE MONTH</span></p>
+          <ul>
+          {% for i in (0..3) %}
+            {% case i %}{% when 0 %}{% assign d = d0 %}{% assign lb = '日记' %}{% when 1 %}{% assign d = d1 %}{% assign lb = l1 %}{% when 2 %}{% assign d = d2 %}{% assign lb = l2 %}{% when 3 %}{% assign d = d3 %}{% assign lb = l3 %}{% endcase %}
+            {% if d %}
+              {% assign src = d.content %}
+              {% assign lede = '' %}{% if src contains 'diary-lede">' %}{% assign lede = src | split: 'diary-lede">' | slice: 1 | first | split: '</p>' | first | strip_html | strip %}{% endif %}
+              {% assign rg = '' %}
+              {% if src contains 'diary-entry-date">' %}
+                {% assign hs = src | split: 'diary-entry-date">' %}
+                {% assign hf = hs[1] | split: '</h3>' | first %}{% assign hl = hs | last | split: '</h3>' | first %}
+                {% assign fd = hf | split: '月' | last | split: '日' | first | plus: 0 %}{% assign ld = hl | split: '月' | last | split: '日' | first | plus: 0 %}
+                {% assign mm2 = mm | prepend: '0' | slice: -2, 2 %}{% assign fd2 = fd | prepend: '0' | slice: -2, 2 %}{% assign ld2 = ld | prepend: '0' | slice: -2, 2 %}
+                {% assign rg = mm2 | append: '.' | append: fd2 | append: ' — ' | append: mm2 | append: '.' | append: ld2 %}
+              {% endif %}
+              <li><a href="{{ d.url | relative_url }}"><span class="pt">{{ lb }}</span>{% if rg != '' %}<span class="rg">{{ rg }}</span>{% endif %}<span class="ld">{% if lede != '' %}「{{ lede }}」{% else %}{{ d.title }}{% endif %}</span><span class="ar" aria-hidden="true">→</span></a></li>
+            {% endif %}
+          {% endfor %}
+          </ul>
+        </aside>
+      {% endif %}
+    {% endif %}
 
     {% if post_type == 'travel' %}{% assign lyket_id = page.date | date: 'post-%Y%m%d%H%M%S' %}{% elsif page.wordpress_id %}{% assign lyket_id = 'post-' | append: page.wordpress_id %}{% else %}{% assign lyket_id = page.date | date: 'post-%Y%m%d%H%M%S' %}{% endif %}
     <div class="s-like article-like" aria-label="喜欢这篇文章"><div data-lyket-type="like" data-lyket-namespace="shioriblog-posts" data-lyket-id="{{ lyket_id }}"></div></div>
