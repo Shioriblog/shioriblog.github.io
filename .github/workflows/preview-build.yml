@@ -1,0 +1,30 @@
+name: 预览构建（redesign 分支）
+# 只在 redesign 分支上运行：用 GitHub Pages 同样的 Jekyll 构建网站，把生成的 _site 推到 redesign-site 分支，方便本地预览。
+on:
+  push:
+    branches: [redesign]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+      - run: bundle exec jekyll build --trace
+        env:
+          JEKYLL_ENV: production
+      - name: 推送 _site
+        run: |
+          cd _site
+          git init -q
+          git config user.name "preview-bot"
+          git config user.email "preview-bot@users.noreply.github.com"
+          git checkout -q -b redesign-site
+          git add -A
+          git commit -q -m "preview build ${GITHUB_SHA}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" redesign-site
